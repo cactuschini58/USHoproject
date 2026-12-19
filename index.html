@@ -31,13 +31,26 @@
     <!-- GITHUB_RAW_ROOT_REDIRECT_START -->
     <script>
       (function () {
-        if (window.location.hostname.endsWith('.github.io')) {
-          var path = window.location.pathname;
-          if (!/\/docs(\/|$)/.test(path)) {
-            var base = path.endsWith('/') ? path : path + '/';
-            window.location.replace(base + 'docs/' + window.location.search + window.location.hash);
-          }
-        }
+        if (!window.location.hostname.endsWith('.github.io')) return;
+        var path = window.location.pathname;
+        if (/\/docs(\/|$)/.test(path)) return;
+        var base = path.endsWith('/') ? path : path + '/';
+        fetch(base + 'docs/index.html', { method: 'HEAD' })
+          .then(function (r) {
+            if (r.ok) {
+              window.location.replace(base + 'docs/' + window.location.search + window.location.hash);
+            } else {
+              var root = document.getElementById('root');
+              if (root) {
+                root.innerHTML =
+                  '<div style="font-family:system-ui,-apple-system,sans-serif;max-width:520px;margin:72px auto;padding:24px;background:#fff;border:1px solid #e4e4e7;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,0.04)">' +
+                  '<h1 style="font-size:18px;font-weight:700;color:#09090b;margin:0 0 8px">USHop project</h1>' +
+                  '<p style="font-size:14px;color:#52525b;line-height:1.6;margin:0">Open GitHub repository <b>Settings → Pages → Build and deployment → Source</b> and select <b>GitHub Actions</b> (or Branch <b>main /docs</b>), then refresh this page.</p>' +
+                  '</div>';
+              }
+            }
+          })
+          .catch(function () {});
       })();
     </script>
     <!-- GITHUB_RAW_ROOT_REDIRECT_END -->
