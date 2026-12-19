@@ -15,58 +15,38 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
   onClick,
 }) => {
   const [failed, setFailed] = useState(false);
-  const [fallbackSrc, setFallbackSrc] = useState<string | null>(null);
 
   useEffect(() => {
     setFailed(false);
-    setFallbackSrc(null);
   }, [src]);
-
-  const effectiveSrc = fallbackSrc ?? src;
 
   const dims =
     size === 'lg'
       ? 'w-20 h-20'
       : size === 'md'
         ? 'w-14 h-14'
-        : 'w-11 h-11';
+        : 'w-12 h-12';
 
   const hasValidImg = Boolean(
-    effectiveSrc &&
-      (effectiveSrc.startsWith('http') ||
-        effectiveSrc.startsWith('/') ||
-        effectiveSrc.startsWith('./') ||
-        effectiveSrc.startsWith('data:image/')) &&
+    src &&
+      (src.startsWith('http') ||
+        src.startsWith('/') ||
+        src.startsWith('./') ||
+        src.startsWith('data:image/')) &&
       !failed
   );
 
-  const handleImageError = () => {
-    if (!fallbackSrc && src && src.startsWith('/api/img-proxy?')) {
-      try {
-        const params = new URLSearchParams(src.split('?')[1] || '');
-        const upstream = params.get('url');
-        if (upstream && upstream.startsWith('http')) {
-          setFallbackSrc(upstream);
-          return;
-        }
-      } catch {
-        // Fall through to placeholder
-      }
-    }
-    setFailed(true);
-  };
-
   const inner = hasValidImg ? (
     <img
-      src={effectiveSrc}
+      src={src}
       alt={alt}
       loading="lazy"
       referrerPolicy="no-referrer"
-      onError={handleImageError}
-      className="w-full h-full object-contain p-0.5 bg-white"
+      onError={() => setFailed(true)}
+      className="w-full h-full object-contain p-1 bg-white"
     />
   ) : (
-    <div className="w-full h-full flex items-center justify-center bg-slate-100 text-slate-400">
+    <div className="w-full h-full flex items-center justify-center bg-[#F6F1E9] text-[#A89F91]">
       <ImageIcon className="w-4 h-4" aria-hidden="true" />
     </div>
   );
@@ -77,7 +57,7 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
         type="button"
         onClick={onClick}
         aria-label={`Preview image for ${alt}`}
-        className={`${dims} shrink-0 rounded-lg border border-slate-200 bg-white overflow-hidden hover:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600 transition-colors`}
+        className={`${dims} shrink-0 rounded-lg border border-[#E7DFD2] bg-white overflow-hidden hover:border-[#8B5E34] focus:outline-none focus:ring-2 focus:ring-[#8B5E34] transition-colors cursor-pointer`}
       >
         {inner}
       </button>
@@ -86,7 +66,7 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
 
   return (
     <div
-      className={`${dims} shrink-0 rounded-lg border border-slate-200 bg-white overflow-hidden`}
+      className={`${dims} shrink-0 rounded-lg border border-[#E7DFD2] bg-white overflow-hidden`}
     >
       {inner}
     </div>

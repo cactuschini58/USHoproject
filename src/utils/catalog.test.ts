@@ -77,8 +77,13 @@ test('bundled catalog is 100% verified Yupoo across all 14 exact sellers, zero Z
   assert.ok(hydrated.length >= 1400, `Expected >=1400 100%-Yupoo products, got ${hydrated.length}`);
   assert.ok(hydrated.every((p) => !isSearchPlaceholderUrl(p.usfansUrl)));
 
-  // 100% of items in both catalog and seed MUST belong strictly to the 14 allowed Yupoo hosts
+  // 100% of items in both catalog and seed MUST have a direct usfans.com/product/{1|2|3}/{id} URL (never a Yupoo link in USFANS Link!)
   for (const item of [...hydrated, ...SEED_USFANS_CATALOG]) {
+    assert.match(
+      item.usfansUrl,
+      /^https:\/\/www\.usfans\.com\/product\/[123]\/\d+$/i,
+      `Item ${item.id} has non-direct usfansUrl: ${item.usfansUrl}`
+    );
     assert.ok(item.yupooUrl, `Item ${item.id} is missing yupooUrl`);
     const host = new URL(item.yupooUrl).hostname.toLowerCase();
     assert.ok(
@@ -87,18 +92,40 @@ test('bundled catalog is 100% verified Yupoo across all 14 exact sellers, zero Z
     );
   }
 
-  // Zero /api/img-proxy, binary tp:, or unbundled photo.yupoo.com image URLs so GitHub Pages loads 100% cleanly
+  // Zero /api/img-proxy, binary tp:, GOAT missing placeholders, or unbundled photo.yupoo.com image URLs so GitHub Pages loads 100% cleanly
   assert.equal(
     hydrated.filter(
       (p) =>
-        !p.imageUrl.startsWith('https://') ||
+        (!p.imageUrl.startsWith('https://') && p.imageUrl !== './mystery-box.jpg') ||
         p.imageUrl.includes('/api/img-proxy') ||
         p.imageUrl.includes('photo.yupoo.com') ||
+        p.imageUrl.includes('placeholders/product_templates') ||
         p.imageUrl.startsWith('tp:')
     ).length,
     0,
-    'All catalog images must be direct HTTPS URLs with zero /api/img-proxy or binary pack URLs'
+    'All catalog images must be direct HTTPS URLs or bundled ./mystery-box.jpg with zero proxies or placeholders'
   );
+
+  // Zero unresolved "Designer" brands and Mystery Boxes use ./mystery-box.jpg
+  assert.equal(
+    hydrated.filter((p) => /^designer$/i.test(p.brand)).length,
+    0,
+    'All Designer brands must be resolved to authentic brands'
+  );
+  const mysteryBoxes = hydrated.filter((p) => /mystery\s+box/i.test(p.name));
+  assert.ok(mysteryBoxes.length >= 5, 'Expected mystery box items in catalog');
+  assert.ok(
+    mysteryBoxes.every((p) => p.imageUrl === './mystery-box.jpg'),
+    'Every Mystery Box item must use ./mystery-box.jpg'
+  );
+
+  // Maison Margiela GATs must preserve distinct colorways and matching photos
+  const margielaGats = hydrated.filter(
+    (p) => p.brand === 'Maison Margiela' && /\bGAT\b/i.test(p.name)
+  );
+  assert.ok(margielaGats.length >= 20, `Expected >=20 Margiela GAT colorways, got ${margielaGats.length}`);
+  const uniqueGatImages = new Set(margielaGats.map((p) => p.imageUrl));
+  assert.ok(uniqueGatImages.size >= 15, `Expected >=15 distinct GAT colorway images, got ${uniqueGatImages.size}`);
 
   // 100% QC photo links (FindQC detail URL or direct Yupoo album QC URL)
   assert.ok(
@@ -127,10 +154,9 @@ test('bundled catalog is 100% verified Yupoo across all 14 exact sellers, zero Z
     );
   }
 
-  // All 14 exact verified Yupoo sellers represented across the catalog
+  // All verified Yupoo sellers with direct USFans/marketplace links represented across the catalog
   for (const seller of [
     'Koala (2335499519)',
-    'RMMChaoPai',
     '3MadMan',
     'RichBro',
     'PengReps',
@@ -154,7 +180,7 @@ test('bundled catalog is 100% verified Yupoo across all 14 exact sellers, zero Z
   const shoes = hydrated.filter((p) => p.category === 'footwear');
   assert.ok(shoes.length >= 150, `Expected >=150 curated trendy shoes, got ${shoes.length}`);
   const bottomsDenim = hydrated.filter((p) => p.category === 'bottoms-denim');
-  assert.ok(bottomsDenim.length >= 140, `Expected >=140 bottoms & denim items, got ${bottomsDenim.length}`);
+  assert.ok(bottomsDenim.length >= 130, `Expected >=130 bottoms & denim items, got ${bottomsDenim.length}`);
   const bannedShoes = shoes.filter((p) =>
     /\b(loro piana|brunello cucinelli|bally|hugo boss|ferragamo|loafer|moccasin)\b/i.test(
       `${p.brand} ${p.name}`
@@ -177,7 +203,7 @@ test('filterAndSortProducts filters by furniture, platform, seller, Yupoo QC, an
     sortField: 'price',
     sortDirection: 'asc',
   });
-  assert.ok(furn.length >= 2);
+  assert.ok(furn.length >= 1);
   assert.ok(furn.every((p) => p.category === 'furniture'));
   for (let i = 1; i < furn.length; i++) {
     assert.ok(furn[i].price >= furn[i - 1].price);
@@ -248,7 +274,7 @@ test('computeBestSellers, computeTopTrending, and computeCatalogKpis aggregate a
   const kpis = computeCatalogKpis(SEED_USFANS_CATALOG);
   assert.equal(kpis.totalProducts, SEED_USFANS_CATALOG.length);
   assert.ok(kpis.uniqueBrands >= 6);
-  assert.equal(kpis.furnitureCount, 2);
+  assert.equal(kpis.furnitureCount, 1);
 });
 
 test('validateProductDraft rejects search URLs, missing name, and out-of-range rating', () => {

@@ -112,7 +112,7 @@ const DISGUISED_REPLACEMENTS: Array<[RegExp, string]> = [
   [/\bB\*P\b/gi, 'BAPE'],
   [/\bADW(?=\s+(?:JEANS|HOODIE|TEE|T-?SHIRT|PANTS|SHORTS|JACKET|BEANIE|CAP))/gi, 'Always Do What You Should Do'],
   [/\bCDG(?=\s+(?:PLAY|TEE|HOODIE|SHIRT|SWEATER|JACKET|LONG|CARDIGAN|T-?SHIRT))/gi, 'Comme des Garçons'],
-  [/\bMM6\b/gi, 'Maison Margiela MM6'],
+  [/(?<!Maison\s+Margiela\s+)\bMM6\b/gi, 'Maison Margiela MM6'],
   [/\bMM(?=\s+09ss|\s+GAT|\s+High\s+Top|\s+Low)/gi, 'Maison Margiela'],
   [/\bPd(?=\s+(?:Solid|Half|Linea|Zip|Jacket|Down|Hoodie|Sweatshirt|Tee|Shirt|Pants|Bag|Cap))/gi, 'Prada'],
   [/\bEV(?=\s+(?:Bleached|Distressed|Daicock|Jeans|Denim|Hoodie|Tee|Jacket))/gi, 'Evisu'],
@@ -495,11 +495,11 @@ export function cleanProductTitleAndBrand(
     s = s.trim().slice(1, -1).trim();
   }
 
-  // Strip parenthesized noise asides: batches, sizes, dimensions, style numbers, variant counts, colorways, Chinese notes
+  // Strip parenthesized noise asides: batches, sizes, dimensions, style numbers, Chinese notes (preserve colorways!)
   s = s.replace(/\(([^)]*)\)/g, (_full, inner: string) => {
     const trimmedInner = inner.trim();
     if (
-      /batch|style\s*#|variant|colorway|colour|cm|mm|长|宽|高|[\u4e00-\u9fff]|3\d-4\d|xs-x|s-x|1:1|top|best|quality|grey|gray|black|white|blue|red|pink|green|wine|elephant|paint|japan\s+denim|food-grade|open-hem/i.test(
+      /batch|style\s*#|variant|cm|mm|长|宽|高|[\u4e00-\u9fff]|3\d-4\d|xs-x|s-x|1:1|top|best|quality|food-grade|open-hem/i.test(
         trimmedInner
       )
     ) {
@@ -539,8 +539,8 @@ export function cleanProductTitleAndBrand(
   s = s.replace(/^(?:GX|OT|BD|XY|GZ|XA|OG|LJR|PK|KZ|LW|VT|TZ|S2|Y3|DT|HP|FK|H12|PL|ZC|JJ|KE|M|H|K|TOP)\s+(?=[A-Za-z])/i, '');
   // Inline leftover price/batch numbers like "169 Pants 119 Broken Planet"
   s = s.replace(/^(?:TOP\s+)?\d{2,3}\s+Pants\s+\d{2,3}\s+/i, '');
-  // Trailing standalone "Top" (e.g., "Dior B22 Top", "Jordan 6 Top")
-  s = s.replace(/\s+\b(?:Top|Version|Batch|TS|V2)\s*$/i, '');
+  // Trailing standalone batch/version noise (preserve "High Top", "Tank Top", "Crop Top", and "V2")
+  s = s.replace(/\s+(?<!High\s|Tank\s|Crop\s|Zip\s)\b(?:Top|Version|Batch|TS)\s*$/i, '');
   // Stray "from " fragments (e.g. "Ripped faded jeans from Diesel Relaxed Jeans")
   s = s.replace(/^.*?\bfrom\s+(?=[A-Z])/i, '');
   // Stray "GX GTA" -> remove "GTA" when next to Nike
@@ -579,7 +579,7 @@ export function cleanProductTitleAndBrand(
   s = s.replace(/\b([A-Za-zÀ-ÿ0-9'-]+)(?:\s+\1\b)+/gi, '$1');
   // Deduplicate repeated multi-word brand prefixes
   s = s.replace(
-    /^(Air Jordan|Maison Margiela|Ralph Lauren|New Balance|The North Face|Chrome Hearts|Acne Studios|Stone Island|Golden Goose|Louis Vuitton|Bottega Veneta)\s+\1\b/i,
+    /\b(Air Jordan|Maison Margiela|Comme des Garçons|Ralph Lauren|New Balance|The North Face|Chrome Hearts|Acne Studios|Stone Island|Golden Goose|Louis Vuitton|Bottega Veneta|Syna World|Saint Laurent|Rick Owens)\s+\1\b/gi,
     '$1'
   );
   // Deduplicate repeated brand later in string (e.g., "ASICS Gel ASICS" or "Stüssy ... Stüssy")

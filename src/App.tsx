@@ -3,7 +3,7 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import {
   Armchair,
   BookOpen,
-  Flame,
+  Home,
   Loader2,
   Menu,
   Search,
@@ -22,7 +22,7 @@ import type {
   ProductItem,
   WorkspaceViewId,
 } from './types/catalog';
-import { BestSellersView } from './components/BestSellersView';
+import { HomeView } from './components/HomeView';
 import { SpreadsheetView } from './components/SpreadsheetView';
 import { DictionaryView } from './components/DictionaryView';
 import { GlobalSearchResultsView } from './components/GlobalSearchResultsView';
@@ -35,14 +35,14 @@ export default function App() {
   const [products, setProducts] = useState<ProductItem[]>(SEED_USFANS_CATALOG);
   const [isHydratingCatalog, setIsHydratingCatalog] = useState(true);
 
-  const [activeView, setActiveView] = useState<WorkspaceViewId>('best-sellers');
+  const [activeView, setActiveView] = useState<WorkspaceViewId>('home');
   const [globalSearchQuery, setGlobalSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [qcVaultItem, setQcVaultItem] = useState<ProductItem | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    const catalogUrl = `${import.meta.env.BASE_URL}usfans-catalog.json?v=yupoo-14`;
+    const catalogUrl = `${import.meta.env.BASE_URL}usfans-catalog.json?v=verified-v5`;
     fetch(catalogUrl)
       .then((res) => (res.ok ? res.json() : null))
       .then((catalogRows) => {
@@ -81,6 +81,9 @@ export default function App() {
     setGlobalSearchQuery('');
     setActiveView(view);
     setMobileMenuOpen(false);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const isCategoryView = CATEGORY_TABS.some((t) => t.id === activeView);
@@ -88,7 +91,7 @@ export default function App() {
 
   const currentBreadcrumb = useMemo(() => {
     if (isSearchingGlobally) return 'Search Results';
-    if (activeView === 'best-sellers') return 'Best Sellers';
+    if (activeView === 'home') return 'Home';
     if (activeView === 'dictionary') return 'A–Z Dictionary';
     return getCategoryMeta(activeView as CategoryTabId).label;
   }, [activeView, isSearchingGlobally]);
@@ -116,17 +119,17 @@ export default function App() {
         key={id}
         type="button"
         onClick={() => navigateToView(id)}
-        className={`relative w-full flex items-center justify-between px-2.5 py-2 text-sm rounded-lg transition-colors ${
+        className={`relative w-full flex items-center justify-between px-3 py-2 text-sm rounded-xl transition-colors cursor-pointer ${
           isActive
-            ? 'text-zinc-950 font-semibold'
-            : 'text-zinc-400 hover:text-white hover:bg-white/[0.06] font-medium'
+            ? 'text-[#1C1917] font-semibold'
+            : 'text-[#57534E] hover:text-[#1C1917] hover:bg-white/60 font-medium'
         }`}
       >
         {isActive && (
           <motion.span
             layoutId={activePillId}
             transition={SPRING_NAV}
-            className="absolute inset-0 rounded-lg bg-white shadow-xs"
+            className="absolute inset-0 rounded-xl bg-white border border-[#E7DFD2] shadow-[0_2px_10px_rgba(28,25,23,0.04)]"
             aria-hidden="true"
           />
         )}
@@ -136,8 +139,8 @@ export default function App() {
         </span>
         {count && (
           <span
-            className={`relative z-10 font-mono text-xs tabular-nums ${
-              isActive ? 'text-zinc-500' : 'text-zinc-600'
+            className={`relative z-10 font-mono text-[11px] tabular-nums ${
+              isActive ? 'text-[#8B5E34]' : 'text-[#8C8277]'
             }`}
           >
             {count}
@@ -147,24 +150,24 @@ export default function App() {
     );
 
     return (
-      <div className="flex flex-col h-full bg-[#0B0C0F] text-zinc-200">
-        <div className="px-5 h-16 flex items-center justify-between border-b border-zinc-800/80 shrink-0">
+      <div className="flex flex-col h-full bg-[#F3ECE1] text-[#1C1917]">
+        <div className="px-5 h-16 flex items-center justify-between border-b border-[#E5DAC8] shrink-0">
           <motion.button
             type="button"
             whileHover={{ x: 1 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigateToView('best-sellers')}
-            className="flex items-center gap-2.5 text-left group min-w-0"
+            onClick={() => navigateToView('home')}
+            className="flex items-center gap-2.5 text-left group min-w-0 cursor-pointer"
           >
-            <span className="w-7 h-7 rounded-lg bg-white text-zinc-950 font-display font-extrabold text-sm flex items-center justify-center shrink-0 tracking-tighter shadow-xs transition-transform duration-200 group-hover:scale-105">
+            <span className="w-8 h-8 rounded-xl bg-[#1C1917] text-[#FAF7F2] font-display font-bold text-base flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105">
               U
             </span>
             <div className="min-w-0 leading-tight">
-              <span className="block font-display text-[15px] font-bold tracking-tight text-white whitespace-nowrap">
+              <span className="block font-display text-base font-bold tracking-tight text-[#1C1917] whitespace-nowrap">
                 USHop project
               </span>
-              <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
-                QC Archive
+              <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B5E34]">
+                Curated Catalog
               </span>
             </div>
           </motion.button>
@@ -172,28 +175,28 @@ export default function App() {
             type="button"
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Close navigation menu"
-            className="lg:hidden p-1.5 text-zinc-400 hover:text-white rounded-md"
+            className="lg:hidden p-1.5 text-[#57534E] hover:text-[#1C1917] rounded-md cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <nav aria-label="Workbook navigation" className="flex-1 overflow-y-auto px-3 py-5 space-y-6">
+        <nav aria-label="Catalog navigation" className="flex-1 overflow-y-auto px-3 py-5 space-y-6">
           <div>
-            <p className="px-2.5 text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-500 mb-2">
-              Overview
+            <p className="px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-[#8C8277] mb-2">
+              Discover
             </p>
             <div className="space-y-1">
               {renderNavButton({
-                id: 'best-sellers',
-                label: 'Best Sellers',
-                isActive: !isSearchingGlobally && activeView === 'best-sellers',
+                id: 'home',
+                label: 'Home',
+                isActive: !isSearchingGlobally && activeView === 'home',
                 icon: (
-                  <Flame
+                  <Home
                     className={`w-4 h-4 shrink-0 ${
-                      !isSearchingGlobally && activeView === 'best-sellers'
-                        ? 'text-emerald-600'
-                        : 'text-zinc-500'
+                      !isSearchingGlobally && activeView === 'home'
+                        ? 'text-[#8B5E34]'
+                        : 'text-[#8C8277]'
                     }`}
                     aria-hidden="true"
                   />
@@ -209,8 +212,8 @@ export default function App() {
                   <BookOpen
                     className={`w-4 h-4 shrink-0 ${
                       !isSearchingGlobally && activeView === 'dictionary'
-                        ? 'text-zinc-950'
-                        : 'text-zinc-500'
+                        ? 'text-[#8B5E34]'
+                        : 'text-[#8C8277]'
                     }`}
                     aria-hidden="true"
                   />
@@ -220,7 +223,7 @@ export default function App() {
           </div>
 
           <div>
-            <p className="px-2.5 text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-500 mb-2">
+            <p className="px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-[#8C8277] mb-2">
               Catalog Sheets
             </p>
             <div className="space-y-1">
@@ -233,7 +236,7 @@ export default function App() {
                   isActive: active,
                   icon: (
                     <Shirt
-                      className={`w-4 h-4 shrink-0 ${active ? 'text-zinc-950' : 'text-zinc-500'}`}
+                      className={`w-4 h-4 shrink-0 ${active ? 'text-[#8B5E34]' : 'text-[#8C8277]'}`}
                       aria-hidden="true"
                     />
                   ),
@@ -243,7 +246,7 @@ export default function App() {
           </div>
 
           <div>
-            <p className="px-2.5 text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-500 mb-2">
+            <p className="px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-[#8C8277] mb-2">
               Objects &amp; Living
             </p>
             {renderNavButton({
@@ -255,8 +258,8 @@ export default function App() {
                 <Armchair
                   className={`w-4 h-4 shrink-0 ${
                     !isSearchingGlobally && activeView === 'furniture'
-                      ? 'text-zinc-950'
-                      : 'text-zinc-500'
+                      ? 'text-[#8B5E34]'
+                      : 'text-[#8C8277]'
                   }`}
                   aria-hidden="true"
                 />
@@ -265,11 +268,12 @@ export default function App() {
           </div>
         </nav>
 
-        {/* Public Catalog Footer */}
-        <div className="p-4 border-t border-zinc-800/80 bg-zinc-950/60 shrink-0">
-          <p className="text-xs font-semibold text-white truncate">USHop Public Archive</p>
-          <p className="text-[11px] text-zinc-400 font-mono tabular-nums mt-0.5">
-            {products.length.toLocaleString()} finds · 100% QC Vault
+        <div className="p-4 border-t border-[#E5DAC8] bg-[#EDE4D5]/70 shrink-0">
+          <p className="font-display text-sm font-semibold text-[#1C1917] truncate">
+            USHop project
+          </p>
+          <p className="text-[11px] text-[#6B6258] font-mono tabular-nums mt-0.5">
+            {products.length.toLocaleString()} products
           </p>
         </div>
       </div>
@@ -280,9 +284,9 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F5F6F8] text-zinc-950 flex">
+      <div className="min-h-screen bg-[#FAF7F2] text-[#1C1917] flex">
         {/* Desktop Left Navigation Sidebar */}
-        <aside className="hidden lg:flex lg:flex-col w-60 shrink-0 bg-[#0B0C0F] border-r border-zinc-800/80 sticky top-0 h-screen">
+        <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 bg-[#F3ECE1] border-r border-[#E5DAC8] sticky top-0 h-screen">
           {renderNavContent('desktop')}
         </aside>
 
@@ -297,7 +301,7 @@ export default function App() {
               className="fixed inset-0 z-40 lg:hidden flex"
             >
               <div
-                className="fixed inset-0 bg-zinc-950/60 backdrop-blur-xs"
+                className="fixed inset-0 bg-[#1C1917]/40 backdrop-blur-xs"
                 onClick={() => setMobileMenuOpen(false)}
               />
               <motion.aside
@@ -305,7 +309,7 @@ export default function App() {
                 animate={{ x: 0 }}
                 exit={{ x: '-100%' }}
                 transition={{ type: 'spring', stiffness: 380, damping: 36 }}
-                className="relative z-10 w-72 max-w-[85vw] bg-[#0B0C0F] h-full border-r border-zinc-800 shadow-2xl"
+                className="relative z-10 w-72 max-w-[85vw] bg-[#F3ECE1] h-full border-r border-[#E5DAC8] shadow-2xl"
               >
                 {renderNavContent('mobile')}
               </motion.aside>
@@ -313,25 +317,29 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Main Content Area (Full Width without AI Sidebar) */}
+        {/* Main Content Area */}
         <div className="flex-1 min-w-0 flex flex-col">
-          {/* Top Header with Global Search Bar */}
-          <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-zinc-200/80 min-h-16 px-4 sm:px-6 py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+          {/* Top Header */}
+          <header className="sticky top-0 z-20 bg-[#FAF7F2]/92 backdrop-blur-md border-b border-[#E7DFD2] min-h-16 px-4 sm:px-6 py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0 shrink-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation menu"
-                className="lg:hidden p-2 -ml-2 text-zinc-600 hover:text-zinc-950 rounded-lg shrink-0"
+                className="lg:hidden p-2 -ml-2 text-[#57534E] hover:text-[#1C1917] rounded-lg shrink-0 cursor-pointer"
               >
                 <Menu className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center gap-2 text-sm min-w-0">
-                <span className="lg:hidden font-display font-bold text-zinc-950 tracking-tight">
+              <div className="flex items-center gap-2 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => navigateToView('home')}
+                  className="lg:hidden font-display text-lg font-bold text-[#1C1917] tracking-tight cursor-pointer"
+                >
                   USHop project
-                </span>
-                <span className="lg:hidden text-zinc-300" aria-hidden="true">
+                </button>
+                <span className="lg:hidden text-[#C9B9A3]" aria-hidden="true">
                   /
                 </span>
                 <AnimatePresence mode="wait" initial={false}>
@@ -341,40 +349,40 @@ export default function App() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.16, ease: VIEW_EASE }}
-                    className="font-display font-bold text-zinc-950 truncate tracking-tight"
+                    className="font-display text-xl font-semibold text-[#1C1917] truncate tracking-tight"
                   >
                     {currentBreadcrumb}
                   </motion.h1>
                 </AnimatePresence>
                 {isHydratingCatalog && (
                   <Loader2
-                    className="w-3.5 h-3.5 text-emerald-600 animate-spin shrink-0"
+                    className="w-3.5 h-3.5 text-[#8B5E34] animate-spin shrink-0"
                     aria-hidden="true"
                   />
                 )}
               </div>
             </div>
 
-            {/* Prominent Global Search Bar */}
+            {/* Global Search Bar */}
             <div className="order-3 sm:order-2 w-full sm:flex-1 sm:max-w-lg relative">
               <Search
-                className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-[#8C8277] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
                 type="search"
                 value={globalSearchQuery}
                 onChange={(e) => setGlobalSearchQuery(e.target.value)}
-                placeholder={`Search ${products.length.toLocaleString()} archive pieces, brands, shoes...`}
+                placeholder={`Search ${products.length.toLocaleString()} products, brands...`}
                 aria-label="Search entire catalog"
-                className="w-full pl-9 pr-8 py-2 text-sm bg-zinc-100/80 border border-zinc-200/80 rounded-lg text-zinc-950 placeholder:text-zinc-400 focus:bg-white focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 transition-all duration-150"
+                className="w-full pl-10 pr-8 py-2 text-sm bg-white border border-[#E7DFD2] rounded-xl text-[#1C1917] placeholder:text-[#A89F91] focus:outline-none focus:border-[#8B5E34] focus:ring-1 focus:ring-[#8B5E34] transition-all duration-150"
               />
               {globalSearchQuery && (
                 <button
                   type="button"
                   onClick={() => setGlobalSearchQuery('')}
                   aria-label="Clear search query"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-zinc-400 hover:text-zinc-800 rounded"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-[#8C8277] hover:text-[#1C1917] rounded cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -385,20 +393,20 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => navigateToView('dictionary')}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-zinc-700 bg-white hover:bg-zinc-50 border border-zinc-200 rounded-lg transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1C1917] bg-white hover:bg-[#F3ECE1] border border-[#E7DFD2] rounded-xl transition-colors whitespace-nowrap cursor-pointer"
               >
-                <BookOpen className="w-3.5 h-3.5 text-zinc-900" aria-hidden="true" />
+                <BookOpen className="w-3.5 h-3.5 text-[#8B5E34]" aria-hidden="true" />
                 <span>A–Z Index</span>
               </button>
             </div>
           </header>
 
-          {/* Workspace Viewport */}
-          <main className="flex-1 p-4 sm:p-6 max-w-[1400px] w-full mx-auto space-y-5">
+          {/* Main Viewport */}
+          <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={viewKey}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.2, ease: VIEW_EASE }}
@@ -413,8 +421,8 @@ export default function App() {
                   />
                 ) : (
                   <>
-                    {activeView === 'best-sellers' && (
-                      <BestSellersView
+                    {activeView === 'home' && (
+                      <HomeView
                         products={products}
                         onSelectCategoryTab={(tabId) => navigateToView(tabId)}
                         onOpenDictionary={() => navigateToView('dictionary')}
@@ -445,12 +453,8 @@ export default function App() {
           </main>
         </div>
 
-        {/* FindQC Interactive Folder Vault Modal */}
-        <QcVaultModal
-          item={qcVaultItem}
-          allProducts={products}
-          onClose={() => setQcVaultItem(null)}
-        />
+        {/* Authentic Per-Product QC Vault Modal */}
+        <QcVaultModal item={qcVaultItem} onClose={() => setQcVaultItem(null)} />
       </div>
     </MotionConfig>
   );

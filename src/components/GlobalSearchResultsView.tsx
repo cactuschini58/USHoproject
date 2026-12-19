@@ -4,17 +4,13 @@ import {
   ChevronLeft,
   ChevronRight,
   FolderOpen,
-  Search,
+  SearchX,
   ShieldCheck,
-  Star,
   X,
 } from 'lucide-react';
 import type { CategoryTabId, ProductItem } from '../types/catalog';
 import {
-  CATEGORY_TABS,
   formatCurrency,
-  formatPlatformLabel,
-  formatShortUrl,
   getCategoryMeta,
   paginateItems,
   searchCatalogProducts,
@@ -29,8 +25,6 @@ interface GlobalSearchResultsViewProps {
   onOpenQcVault: (item: ProductItem) => void;
 }
 
-type SearchSortOption = 'relevance' | 'name-asc' | 'price-asc' | 'price-desc' | 'sales-desc';
-
 const PAGE_SIZE = 50;
 
 export const GlobalSearchResultsView: React.FC<GlobalSearchResultsViewProps> = ({
@@ -40,342 +34,176 @@ export const GlobalSearchResultsView: React.FC<GlobalSearchResultsViewProps> = (
   onSelectCategoryTab,
   onOpenQcVault,
 }) => {
-  const [categoryFilter, setCategoryFilter] = useState<CategoryTabId | 'all'>('all');
-  const [sortBy, setSortBy] = useState<SearchSortOption>('relevance');
   const [page, setPage] = useState(1);
 
-  const rawSearch = useMemo(
-    () => searchCatalogProducts(products, query, { limit: 6000 }),
+  const searchResult = useMemo(
+    () => searchCatalogProducts(products, query, { limit: 1500 }),
     [products, query]
   );
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<CategoryTabId, number> = {
-      'tops-hoodies': 0,
-      'bottoms-denim': 0,
-      outerwear: 0,
-      footwear: 0,
-      accessories: 0,
-      furniture: 0,
-    };
-    for (const item of rawSearch.matches) {
-      counts[item.category] += 1;
-    }
-    return counts;
-  }, [rawSearch.matches]);
-
-  const filteredAndSorted = useMemo(() => {
-    const base =
-      categoryFilter === 'all'
-        ? rawSearch.matches
-        : rawSearch.matches.filter((item) => item.category === categoryFilter);
-
-    if (sortBy === 'relevance') return base;
-    return [...base].sort((a, b) => {
-      if (sortBy === 'name-asc') return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
-      if (sortBy === 'price-asc') return a.price - b.price;
-      if (sortBy === 'price-desc') return b.price - a.price;
-      return b.monthlySales - a.monthlySales;
-    });
-  }, [rawSearch.matches, categoryFilter, sortBy]);
-
   const paginated = useMemo(
-    () => paginateItems(filteredAndSorted, page, PAGE_SIZE),
-    [filteredAndSorted, page]
+    () => paginateItems(searchResult.matches, page, PAGE_SIZE),
+    [searchResult.matches, page]
   );
 
   return (
     <div className="space-y-4">
-      <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <Search className="w-5 h-5 text-teal-700 shrink-0" aria-hidden="true" />
-            <div className="min-w-0">
-              <h2 className="font-display text-base sm:text-lg font-bold text-slate-950 truncate">
-                Search results for “{query}”
-              </h2>
-              <p className="text-xs text-slate-500">
-                <span className="font-mono font-semibold text-slate-800 tabular-nums">
-                  {filteredAndSorted.length.toLocaleString()}
-                </span>{' '}
-                matching {filteredAndSorted.length === 1 ? 'item' : 'items'} across all categories
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <select
-              aria-label="Sort search results"
-              value={sortBy}
-              onChange={(e) => {
-                setSortBy(e.target.value as SearchSortOption);
-                setPage(1);
-              }}
-              className="px-2.5 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:border-teal-600"
-            >
-              <option value="relevance">Best Match</option>
-              <option value="name-asc">Alphabetical (A–Z)</option>
-              <option value="sales-desc">Best Selling</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-            </select>
-
-            <button
-              type="button"
-              onClick={onClearSearch}
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
-            >
-              <X className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Clear Search</span>
-            </button>
-          </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-[#E7DFD2] rounded-2xl px-5 py-4">
+        <div>
+          <h2 className="font-display text-2xl font-semibold text-[#1C1917] tracking-tight">
+            Search Results for “{query}”
+          </h2>
+          <p className="text-xs text-[#57534E] mt-0.5">
+            Found{' '}
+            <span className="font-mono tabular-nums font-semibold text-[#1C1917]">
+              {searchResult.totalMatches.toLocaleString()}
+            </span>{' '}
+            matching pieces across all sheets
+            {typeof searchResult.extractedMaxPrice === 'number'
+              ? ` · filtered under ${formatCurrency(searchResult.extractedMaxPrice)}`
+              : ''}
+          </p>
         </div>
 
-        {/* Category breakdown tabs */}
-        {rawSearch.matches.length > 0 && (
-          <div className="flex items-center gap-1.5 overflow-x-auto pt-1">
-            <button
-              type="button"
-              onClick={() => {
-                setCategoryFilter('all');
-                setPage(1);
-              }}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg border whitespace-nowrap transition-colors ${
-                categoryFilter === 'all'
-                  ? 'bg-zinc-950 text-white border-zinc-950'
-                  : 'bg-white text-zinc-700 border-zinc-200 hover:bg-zinc-50'
-              }`}
-            >
-              All ({rawSearch.matches.length.toLocaleString()})
-            </button>
-            {CATEGORY_TABS.filter((tab) => categoryCounts[tab.id] > 0).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => {
-                  setCategoryFilter(tab.id);
-                  setPage(1);
-                }}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg border whitespace-nowrap transition-colors ${
-                  categoryFilter === tab.id
-                    ? 'bg-zinc-950 text-white border-zinc-950 font-semibold'
-                    : 'bg-white text-zinc-700 border-zinc-200 hover:bg-zinc-50'
-                }`}
-              >
-                {tab.label} ({categoryCounts[tab.id].toLocaleString()})
-              </button>
-            ))}
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={onClearSearch}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1C1917] bg-[#FAF7F2] hover:bg-[#F3ECE1] border border-[#E7DFD2] rounded-xl cursor-pointer"
+        >
+          <X className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Clear Search</span>
+        </button>
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        {filteredAndSorted.length === 0 ? (
-          <div className="py-14 px-6 text-center space-y-3">
-            <p className="font-display text-base font-semibold text-slate-900">
-              No products found for “{query}”
-            </p>
-            <p className="text-sm text-slate-500 max-w-md mx-auto">
-              Try a broader brand or model keyword, or clear the search to browse all categories.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-              <button
-                type="button"
-                onClick={onClearSearch}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-zinc-950 hover:bg-zinc-800 rounded-lg"
-              >
-                <X className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Clear Search</span>
-              </button>
-            </div>
+      {searchResult.totalMatches === 0 ? (
+        <div className="bg-white border border-[#E7DFD2] rounded-2xl py-16 px-6 text-center space-y-3">
+          <div className="w-11 h-11 rounded-full bg-[#F3ECE1] text-[#8B5E34] flex items-center justify-center mx-auto">
+            <SearchX className="w-5 h-5" aria-hidden="true" />
           </div>
-        ) : (
-          <>
-            <div className="overflow-x-auto">
-              <table
-                data-testid="global-search-table"
-                className="w-full text-left border-collapse min-w-[900px]"
-              >
-                <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
-                    <th scope="col" className="py-2.5 pl-4 pr-2 w-14 text-center">
-                      Photo
-                    </th>
-                    <th scope="col" className="py-2.5 px-2.5">
-                      Brand &amp; Product
-                    </th>
-                    <th scope="col" className="py-2.5 px-2.5">
-                      USFANS Product Link
-                    </th>
-                    <th scope="col" className="py-2.5 px-2.5">
-                      Weidian / 1688 / Taobao
-                    </th>
-                    <th scope="col" className="py-2.5 px-2.5">
-                      QC Photos
-                    </th>
-                    <th scope="col" className="py-2.5 px-2.5 text-right">
-                      Price
-                    </th>
-                    <th scope="col" className="py-2.5 pl-2.5 pr-4 text-right">
-                      Rating
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 text-sm">
-                  {paginated.slice.map((item) => {
-                    const cat = getCategoryMeta(item.category);
-                    return (
-                      <tr
-                        key={item.id}
-                        data-testid="global-search-row"
-                        className="hover:bg-slate-50/90 transition-colors"
+          <h3 className="font-display text-xl font-semibold text-[#1C1917]">
+            No items found for “{query}”
+          </h3>
+          <p className="text-sm text-[#57534E] max-w-md mx-auto">
+            Try searching a brand name like Ralph Lauren, Maison Margiela, Jordan, Balenciaga, Rick Owens, or a price limit like “hoodie under $40”.
+          </p>
+        </div>
+      ) : (
+        <div className="bg-white border border-[#E7DFD2] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(28,25,23,0.03)]">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse min-w-[820px]">
+              <thead>
+                <tr className="bg-[#F8F4EC] border-b border-[#E7DFD2] text-xs font-semibold text-[#57534E]">
+                  <th scope="col" className="py-3 pl-4 pr-3 w-16">
+                    Photo
+                  </th>
+                  <th scope="col" className="py-3 px-3">
+                    Product
+                  </th>
+                  <th scope="col" className="py-3 px-3">
+                    Sheet
+                  </th>
+                  <th scope="col" className="py-3 px-3">
+                    Links &amp; QC
+                  </th>
+                  <th scope="col" className="py-3 pl-3 pr-4 text-right">
+                    Price
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#F0E9DD] text-sm">
+                {paginated.slice.map((item) => (
+                  <tr
+                    key={item.id}
+                    className="bg-white hover:bg-[#FCF9F4] transition-colors"
+                  >
+                    <td className="py-2 pl-4 pr-3">
+                      <ProductThumbnail src={item.imageUrl} alt={item.name} size="sm" />
+                    </td>
+                    <td className="py-2 px-3">
+                      <p className="font-medium text-[#1C1917] leading-snug">{item.name}</p>
+                    </td>
+                    <td className="py-2 px-3 whitespace-nowrap">
+                      <button
+                        type="button"
+                        onClick={() => onSelectCategoryTab(item.category)}
+                        className="text-xs font-medium text-[#57534E] hover:text-[#1C1917] hover:underline cursor-pointer"
                       >
-                        <td className="py-2 pl-4 pr-2 text-center">
-                          <div className="flex justify-center">
-                            <ProductThumbnail
-                              src={item.imageUrl}
-                              alt={item.name}
-                              size="sm"
-                              onClick={() => onOpenQcVault(item)}
-                            />
-                          </div>
-                        </td>
-                        <td className="py-2 px-2.5">
-                          <div className="font-medium text-zinc-950 leading-snug">{item.name}</div>
-                          <div className="text-xs text-zinc-500 flex items-center gap-1.5 mt-0.5">
-                            <span className="font-semibold text-zinc-700">{item.brand}</span>
-                            <span aria-hidden="true">·</span>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                onClearSearch();
-                                onSelectCategoryTab(item.category);
-                              }}
-                              className="hover:text-zinc-950 hover:underline"
-                            >
-                              {cat.label}
-                            </button>
-                            {item.yupooUrl && item.sourceSite && (
-                              <>
-                                <span aria-hidden="true">·</span>
-                                <span className="text-emerald-700 font-medium">{item.sourceSite}</span>
-                              </>
-                            )}
-                          </div>
-                        </td>
-                        <td className="py-2 px-2.5 font-mono text-xs">
+                        {getCategoryMeta(item.category).label}
+                      </button>
+                    </td>
+                    <td className="py-2 px-3 whitespace-nowrap text-xs">
+                      <div className="flex items-center gap-3">
+                        <a
+                          href={item.usfansUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-0.5 font-semibold text-[#1C1917] hover:text-[#8B5E34] hover:underline"
+                        >
+                          <span>USFANS</span>
+                          <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => onOpenQcVault(item)}
+                          className="inline-flex items-center gap-1 font-semibold text-[#2F5D46] hover:text-[#1D3E2E] hover:underline cursor-pointer"
+                        >
+                          <ShieldCheck className="w-3 h-3" aria-hidden="true" />
+                          <span>QC</span>
+                          <FolderOpen className="w-3 h-3 opacity-75" aria-hidden="true" />
+                        </button>
+                        {item.yupooUrl && (
                           <a
-                            href={item.usfansUrl}
+                            href={item.yupooUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-zinc-800 hover:text-zinc-950 hover:underline max-w-[165px] truncate"
+                            className="inline-flex items-center gap-0.5 text-[#78716C] hover:text-[#1C1917] hover:underline"
                           >
-                            <span className="truncate">{formatShortUrl(item.usfansUrl)}</span>
-                            <ArrowUpRight className="w-3 h-3 shrink-0 text-zinc-400" aria-hidden="true" />
+                            <span>
+                              {item.sourceSite === 'AAAAJersey' ? 'Yupoo (pw)' : 'Yupoo'}
+                            </span>
+                            <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                           </a>
-                        </td>
-                        <td className="py-2 px-2.5 font-mono text-xs">
-                          {item.referenceUrl ? (
-                            <a
-                              href={item.referenceUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-zinc-700 hover:text-zinc-950 hover:underline max-w-[145px] truncate"
-                            >
-                              <span className="font-sans font-semibold text-zinc-500">
-                                {formatPlatformLabel(item.platform)}
-                              </span>
-                              <span className="truncate">
-                                {item.itemId ? `#${item.itemId.slice(-6)}` : formatShortUrl(item.referenceUrl)}
-                              </span>
-                              <ArrowUpRight className="w-3 h-3 shrink-0 text-zinc-400" aria-hidden="true" />
-                            </a>
-                          ) : (
-                            <span className="text-zinc-400">—</span>
-                          )}
-                        </td>
-                        <td className="py-2 px-2.5 text-xs whitespace-nowrap">
-                          <div className="flex flex-col items-start gap-1">
-                            <button
-                              type="button"
-                              onClick={() => onOpenQcVault(item)}
-                              data-testid="open-qc-vault-btn"
-                              className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-900 hover:underline cursor-pointer"
-                            >
-                              <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              <span>FindQC</span>
-                              <FolderOpen className="w-3 h-3 shrink-0 opacity-75" aria-hidden="true" />
-                            </button>
-                            {item.yupooUrl && (
-                              <a
-                                href={item.yupooUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-[11px] text-zinc-500 hover:text-zinc-950 hover:underline"
-                              >
-                                <span>
-                                  {item.sourceSite === 'AAAAJersey'
-                                    ? 'Yupoo (pw: aaaajersey)'
-                                    : 'Yupoo QC'}
-                                </span>
-                                <ArrowUpRight className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
-                              </a>
-                            )}
-                          </div>
-                        </td>
-                        <td className="py-2 px-2.5 text-right font-mono text-sm font-medium text-slate-950 tabular-nums">
-                          {formatCurrency(item.price)}
-                        </td>
-                        <td className="py-2 pl-2.5 pr-4 text-right font-mono text-xs text-slate-800 tabular-nums">
-                          <span className="inline-flex items-center justify-end gap-1 font-medium">
-                            <Star
-                              className="w-3.5 h-3.5 text-amber-500 fill-amber-500"
-                              aria-hidden="true"
-                            />
-                            {item.rating.toFixed(1)}
-                          </span>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                        )}
+                      </div>
+                    </td>
+                    <td className="py-2 pl-3 pr-4 text-right font-mono font-medium text-[#1C1917] tabular-nums">
+                      {formatCurrency(item.price)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-            {paginated.totalPages > 1 && (
-              <div className="px-4 py-3 border-t border-slate-200 bg-slate-50/70 flex items-center justify-between text-xs text-slate-600">
-                <span className="font-mono tabular-nums">
-                  Showing {(paginated.startIndex + 1).toLocaleString()}–
-                  {paginated.endIndex.toLocaleString()} of {filteredAndSorted.length.toLocaleString()}
-                </span>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={paginated.page <= 1}
-                    onClick={() => setPage((p) => Math.max(1, p - 1))}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white border border-slate-200 rounded-md hover:bg-slate-50 disabled:opacity-45"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Previous</span>
-                  </button>
-                  <span className="font-mono tabular-nums px-1">
-                    {paginated.page} / {paginated.totalPages}
-                  </span>
-                  <button
-                    type="button"
-                    disabled={paginated.page >= paginated.totalPages}
-                    onClick={() => setPage((p) => Math.min(paginated.totalPages, p + 1))}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white border border-slate-200 rounded-md hover:bg-slate-50 disabled:opacity-45"
-                  >
-                    <span>Next</span>
-                    <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </div>
+          {paginated.totalPages > 1 && (
+            <div className="px-4 py-3 border-t border-[#E7DFD2] bg-[#F8F4EC]/80 flex items-center justify-between text-xs text-[#57534E]">
+              <span className="font-mono tabular-nums">
+                Page {paginated.page} / {paginated.totalPages}
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={paginated.page <= 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-[#E7DFD2] rounded-lg hover:bg-[#F3ECE1] disabled:opacity-40 cursor-pointer"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Previous</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={paginated.page >= paginated.totalPages}
+                  onClick={() => setPage((p) => Math.min(paginated.totalPages, p + 1))}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-[#E7DFD2] rounded-lg hover:bg-[#F3ECE1] disabled:opacity-40 cursor-pointer"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
               </div>
-            )}
-          </>
-        )}
-      </div>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

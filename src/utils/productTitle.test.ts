@@ -91,4 +91,15 @@ test('cleanProductTitleAndBrand decodes disguised Yupoo titles and strips seller
     cleanProductTitleAndBrand('M BATCH new balence 1906', 'New Balance'),
     { name: 'New Balance 1906', brand: 'New Balance' }
   );
+
+  assert.deepEqual(
+    cleanProductTitleAndBrand('Maison Margiela MM6 Cuban Heel Boots Black', 'Maison Margiela'),
+    { name: 'Maison Margiela MM6 Cuban Heel Boots Black', brand: 'Maison Margiela' }
+  );
+
+  assert.deepEqual(
+    cleanProductTitleAndBrand('Maison Margiela GAT (Wine)', 'Maison Margiela'),
+    { name: 'Maison Margiela GAT Wine', brand: 'Maison Margiela' }
+  );
 });
+

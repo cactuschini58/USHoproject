@@ -9,7 +9,6 @@ import {
   FolderOpen,
   Search,
   ShieldCheck,
-  Star,
   X,
 } from 'lucide-react';
 import type {
@@ -52,8 +51,8 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
   const [platformFilter, setPlatformFilter] = useState<SourcePlatform | 'all'>('all');
   const [brandFilter, setBrandFilter] = useState<string>('all');
   const [sellerFilter, setSellerFilter] = useState<string>('all');
-  const [sortField, setSortField] = useState<SortField>('monthlySales');
-  const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
+  const [sortField, setSortField] = useState<SortField>('name');
+  const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
   const [page, setPage] = useState(1);
   const [previewItem, setPreviewItem] = useState<ProductItem | null>(null);
 
@@ -96,8 +95,7 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
         searchQuery,
         platform: platformFilter,
         brand: brandFilter,
-        yupooOnly: sellerFilter === 'yupoo-all',
-        seller: sellerFilter !== 'all' && sellerFilter !== 'yupoo-all' ? sellerFilter : undefined,
+        seller: sellerFilter !== 'all' ? sellerFilter : undefined,
         sortField,
         sortDirection,
       }),
@@ -111,15 +109,13 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
 
   const tabAvgPrice =
     rows.length > 0 ? rows.reduce((acc, r) => acc + r.price, 0) / rows.length : 0;
-  const tabAvgRating =
-    rows.length > 0 ? rows.reduce((acc, r) => acc + r.rating, 0) / rows.length : 0;
 
-  const toggleSort = (field: SortField) => {
+  const toggleSort = (field: 'name' | 'price') => {
     if (sortField === field) {
       setSortDirection((d) => (d === 'asc' ? 'desc' : 'asc'));
     } else {
       setSortField(field);
-      setSortDirection(field === 'name' ? 'asc' : 'desc');
+      setSortDirection('asc');
     }
   };
 
@@ -129,7 +125,7 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `usfans-${activeCategory}.csv`;
+    a.download = `ushop-${activeCategory}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -141,12 +137,12 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
     sellerFilter !== 'all';
 
   return (
-    <div className="space-y-4">
-      {/* Spreadsheet Workbook Tabs Bar */}
+    <div className="space-y-5">
+      {/* Category Tabs Bar */}
       <div
         role="tablist"
         aria-label="Product category tabs"
-        className="flex items-center gap-1 overflow-x-auto border-b border-zinc-200 pb-px"
+        className="flex items-center gap-1 overflow-x-auto border-b border-[#E7DFD2] pb-px"
       >
         {CATEGORY_TABS.map((tab) => {
           const isActive = tab.id === activeCategory;
@@ -157,21 +153,21 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
               role="tab"
               aria-selected={isActive}
               onClick={() => onSelectCategory(tab.id)}
-              className={`relative px-3.5 py-2.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors flex items-center gap-2 rounded-t-lg cursor-pointer ${
+              className={`relative px-3.5 py-2.5 text-sm whitespace-nowrap shrink-0 transition-colors flex items-center gap-2 rounded-t-xl cursor-pointer ${
                 isActive
-                  ? 'text-zinc-950 font-semibold bg-white'
-                  : 'text-zinc-500 hover:text-zinc-950 hover:bg-zinc-100/70'
+                  ? 'text-[#1C1917] font-semibold bg-white'
+                  : 'text-[#6B6258] hover:text-[#1C1917] hover:bg-[#F3ECE1]/70 font-medium'
               }`}
             >
               <span>{tab.label}</span>
-              <span className="font-mono text-xs text-zinc-400 tabular-nums">
+              <span className="font-mono text-xs text-[#8C8277] tabular-nums">
                 {tabCounts[tab.id].toLocaleString()}
               </span>
               {isActive && (
                 <motion.span
                   layoutId="sheetActiveTabUnderline"
                   transition={{ type: 'spring', stiffness: 480, damping: 36 }}
-                  className="absolute inset-x-0 bottom-0 h-0.5 bg-zinc-950 rounded-full"
+                  className="absolute inset-x-0 bottom-0 h-0.5 bg-[#1C1917]"
                   aria-hidden="true"
                 />
               )}
@@ -184,23 +180,18 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="font-display text-lg font-bold text-zinc-950 tracking-tight">
+            <h2 className="font-display text-3xl font-semibold text-[#1C1917] tracking-tight">
               {categoryMeta.label}
             </h2>
-            <p className="text-xs text-zinc-500 mt-0.5">
+            <p className="text-xs text-[#57534E] mt-0.5">
               {categoryMeta.description} ·{' '}
-              <span className="font-mono tabular-nums text-zinc-700">
+              <span className="font-mono tabular-nums text-[#1C1917]">
                 {rows.length.toLocaleString()}
               </span>{' '}
               items · Avg{' '}
-              <span className="font-mono tabular-nums text-zinc-700">
+              <span className="font-mono tabular-nums text-[#1C1917]">
                 {formatCurrency(tabAvgPrice)}
-              </span>{' '}
-              ·{' '}
-              <span className="font-mono tabular-nums text-zinc-700">
-                {tabAvgRating.toFixed(2)}
-              </span>{' '}
-              avg rating
+              </span>
             </p>
           </div>
 
@@ -208,10 +199,10 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-zinc-700 bg-white border border-zinc-200 hover:bg-zinc-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1C1917] bg-white border border-[#E7DFD2] hover:bg-[#F3ECE1] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>CSV</span>
+              <span>Export CSV</span>
             </button>
           </div>
         </div>
@@ -219,7 +210,7 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative flex-1 min-w-[180px] max-w-xs">
             <Search
-              className="w-4 h-4 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-[#8C8277] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -228,7 +219,7 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search brand, item, ID..."
               aria-label={`Filter ${categoryMeta.label}`}
-              className="w-full pl-8 pr-2.5 py-1.5 text-sm bg-white border border-zinc-200 rounded-lg text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950"
+              className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-[#E7DFD2] rounded-xl text-[#1C1917] placeholder:text-[#A89F91] focus:outline-none focus:border-[#8B5E34]"
             />
           </div>
 
@@ -236,7 +227,7 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
             aria-label="Filter by brand"
             value={brandFilter}
             onChange={(e) => setBrandFilter(e.target.value)}
-            className="px-2.5 py-2 text-xs font-medium bg-white border border-zinc-200 rounded-lg text-zinc-700 focus:outline-none focus:border-zinc-950 max-w-[170px]"
+            className="px-3 py-2 text-xs font-medium bg-white border border-[#E7DFD2] rounded-xl text-[#44403C] focus:outline-none focus:border-[#8B5E34] max-w-[175px]"
           >
             <option value="all">All Brands ({topBrandsInTab.length}+)</option>
             {topBrandsInTab.map((entry) => (
@@ -247,14 +238,15 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
           </select>
 
           <select
-            aria-label="Filter by seller or Yupoo QC"
+            aria-label="Filter by seller"
             value={sellerFilter}
             onChange={(e) => setSellerFilter(e.target.value)}
-            className="px-2.5 py-2 text-xs font-medium bg-white border border-zinc-200 rounded-lg text-zinc-700 focus:outline-none focus:border-zinc-950 max-w-[175px]"
+            className="px-3 py-2 text-xs font-medium bg-white border border-[#E7DFD2] rounded-xl text-[#44403C] focus:outline-none focus:border-[#8B5E34] max-w-[175px]"
           >
             <option value="all">All Sellers</option>
-            <option value="yupoo-all">Verified Yupoo QC</option>
-            {VERIFIED_YUPOO_SELLERS.map((s) => (
+            {VERIFIED_YUPOO_SELLERS.filter((s) =>
+              products.some((p) => p.sourceSite === s.id)
+            ).map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name}
               </option>
@@ -265,7 +257,7 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
             aria-label="Filter by marketplace"
             value={platformFilter}
             onChange={(e) => setPlatformFilter(e.target.value as SourcePlatform | 'all')}
-            className="px-2.5 py-2 text-xs font-medium bg-white border border-zinc-200 rounded-lg text-zinc-700 focus:outline-none focus:border-zinc-950"
+            className="px-3 py-2 text-xs font-medium bg-white border border-[#E7DFD2] rounded-xl text-[#44403C] focus:outline-none focus:border-[#8B5E34]"
           >
             <option value="all">All Markets</option>
             <option value="weidian">Weidian</option>
@@ -275,20 +267,20 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
         </div>
       </div>
 
-      {/* Spreadsheet Grid */}
-      <div className="bg-white border border-zinc-200/80 rounded-2xl overflow-hidden shadow-xs">
+      {/* Spreadsheet Grid (Clean Warm White — NO Rating, NO Sales/mo) */}
+      <div className="bg-white border border-[#E7DFD2] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(28,25,23,0.03)]">
         {rows.length === 0 ? (
           <div className="py-16 px-6 text-center">
-            <p className="font-display text-base font-semibold text-slate-900">
+            <p className="font-display text-xl font-semibold text-[#1C1917]">
               No matching products in {categoryMeta.label}
             </p>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="text-sm text-[#57534E] mt-1">
               {hasActiveFilters
                 ? 'Try clearing your search, brand, or marketplace filter.'
                 : 'Try switching to another category tab to browse more finds.'}
             </p>
             {hasActiveFilters && (
-              <div className="mt-5 flex items-center justify-center gap-3">
+              <div className="mt-5 flex items-center justify-center">
                 <button
                   type="button"
                   onClick={() => {
@@ -297,7 +289,7 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
                     setBrandFilter('all');
                     setSellerFilter('all');
                   }}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-zinc-950 hover:bg-zinc-800 rounded-lg"
+                  className="px-4 py-2 text-xs font-semibold text-[#FAF7F2] bg-[#1C1917] hover:bg-[#3A342E] rounded-xl cursor-pointer"
                 >
                   Clear Filters
                 </button>
@@ -309,96 +301,70 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
             <div className="overflow-x-auto">
               <table
                 data-testid="spreadsheet-table"
-                className="w-full text-left border-collapse min-w-[1120px]"
+                className="w-full text-left border-collapse min-w-[920px]"
               >
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                  <tr className="bg-[#F8F4EC] border-b border-[#E7DFD2] text-xs font-semibold text-[#57534E]">
                     <th
                       scope="col"
-                      className="py-2.5 pl-3 pr-2 w-10 font-mono border-r border-slate-200/80"
+                      className="py-3 pl-4 pr-2 w-10 font-mono border-r border-[#EFE8DC]"
                     >
                       #
                     </th>
                     <th
                       scope="col"
-                      className="py-2.5 px-2.5 border-r border-slate-200/80 min-w-[190px]"
+                      className="py-3 px-3 border-r border-[#EFE8DC] min-w-[220px]"
                     >
                       <button
                         type="button"
                         onClick={() => toggleSort('name')}
-                        className="inline-flex items-center gap-1 hover:text-slate-950"
+                        className="inline-flex items-center gap-1 hover:text-[#1C1917] cursor-pointer"
                       >
-                        <span>Brand &amp; Product</span>
-                        <ArrowUpDown className="w-3 h-3 text-slate-400" aria-hidden="true" />
+                        <span>Product</span>
+                        <ArrowUpDown className="w-3 h-3 text-[#8C8277]" aria-hidden="true" />
                       </button>
                     </th>
                     <th
                       scope="col"
-                      className="py-2.5 px-2 border-r border-slate-200/80 w-16 text-center"
+                      className="py-3 px-2.5 border-r border-[#EFE8DC] w-20 text-center"
                     >
                       Photo
                     </th>
                     <th
                       scope="col"
-                      className="py-2.5 px-2.5 border-r border-slate-200/80 w-[155px]"
+                      className="py-3 px-3 border-r border-[#EFE8DC] w-[170px]"
                     >
-                      USFANS Product Link
+                      USFANS Link
                     </th>
                     <th
                       scope="col"
-                      className="py-2.5 px-2.5 border-r border-slate-200/80 w-[145px]"
+                      className="py-3 px-3 border-r border-[#EFE8DC] w-[155px]"
                     >
-                      Weidian / 1688 / Taobao
+                      Weidian / Taobao
                     </th>
                     <th
                       scope="col"
-                      className="py-2.5 px-2.5 border-r border-slate-200/80 w-[135px]"
+                      className="py-3 px-3 border-r border-[#EFE8DC] w-[150px]"
                     >
                       QC Photos
                     </th>
                     <th
                       scope="col"
-                      className="py-2.5 px-2.5 text-right border-r border-slate-200/80 w-24"
+                      className="py-3 pl-3 pr-4 text-right w-28"
                     >
                       <button
                         type="button"
                         onClick={() => toggleSort('price')}
-                        className="inline-flex items-center gap-1 hover:text-slate-950 ml-auto"
+                        className="inline-flex items-center gap-1 hover:text-[#1C1917] ml-auto cursor-pointer"
                       >
                         <span>Price</span>
-                        <ArrowUpDown className="w-3 h-3 text-slate-400" aria-hidden="true" />
-                      </button>
-                    </th>
-                    <th
-                      scope="col"
-                      className="py-2.5 px-2.5 text-right border-r border-slate-200/80 w-24"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleSort('rating')}
-                        className="inline-flex items-center gap-1 hover:text-slate-950 ml-auto"
-                      >
-                        <span>Rating</span>
-                        <ArrowUpDown className="w-3 h-3 text-slate-400" aria-hidden="true" />
-                      </button>
-                    </th>
-                    <th
-                      scope="col"
-                      className="py-2.5 pl-2.5 pr-4 text-right w-24"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleSort('monthlySales')}
-                        className="inline-flex items-center gap-1 hover:text-slate-950 ml-auto whitespace-nowrap"
-                      >
-                        <span>Sales/mo</span>
-                        <ArrowUpDown className="w-3 h-3 text-slate-400" aria-hidden="true" />
+                        <ArrowUpDown className="w-3 h-3 text-[#8C8277]" aria-hidden="true" />
                       </button>
                     </th>
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-slate-200 text-sm">
+                <tbody className="divide-y divide-[#F0E9DD] text-sm">
                   {paginated.slice.map((item, idx) => {
                     const rowNumber = paginated.startIndex + idx + 1;
 
@@ -406,28 +372,19 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
                       <tr
                         key={item.id}
                         data-testid="spreadsheet-row"
-                        className="bg-white transition-colors hover:bg-slate-50"
+                        className="bg-white transition-colors hover:bg-[#FCF9F4]"
                       >
-                        <td className="py-2 pl-3 pr-2 font-mono text-xs text-slate-400 tabular-nums border-r border-slate-200/60">
+                        <td className="py-2.5 pl-4 pr-2 font-mono text-xs text-[#8C8277] tabular-nums border-r border-[#F2EAE0]">
                           {rowNumber}
                         </td>
 
-                        <td className="py-2 px-2.5 border-r border-slate-200/60">
-                          <div className="font-medium text-slate-950 leading-snug">
+                        <td className="py-2.5 px-3 border-r border-[#F2EAE0]">
+                          <div className="font-medium text-[#1C1917] leading-snug">
                             {item.name}
-                          </div>
-                          <div className="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5 truncate max-w-[240px]">
-                            <span className="font-semibold text-slate-700">{item.brand}</span>
-                            {item.yupooUrl && item.sourceSite && (
-                              <span className="text-emerald-700 font-medium truncate">
-                                · {item.sourceSite}
-                              </span>
-                            )}
                           </div>
                         </td>
 
-                        {/* Product Image Directly Next to the Links */}
-                        <td className="py-1.5 px-2 border-r border-slate-200/60 text-center">
+                        <td className="py-2 px-2.5 border-r border-[#F2EAE0] text-center">
                           <div className="flex justify-center">
                             <ProductThumbnail
                               src={item.imageUrl}
@@ -438,57 +395,52 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
                           </div>
                         </td>
 
-                        {/* Direct USFANS Product Link Column */}
-                        <td className="py-2 px-2.5 border-r border-slate-200/60 font-mono text-xs">
+                        <td className="py-2.5 px-3 border-r border-[#F2EAE0] font-mono text-xs">
                           <a
                             href={item.usfansUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-zinc-800 hover:text-zinc-950 hover:underline truncate max-w-[155px]"
+                            className="inline-flex items-center gap-1 text-[#1C1917] hover:text-[#8B5E34] hover:underline truncate max-w-[165px]"
                             title={item.usfansUrl}
                           >
-                            <span className="truncate">
-                              {formatShortUrl(item.usfansUrl)}
-                            </span>
-                            <ArrowUpRight className="w-3 h-3 shrink-0 text-zinc-400" aria-hidden="true" />
+                            <span className="truncate">{formatShortUrl(item.usfansUrl)}</span>
+                            <ArrowUpRight className="w-3 h-3 shrink-0 text-[#A89F91]" aria-hidden="true" />
                           </a>
                         </td>
 
-                        {/* Direct Weidian / 1688 / Taobao Link Column */}
-                        <td className="py-2 px-2.5 border-r border-slate-200/60 font-mono text-xs">
+                        <td className="py-2.5 px-3 border-r border-[#F2EAE0] font-mono text-xs">
                           {item.referenceUrl ? (
                             <a
                               href={item.referenceUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-slate-700 hover:text-slate-950 hover:underline truncate max-w-[145px]"
+                              className="inline-flex items-center gap-1 text-[#57534E] hover:text-[#1C1917] hover:underline truncate max-w-[150px]"
                               title={item.referenceUrl}
                             >
-                              <span className="font-sans font-semibold text-slate-500">
+                              <span className="font-sans font-semibold text-[#6B6258]">
                                 {formatPlatformLabel(item.platform)}
                               </span>
-                              <span className="truncate text-slate-600">
+                              <span className="truncate text-[#78716C]">
                                 {item.itemId ? `#${item.itemId.slice(-6)}` : formatShortUrl(item.referenceUrl)}
                               </span>
-                              <ArrowUpRight className="w-3 h-3 shrink-0 text-slate-400" aria-hidden="true" />
+                              <ArrowUpRight className="w-3 h-3 shrink-0 text-[#A89F91]" aria-hidden="true" />
                             </a>
                           ) : (
-                            <span className="text-slate-400">—</span>
+                            <span className="text-[#A89F91]">—</span>
                           )}
                         </td>
 
-                        {/* Quality Check (Interactive FindQC Folder Vault + Seller Yupoo QC Album) */}
-                        <td className="py-2 px-2.5 border-r border-slate-200/60 text-xs whitespace-nowrap">
+                        <td className="py-2.5 px-3 border-r border-[#F2EAE0] text-xs whitespace-nowrap">
                           <div className="flex flex-col items-start gap-1">
                             <button
                               type="button"
                               onClick={() => onOpenQcVault(item)}
                               data-testid="open-qc-vault-btn"
-                              className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-900 hover:underline cursor-pointer"
-                              title={`Open FindQC photo folders for ${item.name}`}
+                              className="inline-flex items-center gap-1.5 font-semibold text-[#2F5D46] hover:text-[#1D3E2E] hover:underline cursor-pointer"
+                              title={`Open QC photos for ${item.name}`}
                             >
                               <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              <span>FindQC</span>
+                              <span>Open QC</span>
                               <FolderOpen className="w-3 h-3 shrink-0 opacity-75" aria-hidden="true" />
                             </button>
                             {item.yupooUrl && (
@@ -496,17 +448,12 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
                                 href={item.yupooUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-500 hover:text-zinc-950 hover:underline"
-                                title={
-                                  item.sourceSite === 'AAAAJersey'
-                                    ? 'Open AAAAJersey Yupoo QC Album (password: aaaajersey)'
-                                    : `Open ${item.sourceSite || 'Seller'} Yupoo QC Album`
-                                }
+                                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#78716C] hover:text-[#1C1917] hover:underline"
                               >
                                 <span>
                                   {item.sourceSite === 'AAAAJersey'
                                     ? 'Yupoo (pw: aaaajersey)'
-                                    : 'Yupoo QC Album'}
+                                    : 'Yupoo Album'}
                                 </span>
                                 <ArrowUpRight className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
                               </a>
@@ -514,25 +461,8 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
                           </div>
                         </td>
 
-                        {/* Price Column */}
-                        <td className="py-2 px-2.5 text-right border-r border-slate-200/60 font-mono text-sm font-medium text-slate-950 tabular-nums">
+                        <td className="py-2.5 pl-3 pr-4 text-right font-mono text-sm font-medium text-[#1C1917] tabular-nums">
                           {formatCurrency(item.price)}
-                        </td>
-
-                        {/* Rating Column */}
-                        <td className="py-2 px-2.5 text-right border-r border-slate-200/60 font-mono text-xs tabular-nums">
-                          <span className="inline-flex items-center justify-end gap-1 text-slate-800">
-                            <Star
-                              className="w-3.5 h-3.5 text-amber-500 fill-amber-500"
-                              aria-hidden="true"
-                            />
-                            <span className="font-medium">{item.rating.toFixed(1)}</span>
-                          </span>
-                        </td>
-
-                        {/* Monthly Sales Column */}
-                        <td className="py-2 pl-2.5 pr-4 text-right font-mono text-sm font-medium text-slate-900 tabular-nums">
-                          {item.monthlySales.toLocaleString()}
                         </td>
                       </tr>
                     );
@@ -542,7 +472,7 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
             </div>
 
             {/* Pagination Footer */}
-            <div className="px-4 py-3 border-t border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+            <div className="px-4 py-3 border-t border-[#E7DFD2] bg-[#F8F4EC]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#57534E]">
               <p className="font-mono tabular-nums">
                 Showing {(paginated.startIndex + 1).toLocaleString()}–
                 {paginated.endIndex.toLocaleString()} of {rows.length.toLocaleString()} products
@@ -553,19 +483,19 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
                   type="button"
                   disabled={paginated.page <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white border border-slate-200 rounded-md text-slate-700 hover:bg-slate-50 disabled:opacity-45"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-[#E7DFD2] rounded-lg text-[#1C1917] hover:bg-[#F3ECE1] disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Previous</span>
                 </button>
-                <span className="font-mono tabular-nums px-2 text-slate-700">
+                <span className="font-mono tabular-nums px-2 text-[#1C1917]">
                   Page {paginated.page} / {paginated.totalPages}
                 </span>
                 <button
                   type="button"
                   disabled={paginated.page >= paginated.totalPages}
                   onClick={() => setPage((p) => Math.min(paginated.totalPages, p + 1))}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white border border-slate-200 rounded-md text-slate-700 hover:bg-slate-50 disabled:opacity-45"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-[#E7DFD2] rounded-lg text-[#1C1917] hover:bg-[#F3ECE1] disabled:opacity-40 cursor-pointer"
                 >
                   <span>Next</span>
                   <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -576,11 +506,7 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
         )}
       </div>
 
-      <p className="text-xs text-slate-500">
-        Tip: Click any product photo to inspect full size, or open FindQC on any row to browse its QC folders.
-      </p>
-
-      {/* Product Photo Lightbox */}
+      {/* Product Studio Photo Lightbox */}
       <AnimatePresence>
         {previewItem && (
           <motion.div
@@ -588,7 +514,7 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/55 backdrop-blur-xs p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="preview-photo-title"
@@ -599,97 +525,85 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 8 }}
               transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-              className="bg-white border border-slate-200 rounded-xl w-full max-w-lg overflow-hidden shadow-2xl"
+              className="bg-white border border-[#E7DFD2] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-            <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <h3
-                  id="preview-photo-title"
-                  className="font-display text-sm font-bold text-slate-950 truncate"
-                >
-                  {previewItem.name}
-                </h3>
-                <p className="text-xs text-slate-500">
-                  {previewItem.brand} · {formatPlatformLabel(previewItem.platform)} ·{' '}
-                  {formatCurrency(previewItem.price)}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPreviewItem(null)}
-                aria-label="Close photo preview"
-                className="p-1.5 text-slate-400 hover:text-slate-700 rounded-md"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="bg-white p-6 flex items-center justify-center max-h-[60vh]">
-              {previewItem.imageUrl ? (
-                <img
-                  src={previewItem.imageUrl}
-                  alt={previewItem.name}
-                  referrerPolicy="no-referrer"
-                  className="max-h-[50vh] w-auto object-contain rounded-lg"
-                />
-              ) : (
-                <p className="text-sm text-slate-500 py-10">No product image attached yet.</p>
-              )}
-            </div>
-            <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={previewItem.usfansUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-teal-700 hover:underline"
-                >
-                  <span>Open on USFANS</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-                {previewItem.referenceUrl && (
-                  <a
-                    href={previewItem.referenceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-slate-600 hover:text-slate-950 hover:underline"
+              <div className="px-5 py-3.5 border-b border-[#E7DFD2] bg-[#FAF7F2] flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <h3
+                    id="preview-photo-title"
+                    className="font-display text-base font-bold text-[#1C1917] truncate"
                   >
-                    <span>Open {formatPlatformLabel(previewItem.platform)}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                )}
+                    {previewItem.name}
+                  </h3>
+                  <p className="text-xs font-mono text-[#6B6258] mt-0.5">
+                    {formatCurrency(previewItem.price)}
+                  </p>
+                </div>
                 <button
                   type="button"
-                  onClick={() => {
-                    const target = previewItem;
-                    setPreviewItem(null);
-                    onOpenQcVault(target);
-                  }}
-                  className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-900 hover:underline"
+                  onClick={() => setPreviewItem(null)}
+                  aria-label="Close photo preview"
+                  className="p-1.5 text-[#78716C] hover:text-[#1C1917] rounded-md cursor-pointer"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Open FindQC Folders</span>
-                  <FolderOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                  <X className="w-4 h-4" />
                 </button>
-                {previewItem.yupooUrl && (
-                  <a
-                    href={previewItem.yupooUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-zinc-600 hover:text-zinc-950 hover:underline"
-                  >
-                    <span>
-                      {previewItem.sourceSite === 'AAAAJersey'
-                        ? 'Yupoo (pw: aaaajersey)'
-                        : 'Yupoo QC Album'}
-                    </span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
+              </div>
+              <div className="bg-white p-6 flex items-center justify-center max-h-[60vh]">
+                {previewItem.imageUrl ? (
+                  <img
+                    src={previewItem.imageUrl}
+                    alt={previewItem.name}
+                    referrerPolicy="no-referrer"
+                    className="max-h-[50vh] w-auto object-contain rounded-lg"
+                  />
+                ) : (
+                  <p className="text-sm text-[#6B6258] py-10">No product image attached yet.</p>
                 )}
               </div>
-            </div>
+              <div className="px-5 py-3.5 bg-[#FAF7F2] border-t border-[#E7DFD2] flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={previewItem.usfansUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#1C1917] hover:text-[#8B5E34] hover:underline"
+                  >
+                    <span>Open on USFANS</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const target = previewItem;
+                      setPreviewItem(null);
+                      onOpenQcVault(target);
+                    }}
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#2F5D46] hover:text-[#1D3E2E] hover:underline cursor-pointer"
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Open QC Photos</span>
+                    <FolderOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                  {previewItem.yupooUrl && (
+                    <a
+                      href={previewItem.yupooUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-[#57534E] hover:text-[#1C1917] hover:underline"
+                    >
+                      <span>
+                        {previewItem.sourceSite === 'AAAAJersey'
+                          ? 'Yupoo (pw: aaaajersey)'
+                          : 'Yupoo Album'}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.div>
           </motion.div>
-        </motion.div>
         )}
       </AnimatePresence>
     </div>

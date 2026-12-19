@@ -313,6 +313,9 @@ export function parseMarketplaceLink(rawUrl: string): ParsedMarketplaceLink | nu
 export function hydrateCompactCatalog(rows: CompactCatalogRow[]): ProductItem[] {
   return rows.map((row) => {
     const cleaned = cleanProductTitleAndBrand(row.n, row.b);
+    const qcImages = Array.isArray(row.qci)
+      ? row.qci.filter((u): u is string => typeof u === 'string' && u.startsWith('http'))
+      : undefined;
     return {
       id: row.id,
       name: cleaned.name,
@@ -325,7 +328,8 @@ export function hydrateCompactCatalog(rows: CompactCatalogRow[]): ProductItem[] 
       qcUrl: row.qc || buildQcUrl(row.p, row.itemId),
       yupooUrl: row.y,
       imageUrl: row.i,
-      sourceSite: row.s || 'Verified Yupoo',
+      qcImages: qcImages && qcImages.length > 0 ? qcImages : undefined,
+      sourceSite: row.s || 'Yupoo Seller',
       price: row.pr,
       rating: row.rt,
       reviewsCount: row.rv,
@@ -333,8 +337,8 @@ export function hydrateCompactCatalog(rows: CompactCatalogRow[]): ProductItem[] 
       trendStatus: row.ts,
       trendDeltaPct: row.td,
       notes: row.y
-        ? `Verified Yupoo QC seller (${row.s}) · ${formatPlatformLabel(row.p)} #${row.itemId}`
-        : `${formatPlatformLabel(row.p)} #${row.itemId} · via ${row.s || 'Verified Yupoo'}`,
+        ? `${row.s || 'Yupoo Seller'} · ${formatPlatformLabel(row.p)} #${row.itemId}`
+        : `${formatPlatformLabel(row.p)} #${row.itemId} · ${row.s || 'Yupoo Seller'}`,
     };
   });
 }

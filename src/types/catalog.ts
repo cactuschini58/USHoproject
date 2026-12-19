@@ -9,7 +9,7 @@ export type CategoryTabId =
 export type SourcePlatform = 'weidian' | 'taobao' | '1688' | 'other';
 
 export type WorkspaceViewId =
-  | 'best-sellers'
+  | 'home'
   | 'dictionary'
   | CategoryTabId;
 
@@ -30,6 +30,7 @@ export interface ProductItem {
   qcUrl?: string;
   yupooUrl?: string;
   imageUrl: string;
+  qcImages?: string[];
   sourceSite?: string;
   price: number;
   rating: number;
@@ -55,6 +56,7 @@ export interface CompactCatalogRow {
   y?: string;
   raw?: string;
   i: string;
+  qci?: string[];
   pr: number;
   rt: number;
   rv: number;
