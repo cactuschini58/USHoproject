@@ -65,7 +65,7 @@ test('parseMarketplaceLink converts Weidian, Taobao, 1688, and USFANS links and 
   assert.equal(buildQcUrl('weidian', '7783113392'), 'https://findqc.com/detail/WD/7783113392');
 });
 
-test('bundled catalog is 100% verified Yupoo across all 14 exact sellers, zero Zara, trendy-only footwear, and 100% QC links', () => {
+test('bundled catalog has ~140 curated unique products, zero Yupoo images, 100% direct product-only photos, and 100% QC links', () => {
   const catalogPath = path.resolve(process.cwd(), 'public/usfans-catalog.json');
   const raw = JSON.parse(fs.readFileSync(catalogPath, 'utf8')) as CompactCatalogRow[];
   const hydrated = hydrateCompactCatalog(raw);
@@ -74,8 +74,24 @@ test('bundled catalog is 100% verified Yupoo across all 14 exact sellers, zero Z
   const allowedHosts = new Set(VERIFIED_YUPOO_SELLERS.map((s) => new URL(s.url).hostname.toLowerCase()));
   assert.equal(allowedHosts.size, 14);
 
-  assert.ok(hydrated.length >= 1400, `Expected >=1400 100%-Yupoo products, got ${hydrated.length}`);
+  assert.ok(
+    hydrated.length >= 135 && hydrated.length <= 155,
+    `Expected ~140 curated products, got ${hydrated.length}`
+  );
   assert.ok(hydrated.every((p) => !isSearchPlaceholderUrl(p.usfansUrl)));
+
+  // 100% unique IDs, names, itemIds, and image URLs (zero duplicate products or repeated photos)
+  assert.equal(new Set(hydrated.map((p) => p.id)).size, hydrated.length, 'Product IDs must be unique');
+  assert.equal(
+    new Set(hydrated.map((p) => `${p.brand.toLowerCase()}::${p.name.toLowerCase()}`)).size,
+    hydrated.length,
+    'Product brand + name pairs must be unique'
+  );
+  assert.equal(
+    new Set(hydrated.map((p) => p.imageUrl)).size,
+    hydrated.length,
+    'Every product must have its own unique image URL'
+  );
 
   // 100% of items in both catalog and seed MUST have a direct usfans.com/product/{1|2|3}/{id} URL (never a Yupoo link in USFANS Link!)
   for (const item of [...hydrated, ...SEED_USFANS_CATALOG]) {
@@ -92,40 +108,34 @@ test('bundled catalog is 100% verified Yupoo across all 14 exact sellers, zero Z
     );
   }
 
-  // Zero /api/img-proxy, binary tp:, GOAT missing placeholders, or unbundled photo.yupoo.com image URLs so GitHub Pages loads 100% cleanly
+  // Strictly zero Yupoo image URLs, zero proxies, zero seller/model CDN photos, zero placeholders
   assert.equal(
     hydrated.filter(
       (p) =>
-        (!p.imageUrl.startsWith('https://') && p.imageUrl !== './mystery-box.jpg') ||
+        !p.imageUrl.startsWith('https://image.goat.com/') ||
+        /yupoo/i.test(p.imageUrl) ||
         p.imageUrl.includes('/api/img-proxy') ||
-        p.imageUrl.includes('photo.yupoo.com') ||
+        p.imageUrl.includes('si.geilicdn.com') ||
         p.imageUrl.includes('placeholders/product_templates') ||
         p.imageUrl.startsWith('tp:')
     ).length,
     0,
-    'All catalog images must be direct HTTPS URLs or bundled ./mystery-box.jpg with zero proxies or placeholders'
+    'All catalog images must be direct product-only GOAT studio HTTPS URLs with zero Yupoo, proxies, or placeholders'
   );
 
-  // Zero unresolved "Designer" brands and Mystery Boxes use ./mystery-box.jpg
+  // Zero unresolved "Designer" brands
   assert.equal(
     hydrated.filter((p) => /^designer$/i.test(p.brand)).length,
     0,
     'All Designer brands must be resolved to authentic brands'
   );
-  const mysteryBoxes = hydrated.filter((p) => /mystery\s+box/i.test(p.name));
-  assert.ok(mysteryBoxes.length >= 5, 'Expected mystery box items in catalog');
-  assert.ok(
-    mysteryBoxes.every((p) => p.imageUrl === './mystery-box.jpg'),
-    'Every Mystery Box item must use ./mystery-box.jpg'
-  );
 
-  // Maison Margiela GATs must preserve distinct colorways and matching photos
+  // Maison Margiela GATs preserve distinct colorways and matching photos
   const margielaGats = hydrated.filter(
     (p) => p.brand === 'Maison Margiela' && /\bGAT\b/i.test(p.name)
   );
-  assert.ok(margielaGats.length >= 20, `Expected >=20 Margiela GAT colorways, got ${margielaGats.length}`);
-  const uniqueGatImages = new Set(margielaGats.map((p) => p.imageUrl));
-  assert.ok(uniqueGatImages.size >= 15, `Expected >=15 distinct GAT colorway images, got ${uniqueGatImages.size}`);
+  assert.ok(margielaGats.length >= 2, `Expected >=2 Margiela GAT colorways, got ${margielaGats.length}`);
+  assert.equal(new Set(margielaGats.map((p) => p.imageUrl)).size, margielaGats.length);
 
   // 100% QC photo links (FindQC detail URL or direct Yupoo album QC URL)
   assert.ok(
@@ -154,7 +164,7 @@ test('bundled catalog is 100% verified Yupoo across all 14 exact sellers, zero Z
     );
   }
 
-  // All verified Yupoo sellers with direct USFans/marketplace links represented across the catalog
+  // All 13 active verified sellers represented across the catalog
   for (const seller of [
     'Koala (2335499519)',
     '3MadMan',
@@ -176,11 +186,20 @@ test('bundled catalog is 100% verified Yupoo across all 14 exact sellers, zero Z
     );
   }
 
-  // Curated trendy footwear & denim/jeans counts
+  // All 6 categories populated cleanly
   const shoes = hydrated.filter((p) => p.category === 'footwear');
-  assert.ok(shoes.length >= 150, `Expected >=150 curated trendy shoes, got ${shoes.length}`);
+  assert.ok(shoes.length >= 30, `Expected >=30 curated trendy shoes, got ${shoes.length}`);
+  const tops = hydrated.filter((p) => p.category === 'tops-hoodies');
+  assert.ok(tops.length >= 30, `Expected >=30 tops & hoodies, got ${tops.length}`);
+  const outerwear = hydrated.filter((p) => p.category === 'outerwear');
+  assert.ok(outerwear.length >= 20, `Expected >=20 outerwear items, got ${outerwear.length}`);
   const bottomsDenim = hydrated.filter((p) => p.category === 'bottoms-denim');
-  assert.ok(bottomsDenim.length >= 130, `Expected >=130 bottoms & denim items, got ${bottomsDenim.length}`);
+  assert.ok(bottomsDenim.length >= 18, `Expected >=18 bottoms & denim items, got ${bottomsDenim.length}`);
+  const accessories = hydrated.filter((p) => p.category === 'accessories');
+  assert.ok(accessories.length >= 15, `Expected >=15 accessories, got ${accessories.length}`);
+  const furniture = hydrated.filter((p) => p.category === 'furniture');
+  assert.ok(furniture.length >= 6, `Expected >=6 furniture items, got ${furniture.length}`);
+
   const bannedShoes = shoes.filter((p) =>
     /\b(loro piana|brunello cucinelli|bally|hugo boss|ferragamo|loafer|moccasin)\b/i.test(
       `${p.brand} ${p.name}`
@@ -382,7 +401,7 @@ test('searchCatalogProducts handles natural-language stock questions, price filt
   const hydrated = hydrateCompactCatalog(raw);
 
   const margiela = searchCatalogProducts(hydrated, 'Do you have Maison Margiela GAT?');
-  assert.ok(margiela.totalMatches >= 10, `Expected >=10 Margiela GAT matches, got ${margiela.totalMatches}`);
+  assert.ok(margiela.totalMatches >= 2, `Expected >=2 Margiela GAT matches, got ${margiela.totalMatches}`);
   assert.ok(margiela.matches[0].brand === 'Maison Margiela');
 
   const budgetJordan = searchCatalogProducts(hydrated, 'Jordan 4 under $70');

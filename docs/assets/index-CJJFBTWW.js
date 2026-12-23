@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-CyHt0jPE.js","./rolldown-runtime-C78Zp_UF.js","./measure-vah5VMbT.js","./drag-measure-DIM02Tkl.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-CC5VCb4Z.js","./rolldown-runtime-C78Zp_UF.js","./measure-CXNjCCa6.js","./drag-measure-CNBusRUJ.js"])))=>i.map(i=>d[i]);
 import { n as __toESM, t as __commonJSMin } from "./rolldown-runtime-C78Zp_UF.js";
 // \0vite/modulepreload-polyfill.js
 (function polyfill() {
@@ -20899,7 +20899,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 var featureLoaders = {
 	layout: {
 		keys: ["layout"],
-		load: () => __vitePreload(() => import("./layout-fetched-CyHt0jPE.js").then((m) => m.layout), __vite__mapDeps([0,1,2]), import.meta.url)
+		load: () => __vitePreload(() => import("./layout-fetched-CC5VCb4Z.js").then((m) => m.layout), __vite__mapDeps([0,1,2]), import.meta.url)
 	},
 	drag: {
 		keys: ["drag", "pan"],
@@ -20907,7 +20907,7 @@ var featureLoaders = {
 		* A press made before the code arrives starts a drag once it does.
 		*/
 		whileLoading: watchEarlyPresses,
-		load: () => __vitePreload(() => import("./drag-measure-DIM02Tkl.js").then((m) => m.dragMeasure), __vite__mapDeps([3,2]), import.meta.url)
+		load: () => __vitePreload(() => import("./drag-measure-CNBusRUJ.js").then((m) => m.dragMeasure), __vite__mapDeps([3,2]), import.meta.url)
 	}
 };
 // node_modules/framer-motion/dist/es/render/components/motion-async/proxy.mjs

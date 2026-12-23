@@ -10,3 +10,8 @@ firebase-applet-config.json
 data/
 .playwright-cli/
 .aistudio/
+.vite/
+tmp/
+*.tmp
+*.bak
+Thumbs.db
