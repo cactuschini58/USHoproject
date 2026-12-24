@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-mIkyUGk7.js","./rolldown-runtime-C78Zp_UF.js","./measure-DbetkLYa.js","./drag-measure-pZYx5DRD.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-DYF1bZgw.js","./rolldown-runtime-C78Zp_UF.js","./measure-DG0UeKd2.js","./drag-measure-C0M6pTAE.js"])))=>i.map(i=>d[i]);
 import { n as __toESM, t as __commonJSMin } from "./rolldown-runtime-C78Zp_UF.js";
 // \0vite/modulepreload-polyfill.js
 (function polyfill() {
@@ -27,7 +27,7 @@ import { n as __toESM, t as __commonJSMin } from "./rolldown-runtime-C78Zp_UF.js
 		if (link.ep) return;
 		link.ep = true;
 		const fetchOpts = getFetchOpts(link);
-		fetch(link.href, fetchOpts);
+		fetch(link.href, fetchOpts).catch(() => {});
 	}
 })();
 // node_modules/react/cjs/react.production.js
@@ -41,20 +41,7 @@ import { n as __toESM, t as __commonJSMin } from "./rolldown-runtime-C78Zp_UF.js
 * LICENSE file in the root directory of this source tree.
 */
 var require_react_production = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
-	var REACT_PORTAL_TYPE = Symbol.for("react.portal");
-	var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
-	var REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode");
-	var REACT_PROFILER_TYPE = Symbol.for("react.profiler");
-	var REACT_CONSUMER_TYPE = Symbol.for("react.consumer");
-	var REACT_CONTEXT_TYPE = Symbol.for("react.context");
-	var REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref");
-	var REACT_SUSPENSE_TYPE = Symbol.for("react.suspense");
-	var REACT_MEMO_TYPE = Symbol.for("react.memo");
-	var REACT_LAZY_TYPE = Symbol.for("react.lazy");
-	var REACT_ACTIVITY_TYPE = Symbol.for("react.activity");
-	var REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition");
-	var MAYBE_ITERATOR_SYMBOL = Symbol.iterator;
+	var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator;
 	function getIteratorFn(maybeIterable) {
 		if (null === maybeIterable || "object" !== typeof maybeIterable) return null;
 		maybeIterable = MAYBE_ITERATOR_SYMBOL && maybeIterable[MAYBE_ITERATOR_SYMBOL] || maybeIterable["@@iterator"];
@@ -67,9 +54,7 @@ var require_react_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 		enqueueForceUpdate: function() {},
 		enqueueReplaceState: function() {},
 		enqueueSetState: function() {}
-	};
-	var assign = Object.assign;
-	var emptyObject = {};
+	}, assign = Object.assign, emptyObject = {};
 	function Component(props, context, updater) {
 		this.props = props;
 		this.context = context;
@@ -103,8 +88,7 @@ var require_react_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 		A: null,
 		T: null,
 		S: null
-	};
-	var hasOwnProperty = Object.prototype.hasOwnProperty;
+	}, hasOwnProperty = Object.prototype.hasOwnProperty;
 	function ReactElement(type, key, props) {
 		var refProp = props.ref;
 		return {
@@ -473,18 +457,7 @@ var require_scheduler_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return localDate.now() - initialTime;
 		};
 	}
-	var taskQueue = [];
-	var timerQueue = [];
-	var taskIdCounter = 1;
-	var currentTask = null;
-	var currentPriorityLevel = 3;
-	var isPerformingWork = !1;
-	var isHostCallbackScheduled = !1;
-	var isHostTimeoutScheduled = !1;
-	var needsPaint = !1;
-	var localSetTimeout = "function" === typeof setTimeout ? setTimeout : null;
-	var localClearTimeout = "function" === typeof clearTimeout ? clearTimeout : null;
-	var localSetImmediate = "undefined" !== typeof setImmediate ? setImmediate : null;
+	var taskQueue = [], timerQueue = [], taskIdCounter = 1, currentTask = null, currentPriorityLevel = 3, isPerformingWork = !1, isHostCallbackScheduled = !1, isHostTimeoutScheduled = !1, needsPaint = !1, localSetTimeout = "function" === typeof setTimeout ? setTimeout : null, localClearTimeout = "function" === typeof clearTimeout ? clearTimeout : null, localSetImmediate = "undefined" !== typeof setImmediate ? setImmediate : null;
 	function advanceTimers(currentTime) {
 		for (var timer = peek(timerQueue); null !== timer;) {
 			if (null === timer.callback) pop(timerQueue);
@@ -502,10 +475,7 @@ var require_scheduler_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 			null !== firstTimer && requestHostTimeout(handleTimeout, firstTimer.startTime - currentTime);
 		}
 	}
-	var isMessageLoopRunning = !1;
-	var taskTimeoutID = -1;
-	var frameInterval = 5;
-	var startTime = -1;
+	var isMessageLoopRunning = !1, taskTimeoutID = -1, frameInterval = 5, startTime = -1;
 	function shouldYieldToHost() {
 		return needsPaint ? !0 : exports.unstable_now() - startTime < frameInterval ? !1 : !0;
 	}
@@ -715,10 +685,7 @@ var require_react_dom_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 		},
 		p: 0,
 		findDOMNode: null
-	};
-	var REACT_PORTAL_TYPE = Symbol.for("react.portal");
-	var REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable");
-	var REACT_OPTIMISTIC_KEY = Symbol.for("react.optimistic_key");
+	}, REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = Symbol.for("react.optimistic_key");
 	function createPortal$1(children, containerInfo, implementation) {
 		var key = 3 < arguments.length && void 0 !== arguments[3] ? arguments[3] : null;
 		return {
@@ -854,9 +821,7 @@ var require_react_dom = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 * LICENSE file in the root directory of this source tree.
 */
 var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var Scheduler = require_scheduler();
-	var React = require_react();
-	var ReactDOM = require_react_dom();
+	var Scheduler = require_scheduler(), React = require_react(), ReactDOM = require_react_dom();
 	function formatProdErrorMessage(code) {
 		var url = "https://react.dev/errors/" + code;
 		if (1 < arguments.length) {
@@ -1019,8 +984,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			default: throw Error(formatProdErrorMessage(559));
 		}
 	}
-	var searchTarget = null;
-	var searchBoundary = null;
+	var searchTarget = null, searchBoundary = null;
 	function isFiberPrecedingCheck(child, target, boundary) {
 		return child === boundary ? !0 : child === target ? (searchTarget = child, !0) : !1;
 	}
@@ -1047,26 +1011,9 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		}
 		return null;
 	}
-	var assign = Object.assign;
-	var REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element");
-	var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
-	var REACT_PORTAL_TYPE = Symbol.for("react.portal");
-	var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
-	var REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode");
-	var REACT_PROFILER_TYPE = Symbol.for("react.profiler");
-	var REACT_CONSUMER_TYPE = Symbol.for("react.consumer");
-	var REACT_CONTEXT_TYPE = Symbol.for("react.context");
-	var REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref");
-	var REACT_SUSPENSE_TYPE = Symbol.for("react.suspense");
-	var REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list");
-	var REACT_MEMO_TYPE = Symbol.for("react.memo");
-	var REACT_LAZY_TYPE = Symbol.for("react.lazy");
-	var REACT_ACTIVITY_TYPE = Symbol.for("react.activity");
-	var REACT_LEGACY_HIDDEN_TYPE = Symbol.for("react.legacy_hidden");
-	var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel");
-	var REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition");
-	var REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable");
-	var MAYBE_ITERATOR_SYMBOL = Symbol.iterator;
+	var assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy");
+	var REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_LEGACY_HIDDEN_TYPE = Symbol.for("react.legacy_hidden");
+	var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel"), REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition"), REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator;
 	function getIteratorFn(maybeIterable) {
 		if (null === maybeIterable || "object" !== typeof maybeIterable) return null;
 		maybeIterable = MAYBE_ITERATOR_SYMBOL && maybeIterable[MAYBE_ITERATOR_SYMBOL] || maybeIterable["@@iterator"];
@@ -1105,17 +1052,12 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		}
 		return null;
 	}
-	var isArrayImpl = Array.isArray;
-	var ReactSharedInternals = React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
-	var ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
-	var sharedNotPendingObject = {
+	var isArrayImpl = Array.isArray, ReactSharedInternals = React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, sharedNotPendingObject = {
 		pending: !1,
 		data: null,
 		method: null,
 		action: null
-	};
-	var valueStack = [];
-	var index = -1;
+	}, valueStack = [], index = -1;
 	function createCursor(defaultValue) {
 		return { current: defaultValue };
 	}
@@ -1127,10 +1069,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		valueStack[index] = cursor.current;
 		cursor.current = value;
 	}
-	var contextStackCursor = createCursor(null);
-	var contextFiberStackCursor = createCursor(null);
-	var rootInstanceStackCursor = createCursor(null);
-	var hostTransitionProviderCursor = createCursor(null);
+	var contextStackCursor = createCursor(null), contextFiberStackCursor = createCursor(null), rootInstanceStackCursor = createCursor(null), hostTransitionProviderCursor = createCursor(null);
 	function pushHostContainer(fiber, nextRootInstance) {
 		push(rootInstanceStackCursor, nextRootInstance);
 		push(contextFiberStackCursor, fiber);
@@ -1170,8 +1109,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		contextFiberStackCursor.current === fiber && (pop(contextStackCursor), pop(contextFiberStackCursor));
 		hostTransitionProviderCursor.current === fiber && (pop(hostTransitionProviderCursor), HostTransitionContext._currentValue = sharedNotPendingObject);
 	}
-	var prefix;
-	var suffix;
+	var prefix, suffix;
 	function describeBuiltInComponentFrame(name) {
 		if (void 0 === prefix) try {
 			throw Error();
@@ -1292,38 +1230,19 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			return "\nError generating stack: " + x.message + "\n" + x.stack;
 		}
 	}
-	var hasOwnProperty = Object.prototype.hasOwnProperty;
-	var scheduleCallback$3 = Scheduler.unstable_scheduleCallback;
-	var cancelCallback$1 = Scheduler.unstable_cancelCallback;
-	var shouldYield = Scheduler.unstable_shouldYield;
-	var requestPaint = Scheduler.unstable_requestPaint;
-	var now = Scheduler.unstable_now;
-	var getCurrentPriorityLevel = Scheduler.unstable_getCurrentPriorityLevel;
-	var ImmediatePriority = Scheduler.unstable_ImmediatePriority;
-	var UserBlockingPriority = Scheduler.unstable_UserBlockingPriority;
-	var NormalPriority$1 = Scheduler.unstable_NormalPriority;
-	var LowPriority = Scheduler.unstable_LowPriority;
-	var IdlePriority = Scheduler.unstable_IdlePriority;
-	var log$1 = Scheduler.log;
-	var unstable_setDisableYieldValue = Scheduler.unstable_setDisableYieldValue;
-	var rendererID = null;
-	var injectedHook = null;
+	var hasOwnProperty = Object.prototype.hasOwnProperty, scheduleCallback$3 = Scheduler.unstable_scheduleCallback, cancelCallback$1 = Scheduler.unstable_cancelCallback, shouldYield = Scheduler.unstable_shouldYield, requestPaint = Scheduler.unstable_requestPaint, now = Scheduler.unstable_now, getCurrentPriorityLevel = Scheduler.unstable_getCurrentPriorityLevel, ImmediatePriority = Scheduler.unstable_ImmediatePriority, UserBlockingPriority = Scheduler.unstable_UserBlockingPriority, NormalPriority$1 = Scheduler.unstable_NormalPriority, LowPriority = Scheduler.unstable_LowPriority, IdlePriority = Scheduler.unstable_IdlePriority, log$1 = Scheduler.log, unstable_setDisableYieldValue = Scheduler.unstable_setDisableYieldValue, rendererID = null, injectedHook = null;
 	function setIsStrictModeForDevtools(newIsStrictMode) {
 		"function" === typeof log$1 && unstable_setDisableYieldValue(newIsStrictMode);
 		if (injectedHook && "function" === typeof injectedHook.setStrictMode) try {
 			injectedHook.setStrictMode(rendererID, newIsStrictMode);
 		} catch (err) {}
 	}
-	var clz32 = Math.clz32 ? Math.clz32 : clz32Fallback;
-	var log = Math.log;
-	var LN2 = Math.LN2;
+	var clz32 = Math.clz32 ? Math.clz32 : clz32Fallback, log = Math.log, LN2 = Math.LN2;
 	function clz32Fallback(x) {
 		x >>>= 0;
 		return 0 === x ? 32 : 31 - (log(x) / LN2 | 0) | 0;
 	}
-	var nextTransitionUpdateLane = 256;
-	var nextTransitionDeferredLane = 262144;
-	var nextRetryLane = 4194304;
+	var nextTransitionUpdateLane = 256, nextTransitionDeferredLane = 262144, nextRetryLane = 4194304;
 	function getHighestPriorityLanes(lanes) {
 		var pendingSyncLanes = lanes & 42;
 		if (0 !== pendingSyncLanes) return pendingSyncLanes;
@@ -1535,16 +1454,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			ReactDOMSharedInternals.p = previousPriority;
 		}
 	}
-	var randomKey = Math.random().toString(36).slice(2);
-	var internalInstanceKey = "__reactFiber$" + randomKey;
-	var internalPropsKey = "__reactProps$" + randomKey;
-	var internalContainerInstanceKey = "__reactContainer$" + randomKey;
-	var internalEventHandlersKey = "__reactEvents$" + randomKey;
-	var internalEventHandlerListenersKey = "__reactListeners$" + randomKey;
-	var internalEventHandlesSetKey = "__reactHandles$" + randomKey;
-	var internalRootNodeResourcesKey = "__reactResources$" + randomKey;
-	var internalHoistableMarker = "__reactMarker$" + randomKey;
-	var internalLoadPendingKey = "__reactLoad$" + randomKey;
+	var randomKey = Math.random().toString(36).slice(2), internalInstanceKey = "__reactFiber$" + randomKey, internalPropsKey = "__reactProps$" + randomKey, internalContainerInstanceKey = "__reactContainer$" + randomKey, internalEventHandlersKey = "__reactEvents$" + randomKey, internalEventHandlerListenersKey = "__reactListeners$" + randomKey, internalEventHandlesSetKey = "__reactHandles$" + randomKey, internalRootNodeResourcesKey = "__reactResources$" + randomKey, internalHoistableMarker = "__reactMarker$" + randomKey, internalLoadPendingKey = "__reactLoad$" + randomKey;
 	function detachDeletedInstance(node) {
 		delete node[internalInstanceKey];
 		delete node[internalPropsKey];
@@ -1594,8 +1504,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	function clearPendingLoadOnNode(node) {
 		node[internalLoadPendingKey] = void 0;
 	}
-	var allNativeEvents = /* @__PURE__ */ new Set();
-	var registrationNameDependencies = {};
+	var allNativeEvents = /* @__PURE__ */ new Set(), registrationNameDependencies = {};
 	function registerTwoPhaseEvent(registrationName, dependencies) {
 		registerDirectEvent(registrationName, dependencies);
 		registerDirectEvent(registrationName + "Capture", dependencies);
@@ -1604,9 +1513,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		registrationNameDependencies[registrationName] = dependencies;
 		for (registrationName = 0; registrationName < dependencies.length; registrationName++) allNativeEvents.add(dependencies[registrationName]);
 	}
-	var VALID_ATTRIBUTE_NAME_REGEX = RegExp("^[:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD][:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$");
-	var illegalAttributeNameCache = {};
-	var validatedAttributeNameCache = {};
+	var VALID_ATTRIBUTE_NAME_REGEX = RegExp("^[:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD][:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$"), illegalAttributeNameCache = {}, validatedAttributeNameCache = {};
 	function isAttributeNameSafe(attributeName) {
 		if (hasOwnProperty.call(validatedAttributeNameCache, attributeName)) return !0;
 		if (hasOwnProperty.call(illegalAttributeNameCache, attributeName)) return !1;
@@ -1930,8 +1837,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		["writingMode", "writing-mode"],
 		["xmlnsXlink", "xmlns:xlink"],
 		["xHeight", "x-height"]
-	]);
-	var isJavaScriptProtocol = /^[\u0000-\u001F ]*j[\r\n\t]*a[\r\n\t]*v[\r\n\t]*a[\r\n\t]*s[\r\n\t]*c[\r\n\t]*r[\r\n\t]*i[\r\n\t]*p[\r\n\t]*t[\r\n\t]*:/i;
+	]), isJavaScriptProtocol = /^[\u0000-\u001F ]*j[\r\n\t]*a[\r\n\t]*v[\r\n\t]*a[\r\n\t]*s[\r\n\t]*c[\r\n\t]*r[\r\n\t]*i[\r\n\t]*p[\r\n\t]*t[\r\n\t]*:/i;
 	function sanitizeURL(url) {
 		return isJavaScriptProtocol.test("" + url) ? "javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')" : url;
 	}
@@ -1942,8 +1848,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		nativeEvent.correspondingUseElement && (nativeEvent = nativeEvent.correspondingUseElement);
 		return 3 === nativeEvent.nodeType ? nativeEvent.parentNode : nativeEvent;
 	}
-	var restoreTarget = null;
-	var restoreQueue = null;
+	var restoreTarget = null, restoreQueue = null;
 	function restoreStateOfTarget(target) {
 		var internalInstance = getInstanceFromNode(target);
 		if (internalInstance && (target = internalInstance.stateNode)) {
@@ -2012,8 +1917,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		if (stateNode && "function" !== typeof stateNode) throw Error(formatProdErrorMessage(231, registrationName, typeof stateNode));
 		return stateNode;
 	}
-	var canUseDOM = !("undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement);
-	var passiveBrowserEventsSupported = !1;
+	var canUseDOM = !("undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement), passiveBrowserEventsSupported = !1;
 	if (canUseDOM) try {
 		var options = {};
 		Object.defineProperty(options, "passive", { get: function() {
@@ -2024,9 +1928,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	} catch (e) {
 		passiveBrowserEventsSupported = !1;
 	}
-	var root = null;
-	var startText = null;
-	var fallbackText = null;
+	var root = null, startText = null, fallbackText = null;
 	function getData() {
 		if (fallbackText) return fallbackText;
 		var start, startValue = startText, startLength = startValue.length, end, endValue = "value" in root ? root.value : root.textContent, endLength = endValue.length;
@@ -2084,17 +1986,10 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		},
 		defaultPrevented: 0,
 		isTrusted: 0
-	};
-	var SyntheticEvent = createSyntheticEvent(EventInterface);
-	var UIEventInterface = assign({}, EventInterface, {
+	}, SyntheticEvent = createSyntheticEvent(EventInterface), UIEventInterface = assign({}, EventInterface, {
 		view: 0,
 		detail: 0
-	});
-	var SyntheticUIEvent = createSyntheticEvent(UIEventInterface);
-	var lastMovementX;
-	var lastMovementY;
-	var lastMouseEvent;
-	var MouseEventInterface = assign({}, UIEventInterface, {
+	}), SyntheticUIEvent = createSyntheticEvent(UIEventInterface), lastMovementX, lastMovementY, lastMouseEvent, MouseEventInterface = assign({}, UIEventInterface, {
 		screenX: 0,
 		screenY: 0,
 		clientX: 0,
@@ -2119,20 +2014,13 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		movementY: function(event) {
 			return "movementY" in event ? event.movementY : lastMovementY;
 		}
-	});
-	var SyntheticMouseEvent = createSyntheticEvent(MouseEventInterface);
-	var SyntheticDragEvent = createSyntheticEvent(assign({}, MouseEventInterface, { dataTransfer: 0 }));
-	var SyntheticFocusEvent = createSyntheticEvent(assign({}, UIEventInterface, { relatedTarget: 0 }));
-	var SyntheticAnimationEvent = createSyntheticEvent(assign({}, EventInterface, {
+	}), SyntheticMouseEvent = createSyntheticEvent(MouseEventInterface), SyntheticDragEvent = createSyntheticEvent(assign({}, MouseEventInterface, { dataTransfer: 0 })), SyntheticFocusEvent = createSyntheticEvent(assign({}, UIEventInterface, { relatedTarget: 0 })), SyntheticAnimationEvent = createSyntheticEvent(assign({}, EventInterface, {
 		animationName: 0,
 		elapsedTime: 0,
 		pseudoElement: 0
-	}));
-	var SyntheticClipboardEvent = createSyntheticEvent(assign({}, EventInterface, { clipboardData: function(event) {
+	})), SyntheticClipboardEvent = createSyntheticEvent(assign({}, EventInterface, { clipboardData: function(event) {
 		return "clipboardData" in event ? event.clipboardData : window.clipboardData;
-	} }));
-	var SyntheticCompositionEvent = createSyntheticEvent(assign({}, EventInterface, { data: 0 }));
-	var normalizeKey = {
+	} })), SyntheticCompositionEvent = createSyntheticEvent(assign({}, EventInterface, { data: 0 })), normalizeKey = {
 		Esc: "Escape",
 		Spacebar: " ",
 		Left: "ArrowLeft",
@@ -2145,8 +2033,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		Apps: "ContextMenu",
 		Scroll: "ScrollLock",
 		MozPrintableKey: "Unidentified"
-	};
-	var translateToKey = {
+	}, translateToKey = {
 		8: "Backspace",
 		9: "Tab",
 		12: "Clear",
@@ -2183,8 +2070,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		144: "NumLock",
 		145: "ScrollLock",
 		224: "Meta"
-	};
-	var modifierKeyToProp = {
+	}, modifierKeyToProp = {
 		Alt: "altKey",
 		Control: "ctrlKey",
 		Meta: "metaKey",
@@ -2223,8 +2109,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		which: function(event) {
 			return "keypress" === event.type ? getEventCharCode(event) : "keydown" === event.type || "keyup" === event.type ? event.keyCode : 0;
 		}
-	}));
-	var SyntheticPointerEvent = createSyntheticEvent(assign({}, MouseEventInterface, {
+	})), SyntheticPointerEvent = createSyntheticEvent(assign({}, MouseEventInterface, {
 		pointerId: 0,
 		width: 0,
 		height: 0,
@@ -2235,9 +2120,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		twist: 0,
 		pointerType: 0,
 		isPrimary: 0
-	}));
-	var SyntheticSubmitEvent = createSyntheticEvent(assign({}, EventInterface, { submitter: 0 }));
-	var SyntheticTouchEvent = createSyntheticEvent(assign({}, UIEventInterface, {
+	})), SyntheticSubmitEvent = createSyntheticEvent(assign({}, EventInterface, { submitter: 0 })), SyntheticTouchEvent = createSyntheticEvent(assign({}, UIEventInterface, {
 		touches: 0,
 		targetTouches: 0,
 		changedTouches: 0,
@@ -2246,13 +2129,11 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		ctrlKey: 0,
 		shiftKey: 0,
 		getModifierState: getEventModifierState
-	}));
-	var SyntheticTransitionEvent = createSyntheticEvent(assign({}, EventInterface, {
+	})), SyntheticTransitionEvent = createSyntheticEvent(assign({}, EventInterface, {
 		propertyName: 0,
 		elapsedTime: 0,
 		pseudoElement: 0
-	}));
-	var SyntheticWheelEvent = createSyntheticEvent(assign({}, MouseEventInterface, {
+	})), SyntheticWheelEvent = createSyntheticEvent(assign({}, MouseEventInterface, {
 		deltaX: function(event) {
 			return "deltaX" in event ? event.deltaX : "wheelDeltaX" in event ? -event.wheelDeltaX : 0;
 		},
@@ -2261,25 +2142,18 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		},
 		deltaZ: 0,
 		deltaMode: 0
-	}));
-	var SyntheticToggleEvent = createSyntheticEvent(assign({}, EventInterface, {
+	})), SyntheticToggleEvent = createSyntheticEvent(assign({}, EventInterface, {
 		newState: 0,
 		oldState: 0,
 		source: 0
-	}));
-	var END_KEYCODES = [
+	})), END_KEYCODES = [
 		9,
 		13,
 		27,
 		32
-	];
-	var canUseCompositionEvent = canUseDOM && "CompositionEvent" in window;
-	var documentMode = null;
+	], canUseCompositionEvent = canUseDOM && "CompositionEvent" in window, documentMode = null;
 	canUseDOM && "documentMode" in document && (documentMode = document.documentMode);
-	var canUseTextInputEvent = canUseDOM && "TextEvent" in window && !documentMode;
-	var useFallbackCompositionData = canUseDOM && (!canUseCompositionEvent || documentMode && 8 < documentMode && 11 >= documentMode);
-	var SPACEBAR_CHAR = String.fromCharCode(32);
-	var hasSpaceKeypress = !1;
+	var canUseTextInputEvent = canUseDOM && "TextEvent" in window && !documentMode, useFallbackCompositionData = canUseDOM && (!canUseCompositionEvent || documentMode && 8 < documentMode && 11 >= documentMode), SPACEBAR_CHAR = String.fromCharCode(32), hasSpaceKeypress = !1;
 	function isFallbackCompositionEnd(domEventName, nativeEvent) {
 		switch (domEventName) {
 			case "keyup": return -1 !== END_KEYCODES.indexOf(nativeEvent.keyCode);
@@ -2349,8 +2223,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			listeners: inst
 		}));
 	}
-	var activeElement$1 = null;
-	var activeElementInst$1 = null;
+	var activeElement$1 = null, activeElementInst$1 = null;
 	function runEventInBatch(dispatchQueue) {
 		processDispatchQueue(dispatchQueue, 0);
 	}
@@ -2470,11 +2343,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		var nodeName = elem && elem.nodeName && elem.nodeName.toLowerCase();
 		return nodeName && ("input" === nodeName && ("text" === elem.type || "search" === elem.type || "tel" === elem.type || "url" === elem.type || "password" === elem.type) || "textarea" === nodeName || "true" === elem.contentEditable);
 	}
-	var skipSelectionChangeEvent = canUseDOM && "documentMode" in document && 11 >= document.documentMode;
-	var activeElement = null;
-	var activeElementInst = null;
-	var lastSelection = null;
-	var mouseDown = !1;
+	var skipSelectionChangeEvent = canUseDOM && "documentMode" in document && 11 >= document.documentMode, activeElement = null, activeElementInst = null, lastSelection = null, mouseDown = !1;
 	function constructSelectEvent(dispatchQueue, nativeEvent, nativeEventTarget) {
 		var doc = nativeEventTarget.window === nativeEventTarget ? nativeEventTarget.document : 9 === nativeEventTarget.nodeType ? nativeEventTarget : nativeEventTarget.ownerDocument;
 		mouseDown || null == activeElement || activeElement !== getActiveElement(doc) || (doc = activeElement, "selectionStart" in doc && hasSelectionCapabilities(doc) ? doc = {
@@ -2505,9 +2374,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		transitionstart: makePrefixMap("Transition", "TransitionStart"),
 		transitioncancel: makePrefixMap("Transition", "TransitionCancel"),
 		transitionend: makePrefixMap("Transition", "TransitionEnd")
-	};
-	var prefixedEventNames = {};
-	var style = {};
+	}, prefixedEventNames = {}, style = {};
 	canUseDOM && (style = document.createElement("div").style, "AnimationEvent" in window || (delete vendorPrefixes.animationend.animation, delete vendorPrefixes.animationiteration.animation, delete vendorPrefixes.animationstart.animation), "TransitionEvent" in window || delete vendorPrefixes.transitionend.transition);
 	function getVendorPrefixedEventName(eventName) {
 		if (prefixedEventNames[eventName]) return prefixedEventNames[eventName];
@@ -2516,15 +2383,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		for (styleProp in prefixMap) if (prefixMap.hasOwnProperty(styleProp) && styleProp in style) return prefixedEventNames[eventName] = prefixMap[styleProp];
 		return eventName;
 	}
-	var ANIMATION_END = getVendorPrefixedEventName("animationend");
-	var ANIMATION_ITERATION = getVendorPrefixedEventName("animationiteration");
-	var ANIMATION_START = getVendorPrefixedEventName("animationstart");
-	var TRANSITION_RUN = getVendorPrefixedEventName("transitionrun");
-	var TRANSITION_START = getVendorPrefixedEventName("transitionstart");
-	var TRANSITION_CANCEL = getVendorPrefixedEventName("transitioncancel");
-	var TRANSITION_END = getVendorPrefixedEventName("transitionend");
-	var topLevelEventsToReactNames = /* @__PURE__ */ new Map();
-	var simpleEventPluginEvents = "abort auxClick beforeToggle cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error fullscreenChange fullscreenError gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(" ");
+	var ANIMATION_END = getVendorPrefixedEventName("animationend"), ANIMATION_ITERATION = getVendorPrefixedEventName("animationiteration"), ANIMATION_START = getVendorPrefixedEventName("animationstart"), TRANSITION_RUN = getVendorPrefixedEventName("transitionrun"), TRANSITION_START = getVendorPrefixedEventName("transitionstart"), TRANSITION_CANCEL = getVendorPrefixedEventName("transitioncancel"), TRANSITION_END = getVendorPrefixedEventName("transitionend"), topLevelEventsToReactNames = /* @__PURE__ */ new Map(), simpleEventPluginEvents = "abort auxClick beforeToggle cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error fullscreenChange fullscreenError gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(" ");
 	simpleEventPluginEvents.push("scrollEnd");
 	function registerSimpleEvent(domEventName, reactName) {
 		topLevelEventsToReactNames.set(domEventName, reactName);
@@ -2570,10 +2429,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			return;
 		}
 		console.error(error);
-	};
-	var concurrentQueues = [];
-	var concurrentQueuesIndex = 0;
-	var concurrentlyUpdatedLanes = 0;
+	}, concurrentQueues = [], concurrentQueuesIndex = 0, concurrentlyUpdatedLanes = 0;
 	function finishQueueingConcurrentUpdates() {
 		for (var endIndex = concurrentQueuesIndex, i = concurrentlyUpdatedLanes = concurrentQueuesIndex = 0; i < endIndex;) {
 			var fiber = concurrentQueues[i];
@@ -2769,15 +2625,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			stack: getStackByFiberInDevAndProd(source)
 		};
 	}
-	var forkStack = [];
-	var forkStackIndex = 0;
-	var treeForkProvider = null;
-	var treeForkCount = 0;
-	var idStack = [];
-	var idStackIndex = 0;
-	var treeContextProvider = null;
-	var treeContextId = 1;
-	var treeContextOverflow = "";
+	var forkStack = [], forkStackIndex = 0, treeForkProvider = null, treeForkCount = 0, idStack = [], idStackIndex = 0, treeContextProvider = null, treeContextId = 1, treeContextOverflow = "";
 	function pushTreeFork(workInProgress, totalChildren) {
 		forkStack[forkStackIndex++] = treeForkCount;
 		forkStack[forkStackIndex++] = treeForkProvider;
@@ -2819,12 +2667,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		treeContextOverflow = suspendedContext.overflow;
 		treeContextProvider = workInProgress;
 	}
-	var hydrationParentFiber = null;
-	var nextHydratableInstance = null;
-	var isHydrating = !1;
-	var hydrationErrors = null;
-	var rootOrSingletonContext = !1;
-	var HydrationMismatchException = Error(formatProdErrorMessage(519));
+	var hydrationParentFiber = null, nextHydratableInstance = null, isHydrating = !1, hydrationErrors = null, rootOrSingletonContext = !1, HydrationMismatchException = Error(formatProdErrorMessage(519));
 	function throwOnHydrationMismatch(fiber) {
 		queueHydrationError(createCapturedValueAtFiber(Error(formatProdErrorMessage(418, 1 < arguments.length && void 0 !== arguments[1] && arguments[1] ? "text" : "HTML", "")), fiber));
 		throw HydrationMismatchException;
@@ -2921,9 +2764,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	function queueHydrationError(error) {
 		null === hydrationErrors ? hydrationErrors = [error] : hydrationErrors.push(error);
 	}
-	var valueCursor = createCursor(null);
-	var currentlyRenderingFiber$1 = null;
-	var lastContextDependency = null;
+	var valueCursor = createCursor(null), currentlyRenderingFiber$1 = null, lastContextDependency = null;
 	function pushProvider(providerFiber, context, nextValue) {
 		push(valueCursor, context._currentValue);
 		context._currentValue = nextValue;
@@ -3064,10 +2905,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 				return listener();
 			});
 		};
-	};
-	var scheduleCallback$2 = Scheduler.unstable_scheduleCallback;
-	var NormalPriority = Scheduler.unstable_NormalPriority;
-	var CacheContext = {
+	}, scheduleCallback$2 = Scheduler.unstable_scheduleCallback, NormalPriority = Scheduler.unstable_NormalPriority, CacheContext = {
 		$$typeof: REACT_CONTEXT_TYPE,
 		Consumer: null,
 		Provider: null,
@@ -3104,10 +2942,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		root.transitionTypes = null;
 		return claimed;
 	}
-	var currentEntangledListeners = null;
-	var currentEntangledPendingCount = 0;
-	var currentEntangledLane = 0;
-	var currentEntangledActionThenable = null;
+	var currentEntangledListeners = null, currentEntangledPendingCount = 0, currentEntangledLane = 0, currentEntangledActionThenable = null;
 	function entangleAsyncAction(transition, thenable) {
 		if (null === currentEntangledListeners) {
 			var entangledListeners = currentEntangledListeners = [];
@@ -3189,10 +3024,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			pool: cacheFromPool
 		};
 	}
-	var SuspenseException = Error(formatProdErrorMessage(460));
-	var SuspenseyCommitException = Error(formatProdErrorMessage(474));
-	var SuspenseActionException = Error(formatProdErrorMessage(542));
-	var noopSuspenseyCommitThenable = { then: function() {} };
+	var SuspenseException = Error(formatProdErrorMessage(460)), SuspenseyCommitException = Error(formatProdErrorMessage(474)), SuspenseActionException = Error(formatProdErrorMessage(542)), noopSuspenseyCommitThenable = { then: function() {} };
 	function isThenableResolved(thenable) {
 		thenable = thenable.status;
 		return "fulfilled" === thenable || "rejected" === thenable;
@@ -3254,8 +3086,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	function checkIfUseWrappedInAsyncCatch(rejectedReason) {
 		if (rejectedReason === SuspenseException || rejectedReason === SuspenseActionException) throw Error(formatProdErrorMessage(483));
 	}
-	var thenableState$1 = null;
-	var thenableIndexCounter$1 = 0;
+	var thenableState$1 = null, thenableIndexCounter$1 = 0;
 	function unwrapThenable(thenable) {
 		var index = thenableIndexCounter$1;
 		thenableIndexCounter$1 += 1;
@@ -3518,9 +3349,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			}
 		};
 	}
-	var reconcileChildFibers = createChildReconciler(!0);
-	var mountChildFibers = createChildReconciler(!1);
-	var hasForceUpdate = !1;
+	var reconcileChildFibers = createChildReconciler(!0), mountChildFibers = createChildReconciler(!1), hasForceUpdate = !1;
 	function initializeUpdateQueue(fiber) {
 		fiber.updateQueue = {
 			baseState: fiber.memoizedState,
@@ -3702,8 +3531,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		var callbacks = updateQueue.callbacks;
 		if (null !== callbacks) for (updateQueue.callbacks = null, updateQueue = 0; updateQueue < callbacks.length; updateQueue++) callCallback(callbacks[updateQueue], context);
 	}
-	var currentTreeHiddenStackCursor = createCursor(null);
-	var prevEntangledRenderLanesCursor = createCursor(0);
+	var currentTreeHiddenStackCursor = createCursor(null), prevEntangledRenderLanesCursor = createCursor(0);
 	function pushHiddenContext(fiber, context) {
 		fiber = entangledRenderLanes;
 		push(prevEntangledRenderLanesCursor, fiber);
@@ -3719,8 +3547,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		pop(currentTreeHiddenStackCursor);
 		pop(prevEntangledRenderLanesCursor);
 	}
-	var suspenseHandlerStackCursor = createCursor(null);
-	var shellBoundary = null;
+	var suspenseHandlerStackCursor = createCursor(null), shellBoundary = null;
 	function pushPrimaryTreeSuspenseHandler(handler) {
 		var current = handler.alternate;
 		push(suspenseStackCursor, suspenseStackCursor.current & 1);
@@ -3776,17 +3603,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		}
 		return null;
 	}
-	var renderLanes = 0;
-	var currentlyRenderingFiber = null;
-	var currentHook = null;
-	var workInProgressHook = null;
-	var didScheduleRenderPhaseUpdate = !1;
-	var didScheduleRenderPhaseUpdateDuringThisPass = !1;
-	var shouldDoubleInvokeUserFnsInHooksDEV = !1;
-	var localIdCounter = 0;
-	var thenableIndexCounter = 0;
-	var thenableState = null;
-	var globalClientIdCounter = 0;
+	var renderLanes = 0, currentlyRenderingFiber = null, currentHook = null, workInProgressHook = null, didScheduleRenderPhaseUpdate = !1, didScheduleRenderPhaseUpdateDuringThisPass = !1, shouldDoubleInvokeUserFnsInHooksDEV = !1, localIdCounter = 0, thenableIndexCounter = 0, thenableState = null, globalClientIdCounter = 0;
 	function throwInvalidHookError() {
 		throw Error(formatProdErrorMessage(321));
 	}
@@ -4626,8 +4443,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		useMemoCache: throwInvalidHookError,
 		useCacheRefresh: throwInvalidHookError,
 		useEffectEvent: throwInvalidHookError
-	};
-	var HooksDispatcherOnMount = {
+	}, HooksDispatcherOnMount = {
 		readContext,
 		use,
 		useCallback: function(callback, deps) {
@@ -4771,8 +4587,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 				return ref.impl.apply(void 0, arguments);
 			};
 		}
-	};
-	var HooksDispatcherOnUpdate = {
+	}, HooksDispatcherOnUpdate = {
 		readContext,
 		use,
 		useCallback: updateCallback,
@@ -4806,8 +4621,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		useMemoCache,
 		useCacheRefresh: updateRefresh,
 		useEffectEvent: updateEvent
-	};
-	var HooksDispatcherOnRerender = {
+	}, HooksDispatcherOnRerender = {
 		readContext,
 		use,
 		useCallback: updateCallback,
@@ -5010,8 +4824,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		} while (null !== sourceFiber);
 		return !1;
 	}
-	var SelectiveHydrationException = Error(formatProdErrorMessage(461));
-	var didReceiveUpdate = !1;
+	var SelectiveHydrationException = Error(formatProdErrorMessage(461)), didReceiveUpdate = !1;
 	function reconcileChildren(current, workInProgress, nextChildren, renderLanes) {
 		workInProgress.child = null === current ? mountChildFibers(workInProgress, null, nextChildren, renderLanes) : reconcileChildFibers(workInProgress, current.child, nextChildren, renderLanes);
 	}
@@ -6342,8 +6155,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			captureCommitPhaseError(finishedWork, finishedWork.return, error);
 		}
 	}
-	var shouldStartViewTransition = !1;
-	var appearingViewTransitions = null;
+	var shouldStartViewTransition = !1, appearingViewTransitions = null;
 	function trackEnterViewTransitions(placement) {
 		if (30 === placement.tag || 0 !== (placement.subtreeFlags & 33554432)) shouldStartViewTransition = !0;
 	}
@@ -6508,16 +6320,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			changedParent = changedParent.sibling;
 		}
 	}
-	var offscreenSubtreeIsHidden = !1;
-	var offscreenSubtreeWasHidden = !1;
-	var offscreenDirectParentIsHidden = !1;
-	var needsFormReset = !1;
-	var PossiblyWeakSet = "function" === typeof WeakSet ? WeakSet : Set;
-	var nextEffect = null;
-	var viewTransitionContextChanged = !1;
-	var inUpdateViewTransition = !1;
-	var rootViewTransitionAffected = !1;
-	var rootViewTransitionNameCanceled = !1;
+	var offscreenSubtreeIsHidden = !1, offscreenSubtreeWasHidden = !1, offscreenDirectParentIsHidden = !1, needsFormReset = !1, PossiblyWeakSet = "function" === typeof WeakSet ? WeakSet : Set, nextEffect = null, viewTransitionContextChanged = !1, inUpdateViewTransition = !1, rootViewTransitionAffected = !1, rootViewTransitionNameCanceled = !1;
 	function commitBeforeMutationEffects(root, firstChild, committedLanes) {
 		root = root.containerInfo;
 		eventsEnabled = _enabled;
@@ -6816,8 +6619,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		fiber.stateNode = null;
 		fiber.updateQueue = null;
 	}
-	var hostParent = null;
-	var hostParentIsContainer = !1;
+	var hostParent = null, hostParentIsContainer = !1;
 	function recursivelyTraverseDeletionEffects(finishedRoot, nearestMountedAncestor, parent) {
 		for (parent = parent.child; null !== parent;) commitDeletionEffectsOnFiber(finishedRoot, nearestMountedAncestor, parent), parent = parent.sibling;
 	}
@@ -7490,7 +7292,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			case 22:
 				_finishedWork$memoize2 = finishedWork.stateNode;
 				id = finishedWork.alternate;
-				null !== finishedWork.memoizedState ? (isViewTransitionEligible && null !== id && null === id.memoizedState && restoreEnterOrExitViewTransitions(id), _finishedWork$memoize2._visibility & 2 ? recursivelyTraversePassiveMountEffects(finishedRoot, finishedWork, committedLanes, committedTransitions) : recursivelyTraverseAtomicPassiveEffects(finishedRoot, finishedWork)) : (isViewTransitionEligible && null !== id && null !== id.memoizedState && restoreEnterOrExitViewTransitions(finishedWork), _finishedWork$memoize2._visibility & 2 ? recursivelyTraversePassiveMountEffects(finishedRoot, finishedWork, committedLanes, committedTransitions) : (_finishedWork$memoize2._visibility |= 2, recursivelyTraverseReconnectPassiveEffects(finishedRoot, finishedWork, committedLanes, committedTransitions, 0 !== (finishedWork.subtreeFlags & 10256) || !1)));
+				null !== finishedWork.memoizedState ? (isViewTransitionEligible && null !== id && null === id.memoizedState && restoreEnterOrExitViewTransitions(id), _finishedWork$memoize2._visibility & 2 ? recursivelyTraversePassiveMountEffects(finishedRoot, finishedWork, committedLanes, committedTransitions) : recursivelyTraverseAtomicPassiveEffects(finishedRoot, finishedWork)) : (isViewTransitionEligible && null !== id && null !== id.memoizedState && restoreEnterOrExitViewTransitions(finishedWork), _finishedWork$memoize2._visibility & 2 ? recursivelyTraversePassiveMountEffects(finishedRoot, finishedWork, committedLanes, committedTransitions) : (_finishedWork$memoize2._visibility |= 2, recursivelyTraverseReconnectPassiveEffects(finishedRoot, finishedWork, committedLanes, committedTransitions, 0 !== (finishedWork.subtreeFlags & 10256))));
 				flags & 2048 && commitOffscreenPassiveMountEffects(id, finishedWork);
 				break;
 			case 24:
@@ -7505,7 +7307,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		}
 	}
 	function recursivelyTraverseReconnectPassiveEffects(finishedRoot$jscomp$0, parentFiber, committedLanes$jscomp$0, committedTransitions$jscomp$0, includeWorkInProgressEffects) {
-		includeWorkInProgressEffects = includeWorkInProgressEffects && (0 !== (parentFiber.subtreeFlags & 10256) || !1);
+		includeWorkInProgressEffects = includeWorkInProgressEffects && 0 !== (parentFiber.subtreeFlags & 10256);
 		for (parentFiber = parentFiber.child; null !== parentFiber;) {
 			var finishedRoot = finishedRoot$jscomp$0, finishedWork = parentFiber, committedLanes = committedLanes$jscomp$0, committedTransitions = committedTransitions$jscomp$0, flags = finishedWork.flags;
 			switch (finishedWork.tag) {
@@ -7699,44 +7501,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		cacheSignal: function() {
 			return readContext(CacheContext).controller.signal;
 		}
-	};
-	var PossiblyWeakMap = "function" === typeof WeakMap ? WeakMap : Map;
-	var executionContext = 0;
-	var workInProgressRoot = null;
-	var workInProgress = null;
-	var workInProgressRootRenderLanes = 0;
-	var workInProgressSuspendedReason = 0;
-	var workInProgressThrownValue = null;
-	var workInProgressRootDidSkipSuspendedSiblings = !1;
-	var workInProgressRootIsPrerendering = !1;
-	var workInProgressRootDidAttachPingListener = !1;
-	var entangledRenderLanes = 0;
-	var workInProgressRootExitStatus = 0;
-	var workInProgressRootSkippedLanes = 0;
-	var workInProgressRootInterleavedUpdatedLanes = 0;
-	var workInProgressRootPingedLanes = 0;
-	var workInProgressDeferredLane = 0;
-	var workInProgressSuspendedRetryLanes = 0;
-	var workInProgressRootConcurrentErrors = null;
-	var workInProgressRootRecoverableErrors = null;
-	var workInProgressRootDidIncludeRecursiveRenderUpdate = !1;
-	var globalMostRecentFallbackTime = 0;
-	var globalMostRecentTransitionTime = 0;
-	var workInProgressRootRenderTargetTime = 1e400;
-	var workInProgressTransitions = null;
-	var legacyErrorBoundariesThatAlreadyFailed = null;
-	var pendingEffectsStatus = 0;
-	var pendingEffectsRoot = null;
-	var pendingFinishedWork = null;
-	var pendingEffectsLanes = 0;
-	var pendingEffectsRemainingLanes = 0;
-	var pendingPassiveTransitions = null;
-	var pendingRecoverableErrors = null;
-	var pendingViewTransition = null;
-	var pendingViewTransitionEvents = null;
-	var pendingTransitionTypes = null;
-	var nestedUpdateCount = 0;
-	var rootWithNestedUpdates = null;
+	}, PossiblyWeakMap = "function" === typeof WeakMap ? WeakMap : Map, executionContext = 0, workInProgressRoot = null, workInProgress = null, workInProgressRootRenderLanes = 0, workInProgressSuspendedReason = 0, workInProgressThrownValue = null, workInProgressRootDidSkipSuspendedSiblings = !1, workInProgressRootIsPrerendering = !1, workInProgressRootDidAttachPingListener = !1, entangledRenderLanes = 0, workInProgressRootExitStatus = 0, workInProgressRootSkippedLanes = 0, workInProgressRootInterleavedUpdatedLanes = 0, workInProgressRootPingedLanes = 0, workInProgressDeferredLane = 0, workInProgressSuspendedRetryLanes = 0, workInProgressRootConcurrentErrors = null, workInProgressRootRecoverableErrors = null, workInProgressRootDidIncludeRecursiveRenderUpdate = !1, globalMostRecentFallbackTime = 0, globalMostRecentTransitionTime = 0, workInProgressRootRenderTargetTime = 1e400, workInProgressTransitions = null, legacyErrorBoundariesThatAlreadyFailed = null, pendingEffectsStatus = 0, pendingEffectsRoot = null, pendingFinishedWork = null, pendingEffectsLanes = 0, pendingEffectsRemainingLanes = 0, pendingPassiveTransitions = null, pendingRecoverableErrors = null, pendingViewTransition = null, pendingViewTransitionEvents = null, pendingTransitionTypes = null, nestedUpdateCount = 0, rootWithNestedUpdates = null;
 	function requestUpdateLane() {
 		return 0 !== (executionContext & 2) && 0 !== workInProgressRootRenderLanes ? workInProgressRootRenderLanes & -workInProgressRootRenderLanes : null !== ReactSharedInternals.T ? requestTransitionLane() : resolveUpdatePriority();
 	}
@@ -8488,12 +8253,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	function scheduleCallback$1(priorityLevel, callback) {
 		return scheduleCallback$3(priorityLevel, callback);
 	}
-	var firstScheduledRoot = null;
-	var lastScheduledRoot = null;
-	var didScheduleMicrotask = !1;
-	var mightHavePendingSyncWork = !1;
-	var isFlushingWork = !1;
-	var currentEventTransitionLane = 0;
+	var firstScheduledRoot = null, lastScheduledRoot = null, didScheduleMicrotask = !1, mightHavePendingSyncWork = !1, isFlushingWork = !1, currentEventTransitionLane = 0;
 	function ensureRootIsScheduled(root) {
 		root !== lastScheduledRoot && null === root.next && (null === lastScheduledRoot ? firstScheduledRoot = lastScheduledRoot = root : lastScheduledRoot = lastScheduledRoot.next = root);
 		mightHavePendingSyncWork = !0;
@@ -8671,8 +8431,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	registerTwoPhaseEvent("onCompositionEnd", "compositionend focusout keydown keypress keyup mousedown".split(" "));
 	registerTwoPhaseEvent("onCompositionStart", "compositionstart focusout keydown keypress keyup mousedown".split(" "));
 	registerTwoPhaseEvent("onCompositionUpdate", "compositionupdate focusout keydown keypress keyup mousedown".split(" "));
-	var mediaEventTypes = "abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(" ");
-	var nonDelegatedEvents = new Set("beforetoggle cancel close invalid load scroll scrollend toggle".split(" ").concat(mediaEventTypes));
+	var mediaEventTypes = "abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(" "), nonDelegatedEvents = new Set("beforetoggle cancel close invalid load scroll scrollend toggle".split(" ").concat(mediaEventTypes));
 	function processDispatchQueue(dispatchQueue, eventSystemFlags) {
 		eventSystemFlags = 0 !== (eventSystemFlags & 4);
 		for (var i = 0; i < dispatchQueue.length; i++) {
@@ -9015,8 +8774,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			listeners
 		});
 	}
-	var NORMALIZE_NEWLINES_REGEX = /\r\n?/g;
-	var NORMALIZE_NULL_AND_REPLACEMENT_REGEX = /\u0000|\uFFFD/g;
+	var NORMALIZE_NEWLINES_REGEX = /\r\n?/g, NORMALIZE_NULL_AND_REPLACEMENT_REGEX = /\u0000|\uFFFD/g;
 	function normalizeMarkupForTextOrAttribute(markup) {
 		return ("string" === typeof markup ? markup : "" + markup).replace(NORMALIZE_NEWLINES_REGEX, "\n").replace(NORMALIZE_NULL_AND_REPLACEMENT_REGEX, "");
 	}
@@ -9606,8 +9364,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		}
 		return navigator.connection && (count = navigator.connection.downlink, "number" === typeof count) ? count : 5;
 	}
-	var eventsEnabled = null;
-	var selectionInformation = null;
+	var eventsEnabled = null, selectionInformation = null;
 	function getOwnerDocumentFromRootContainer(rootContainerElement) {
 		return 9 === rootContainerElement.nodeType ? rootContainerElement : rootContainerElement.ownerDocument;
 	}
@@ -9648,11 +9405,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		currentPopstateTransitionEvent = null;
 		return !1;
 	}
-	var scheduleTimeout = "function" === typeof setTimeout ? setTimeout : void 0;
-	var cancelTimeout = "function" === typeof clearTimeout ? clearTimeout : void 0;
-	var localPromise = "function" === typeof Promise ? Promise : void 0;
-	var localRequestAnimationFrame = "function" === typeof requestAnimationFrame ? requestAnimationFrame : scheduleTimeout;
-	var scheduleMicrotask = "function" === typeof queueMicrotask ? queueMicrotask : "undefined" !== typeof localPromise ? function(callback) {
+	var scheduleTimeout = "function" === typeof setTimeout ? setTimeout : void 0, cancelTimeout = "function" === typeof clearTimeout ? clearTimeout : void 0, localPromise = "function" === typeof Promise ? Promise : void 0, localRequestAnimationFrame = "function" === typeof requestAnimationFrame ? requestAnimationFrame : scheduleTimeout, scheduleMicrotask = "function" === typeof queueMicrotask ? queueMicrotask : "undefined" !== typeof localPromise ? function(callback) {
 		return localPromise.resolve(null).then(callback).catch(handleErrorInNextTick);
 	} : scheduleTimeout;
 	function handleErrorInNextTick(error) {
@@ -10003,8 +9756,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		observer.unobserve(child);
 		return !1;
 	}
-	var pendingIntersectionUnobserves = [];
-	var intersectionUnobserveScheduled = !1;
+	var pendingIntersectionUnobserves = [], intersectionUnobserveScheduled = !1;
 	function schedulePendingIntersectionUnobserve(fragmentInstance, observer, instance) {
 		pendingIntersectionUnobserves.push({
 			fragmentInstance,
@@ -10359,8 +10111,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		for (var attributes = instance.attributes; attributes.length;) instance.removeAttributeNode(attributes[0]);
 		detachDeletedInstance(instance);
 	}
-	var preloadPropsMap = /* @__PURE__ */ new Map();
-	var preconnectsSet = /* @__PURE__ */ new Set();
+	var preloadPropsMap = /* @__PURE__ */ new Map(), preconnectsSet = /* @__PURE__ */ new Set();
 	function getHoistableRoot(container) {
 		if ("function" === typeof container.getRootNode) {
 			var rootNode = container.getRootNode();
@@ -11136,14 +10887,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			default: return 32;
 		}
 	}
-	var hasScheduledReplayAttempt = !1;
-	var queuedFocus = null;
-	var queuedDrag = null;
-	var queuedMouse = null;
-	var queuedPointers = /* @__PURE__ */ new Map();
-	var queuedPointerCaptures = /* @__PURE__ */ new Map();
-	var queuedExplicitHydrationTargets = [];
-	var discreteReplayableEvents = "mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset".split(" ");
+	var hasScheduledReplayAttempt = !1, queuedFocus = null, queuedDrag = null, queuedMouse = null, queuedPointers = /* @__PURE__ */ new Map(), queuedPointerCaptures = /* @__PURE__ */ new Map(), queuedExplicitHydrationTargets = [], discreteReplayableEvents = "mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset".split(" ");
 	function clearIfContinuousEvent(domEventName, nativeEvent) {
 		switch (domEventName) {
 			case "focusin":
@@ -11524,7 +11268,7 @@ function memo$1(callback) {
 	};
 }
 // node_modules/motion-utils/dist/es/noop.mjs
-var noop = /* @__NO_SIDE_EFFECTS__ */ (any) => any;
+var noop = /*#__NO_SIDE_EFFECTS__*/ (any) => any;
 // node_modules/motion-utils/dist/es/pipe.mjs
 /**
 * Pipe
@@ -11535,7 +11279,7 @@ var noop = /* @__NO_SIDE_EFFECTS__ */ (any) => any;
 */
 var pipe = (...transformers) => transformers.reduce((a, b) => (v) => b(a(v)));
 // node_modules/motion-utils/dist/es/progress.mjs
-var progress = /* @__NO_SIDE_EFFECTS__ */ (from, to, value) => {
+var progress = /*#__NO_SIDE_EFFECTS__*/ (from, to, value) => {
 	const range = to - from;
 	return range ? (value - from) / range : 1;
 };
@@ -11582,10 +11326,10 @@ var SubscriptionManager = class {
 * @param seconds - Time in seconds.
 * @return milliseconds - Converted time in milliseconds.
 */
-var secondsToMilliseconds = /* @__NO_SIDE_EFFECTS__ */ (seconds) => seconds * 1e3;
-var millisecondsToSeconds = /* @__NO_SIDE_EFFECTS__ */ (milliseconds) => milliseconds / 1e3;
+var secondsToMilliseconds = /*#__NO_SIDE_EFFECTS__*/ (seconds) => seconds * 1e3;
+var millisecondsToSeconds = /*#__NO_SIDE_EFFECTS__*/ (milliseconds) => milliseconds / 1e3;
 // node_modules/motion-utils/dist/es/velocity-per-second.mjs
-var velocityPerSecond = /* @__NO_SIDE_EFFECTS__ */ (velocity, frameDuration) => frameDuration ? velocity * (1e3 / frameDuration) : 0;
+var velocityPerSecond = /*#__NO_SIDE_EFFECTS__*/ (velocity, frameDuration) => frameDuration ? velocity * (1e3 / frameDuration) : 0;
 // node_modules/motion-utils/dist/es/warn-once.mjs
 var warned = /* @__PURE__ */ new Set();
 function warnOnce(condition, message, errorCode) {
@@ -11613,9 +11357,9 @@ function cubicBezier(mX1, mY1, mX2, mY2) {
 	};
 }
 // node_modules/motion-utils/dist/es/easing/modifiers/mirror.mjs
-var mirrorEasing = /* @__NO_SIDE_EFFECTS__ */ (easing) => (p) => p <= .5 ? easing(2 * p) / 2 : (2 - easing(2 * (1 - p))) / 2;
+var mirrorEasing = /*#__NO_SIDE_EFFECTS__*/ (easing) => (p) => p <= .5 ? easing(2 * p) / 2 : (2 - easing(2 * (1 - p))) / 2;
 // node_modules/motion-utils/dist/es/easing/modifiers/reverse.mjs
-var reverseEasing = /* @__NO_SIDE_EFFECTS__ */ (easing) => (p) => 1 - easing(1 - p);
+var reverseEasing = /*#__NO_SIDE_EFFECTS__*/ (easing) => (p) => 1 - easing(1 - p);
 // node_modules/motion-utils/dist/es/easing/back.mjs
 var backOut = /*@__PURE__*/ cubicBezier(.33, 1.53, .69, .99);
 var backIn = /*@__PURE__*/ reverseEasing(backOut);
@@ -11631,11 +11375,11 @@ var easeIn = /*@__PURE__*/ cubicBezier(.42, 0, 1, 1);
 var easeOut = /*@__PURE__*/ cubicBezier(0, 0, .58, 1);
 var easeInOut = /*@__PURE__*/ cubicBezier(.42, 0, .58, 1);
 // node_modules/motion-utils/dist/es/easing/utils/is-easing-array.mjs
-var isEasingArray = /* @__NO_SIDE_EFFECTS__ */ (ease) => {
+var isEasingArray = /*#__NO_SIDE_EFFECTS__*/ (ease) => {
 	return Array.isArray(ease) && typeof ease[0] !== "number";
 };
 // node_modules/motion-utils/dist/es/easing/utils/is-bezier-definition.mjs
-var isBezierDefinition = /* @__NO_SIDE_EFFECTS__ */ (easing) => Array.isArray(easing) && typeof easing[0] === "number";
+var isBezierDefinition = /*#__NO_SIDE_EFFECTS__*/ (easing) => Array.isArray(easing) && typeof easing[0] === "number";
 // node_modules/motion-utils/dist/es/easing/utils/map.mjs
 var easingLookup = {
 	linear: noop,
@@ -12501,7 +12245,7 @@ var hex = {
 	transform: rgbaTransform
 };
 // node_modules/motion-dom/dist/es/value/types/numbers/units.mjs
-var createUnitType = /* @__NO_SIDE_EFFECTS__ */ (unit) => ({
+var createUnitType = /*#__NO_SIDE_EFFECTS__*/ (unit) => ({
 	test: (v) => typeof v === "string" && v.endsWith(unit) && v.split(" ").length === 1,
 	parse: parseFloat,
 	transform: (v) => `${v}${unit}`
@@ -12982,7 +12726,12 @@ function replaceTransitionType(transition, tween) {
 	if (typeof type === "string") transition.type = type === "tween" || type === "keyframes" ? tween : transitionTypeMap[type];
 }
 // node_modules/motion-dom/dist/es/animation/track.mjs
-function initTrack(track, isLazy) {
+function initTrack(track, 
+/**
+* Whether a tween's generator can wait until it's first sampled, as
+* when WAAPI plays it. Its durations are its options'.
+*/
+isLazy) {
 	const { options } = track;
 	replaceTransitionType(options, keyframes);
 	const { type, repeat = 0, repeatDelay = 0, repeatType, velocity = 0 } = options;
@@ -13375,7 +13124,9 @@ var markRepaint = (element, value) => {
 * controls the shared animation.
 */
 var ValueTrack = class extends WithPromise {
-	constructor(parent, options, value, plan, onDone) {
+	constructor(parent, options, value, plan, 
+	/** @internal */
+	onDone) {
 		super();
 		this.parent = parent;
 		this.options = options;
@@ -13762,6 +13513,11 @@ var poolKey = ({ name, plan, options: { delay, times, keyframes } }, [timing, ea
 	timing.iterations,
 	timing.direction,
 	delay,
+	/**
+	* Keyframe counts that differ would be spaced by the
+	* browser over both, and a scroll timeline flattens the
+	* easing of only some values.
+	*/
 	keyframes.length,
 	plan.base.allowFlatten
 ] + "";
@@ -14683,7 +14439,12 @@ function supportsBrowserAnimation(options) {
 	* frameloop.
 	*/
 	if (!(subject instanceof HTMLElement) && !(subject instanceof SVGElement)) return false;
-	return supportsWaapi() && (isAccelerated || hasBrowserOnlyColors(keyframes)) && !repeatDelay && repeatType !== "mirror" && damping !== 0 && canAccelerateOptions(options, name === "transform");
+	return supportsWaapi() && 
+	/**
+	* Force WAAPI for color properties with browser-only color formats
+	* (oklch, oklab, lab, lch, etc.) that the JS animation path can't parse.
+	*/
+	(isAccelerated || hasBrowserOnlyColors(keyframes)) && !repeatDelay && repeatType !== "mirror" && damping !== 0 && canAccelerateOptions(options, name === "transform");
 }
 // node_modules/motion-dom/dist/es/utils/supports/linear-easing.mjs
 var supportsLinearEasing = /*@__PURE__*/ memoSupports(() => {
@@ -14811,7 +14572,21 @@ var composition = {
 var getTransformComposition = (name, motionValue, composes) => (name !== "pathRotation" && transformProps.has(name) || composes && name !== "transform" && acceleratedValues.has(name)) && motionValue.owner?.current instanceof HTMLElement && supportsWaapi() && supportsLinearEasing() ? composition : void 0;
 function canAccelerateTransform(options) {
 	const owner = getOwner(options);
-	return (read(owner, "transform") || "none") === "none" && !read(owner, "pathRotation") && !owner.projection?.isProjecting() && canAccelerateOptions(options, true);
+	return (
+	/**
+	* A literal transform, or pathRotation, replaces or adds to the
+	* transform we'd build. styleEffect builds its own as "none".
+	*/
+	(read(owner, "transform") || "none") === "none" && !read(owner, "pathRotation") && 
+	/**
+	* Layout animations write transform every frame.
+	*/
+	!owner.projection?.isProjecting() && 
+	/**
+	* onUpdate, transformTemplate, inertia and custom mixers stay on
+	* the main thread. Mixer is asked last, as it's user code.
+	*/
+	canAccelerateOptions(options, true));
 }
 /**
 * This animation as WAAPI keyframes, if WAAPI can run it: keyframes
@@ -14890,6 +14665,9 @@ function nativeOf(track, isScroll) {
 		start,
 		duration,
 		iterations,
+		/**
+		* Over a scroll timeline nothing repeats, as checked above.
+		*/
 		repeat && isReversed ? "alternate" : "normal",
 		speed,
 		offsets,
@@ -16385,7 +16163,13 @@ function resolve(track, parent, value, element, springs) {
 * Add a value to the caller's shared clock. Without one, give the
 * value a clock of its own and start it here.
 */
-var startValueAnimation = (shared, name, value, target, transition = {}, getComposition, element, composes, isHandoff) => (onComplete) => {
+var startValueAnimation = (shared, name, value, target, transition = {}, getComposition, element, composes, 
+/**
+* It carries on from an optimised appear animation, so it's never
+* set straight to its target, and reads its origin from its value
+* rather than the element.
+*/
+isHandoff) => (onComplete) => {
 	const ref = shared || {};
 	const valueTransition = getValueTransition(transition, name) || {};
 	const keyframes = Array.isArray(target) ? target : [null, target];
@@ -18378,7 +18162,15 @@ var VisualElement = class extends MotionNode {
 		let value = this.latestValues[key] !== void 0 || !this.current ? this.latestValues[key] : this.getBaseTargetFromProps(this.props, key) ?? this.readValueFromInstance(this.current, key, this.options);
 		if (value !== void 0 && value !== null) {
 			if (typeof value === "string" && (isNumericalString(value) || isZeroValueString(value))) value = parseFloat(value);
-			else if (typeof value !== "number" && !complex.test(value) && complex.test(target)) value = getAnimatableNone(key, target);
+			else if (
+			/**
+			* If the value as read isn't animatable (e.g. "none") but
+			* the target is, derive an animatable none from the target.
+			* A value is animatable if it's a number or contains a
+			* number or color, which is cheaper to check than trying
+			* every value type in turn.
+			*/
+			typeof value !== "number" && !complex.test(value) && complex.test(target)) value = getAnimatableNone(key, target);
 			this.setBaseTarget(key, isMotionValue(value) ? value.get() : value);
 		}
 		return isMotionValue(value) ? value.get() : value;
@@ -19798,8 +19590,25 @@ var lowercaseSVGElements = [
 ];
 // node_modules/framer-motion/dist/es/render/dom/utils/is-svg-component.mjs
 function isSVGComponent(Component) {
-	if (typeof Component !== "string" || Component.includes("-")) return false;
-	else if (lowercaseSVGElements.indexOf(Component) > -1 || /[A-Z]/u.test(Component)) return true;
+	if (
+	/**
+	* If it's not a string, it's a custom React component. Currently we only support
+	* HTML custom React components.
+	*/
+	typeof Component !== "string" || 
+	/**
+	* If it contains a dash, the element is a custom HTML webcomponent.
+	*/
+	Component.includes("-")) return false;
+	else if (
+	/**
+	* If it's in our list of lowercase SVG tags, it's an SVG component
+	*/
+	lowercaseSVGElements.indexOf(Component) > -1 || 
+	/**
+	* If it contains a capital letter, it's an SVG component
+	*/
+	/[A-Z]/u.test(Component)) return true;
 	return false;
 }
 // node_modules/framer-motion/dist/es/render/dom/use-render.mjs
@@ -20887,6 +20696,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 		return baseModule().catch(handlePreloadError);
 	});
 };
+var __vitePreloadThunk = (factory, deps, importerUrl) => __vitePreload(factory, deps, importerUrl).then((thunk) => thunk?.());
 // node_modules/framer-motion/dist/es/render/components/motion-async/loaders.mjs
 /**
 * The feature packages a motion component can fetch. Each import() is a
@@ -20899,7 +20709,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 var featureLoaders = {
 	layout: {
 		keys: ["layout"],
-		load: () => __vitePreload(() => import("./layout-fetched-mIkyUGk7.js").then((m) => m.layout), __vite__mapDeps([0,1,2]), import.meta.url)
+		load: () => __vitePreloadThunk(() => import("./layout-fetched-DYF1bZgw.js").then((m) => () => m.layout), __vite__mapDeps([0,1,2]), import.meta.url)
 	},
 	drag: {
 		keys: ["drag", "pan"],
@@ -20907,7 +20717,7 @@ var featureLoaders = {
 		* A press made before the code arrives starts a drag once it does.
 		*/
 		whileLoading: watchEarlyPresses,
-		load: () => __vitePreload(() => import("./drag-measure-pZYx5DRD.js").then((m) => m.dragMeasure), __vite__mapDeps([3,2]), import.meta.url)
+		load: () => __vitePreloadThunk(() => import("./drag-measure-C0M6pTAE.js").then((m) => () => m.dragMeasure), __vite__mapDeps([3,2]), import.meta.url)
 	}
 };
 // node_modules/framer-motion/dist/es/render/components/motion-async/proxy.mjs
@@ -25124,7 +24934,7 @@ function App() {
 	const [qcVaultItem, setQcVaultItem] = import_react$1.useState(null);
 	import_react$1.useEffect(() => {
 		let cancelled = false;
-		fetch(`./usfans-catalog.json?v=verified-v6`).then((res) => res.ok ? res.json() : null).then((catalogRows) => {
+		fetch(`./usfans-catalog.json?v=verified-v7`).then((res) => res.ok ? res.json() : null).then((catalogRows) => {
 			if (cancelled) return;
 			if (Array.isArray(catalogRows) && catalogRows.length > 0) setProducts(hydrateCompactCatalog(catalogRows));
 		}).catch(() => {}).finally(() => {
