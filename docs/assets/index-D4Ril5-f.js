@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-CC5VCb4Z.js","./rolldown-runtime-C78Zp_UF.js","./measure-CXNjCCa6.js","./drag-measure-CNBusRUJ.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-mIkyUGk7.js","./rolldown-runtime-C78Zp_UF.js","./measure-DbetkLYa.js","./drag-measure-pZYx5DRD.js"])))=>i.map(i=>d[i]);
 import { n as __toESM, t as __commonJSMin } from "./rolldown-runtime-C78Zp_UF.js";
 // \0vite/modulepreload-polyfill.js
 (function polyfill() {
@@ -20899,7 +20899,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 var featureLoaders = {
 	layout: {
 		keys: ["layout"],
-		load: () => __vitePreload(() => import("./layout-fetched-CC5VCb4Z.js").then((m) => m.layout), __vite__mapDeps([0,1,2]), import.meta.url)
+		load: () => __vitePreload(() => import("./layout-fetched-mIkyUGk7.js").then((m) => m.layout), __vite__mapDeps([0,1,2]), import.meta.url)
 	},
 	drag: {
 		keys: ["drag", "pan"],
@@ -20907,7 +20907,7 @@ var featureLoaders = {
 		* A press made before the code arrives starts a drag once it does.
 		*/
 		whileLoading: watchEarlyPresses,
-		load: () => __vitePreload(() => import("./drag-measure-CNBusRUJ.js").then((m) => m.dragMeasure), __vite__mapDeps([3,2]), import.meta.url)
+		load: () => __vitePreload(() => import("./drag-measure-pZYx5DRD.js").then((m) => m.dragMeasure), __vite__mapDeps([3,2]), import.meta.url)
 	}
 };
 // node_modules/framer-motion/dist/es/render/components/motion-async/proxy.mjs
@@ -21456,7 +21456,7 @@ var ZoomOut = createLucideIcon("zoom-out", [
 var import_client = require_client();
 var SEED_USFANS_CATALOG = [
 	{
-		id: "yupoo-taobao-1106053980202-264463247",
+		id: "curated-taobao-1106053980202",
 		name: "Maison Margiela GAT Wine",
 		brand: "Maison Margiela",
 		category: "footwear",
@@ -21477,8 +21477,8 @@ var SEED_USFANS_CATALOG = [
 		notes: "MVT-Shop01 · Taobao #1106053980202"
 	},
 	{
-		id: "yupoo-weidian-7912985347-264196423",
-		name: "Ralph Lauren Cable-Knit Cotton Quarter-Zip Jumper",
+		id: "curated-weidian-7912985347",
+		name: "Polo Ralph Lauren Cable Knit Cotton Quarter Zip Sweater Black",
 		brand: "Ralph Lauren",
 		category: "tops-hoodies",
 		platform: "weidian",
@@ -21488,7 +21488,6 @@ var SEED_USFANS_CATALOG = [
 		qcUrl: "https://findqc.com/detail/WD/7912985347",
 		yupooUrl: "https://toppolox.x.yupoo.com/albums/264196423?uid=1",
 		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/113/136/525/original/1685357_00.png.png",
-		qcImages: ["https://si.geilicdn.com/pcitem211358578-76dc000001a215c596130a23b544_1200_1456.jpg"],
 		sourceSite: "TopPoloX",
 		price: 32.8,
 		rating: 4.9,
@@ -21499,8 +21498,8 @@ var SEED_USFANS_CATALOG = [
 		notes: "TopPoloX · Weidian #7912985347"
 	},
 	{
-		id: "yupoo-weidian-7783113392-266563552",
-		name: "Air Jordan 4",
+		id: "curated-weidian-7783113392",
+		name: "Air Jordan 4 Retro Black Cat 2025",
 		brand: "Jordan",
 		category: "footwear",
 		platform: "weidian",
@@ -21509,17 +21508,9 @@ var SEED_USFANS_CATALOG = [
 		referenceUrl: "https://weidian.com/item.html?itemID=7783113392",
 		qcUrl: "https://findqc.com/detail/WD/7783113392",
 		yupooUrl: "https://wwfake100.x.yupoo.com/albums/266563552?uid=1",
-		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/122/831/645/original/IX8180_20001.png.png",
-		qcImages: [
-			"https://si.geilicdn.com/wdseller1745861162-6d640000019d88bcb55a0a239846_1180_1572.jpg",
-			"https://si.geilicdn.com/wdseller1505219366-49c3000001980ac502890a20e273_960_962.jpg",
-			"https://si.geilicdn.com/wdseller1505219366-0ff100000197d0e17f8f0a23138d_2560_2560.jpg",
-			"https://si.geilicdn.com/open1733523732-1234478995-4f6f00000193798718a90aa08290_1179_1180.jpg",
-			"https://si.geilicdn.com/open1733523732-1234478995-6d900000019379871bf70aa0834c_1179_1180.jpg",
-			"https://si.geilicdn.com/open1733523732-1234478995-62ce000001937987201c0a210559_1179_1180.jpg"
-		],
+		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/112/064/690/original/1567309_00.png.png",
 		sourceSite: "WWTOP (wwfake100)",
-		price: 52.8,
+		price: 54.5,
 		rating: 4.9,
 		reviewsCount: 380,
 		monthlySales: 3390,
@@ -21528,8 +21519,8 @@ var SEED_USFANS_CATALOG = [
 		notes: "WWTOP (wwfake100) · Weidian #7783113392"
 	},
 	{
-		id: "yupoo-weidian-7882850512-261362551",
-		name: "The North Face Women’s Nuptse Short Jacket",
+		id: "curated-weidian-7882850512",
+		name: "The North Face 1996 Retro Nuptse Jacket Black",
 		brand: "The North Face",
 		category: "outerwear",
 		platform: "weidian",
@@ -21540,7 +21531,7 @@ var SEED_USFANS_CATALOG = [
 		yupooUrl: "https://huskyreps.x.yupoo.com/albums/261362551?uid=1",
 		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/094/940/202/original/1301238_00.png.png",
 		sourceSite: "HuskyReps",
-		price: 27.83,
+		price: 54,
 		rating: 4.7,
 		reviewsCount: 555,
 		monthlySales: 3360,
@@ -21549,8 +21540,8 @@ var SEED_USFANS_CATALOG = [
 		notes: "HuskyReps · Weidian #7882850512"
 	},
 	{
-		id: "yupoo-weidian-7931327127-266889698",
-		name: "Chrome Hearts Trousers",
+		id: "curated-weidian-7931327127",
+		name: "Chrome Hearts Denim Cross Patch Jeans Indigo",
 		brand: "Chrome Hearts",
 		category: "bottoms-denim",
 		platform: "weidian",
@@ -21559,9 +21550,9 @@ var SEED_USFANS_CATALOG = [
 		referenceUrl: "https://weidian.com/item.html?itemID=7931327127",
 		qcUrl: "https://findqc.com/detail/WD/7931327127",
 		yupooUrl: "https://deateath.x.yupoo.com/albums/266889698?uid=1",
-		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/074/479/345/original/994942_00.png.png",
+		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/101/382/950/original/767228_00.png.png",
 		sourceSite: "Taurus (deateath)",
-		price: 25.87,
+		price: 58,
 		rating: 4.7,
 		reviewsCount: 675,
 		monthlySales: 3327,
@@ -21570,8 +21561,8 @@ var SEED_USFANS_CATALOG = [
 		notes: "Taurus (deateath) · Weidian #7931327127"
 	},
 	{
-		id: "yupoo-weidian-7875745405-267118246",
-		name: "ASICS Novablast 6",
+		id: "curated-weidian-7875745405",
+		name: "ASICS Gel-Kayano 14 Cream Black",
 		brand: "ASICS",
 		category: "footwear",
 		platform: "weidian",
@@ -21580,27 +21571,19 @@ var SEED_USFANS_CATALOG = [
 		referenceUrl: "https://weidian.com/item.html?itemID=7875745405",
 		qcUrl: "https://findqc.com/detail/WD/7875745405",
 		yupooUrl: "https://yolo66.x.yupoo.com/albums/267118246?uid=1",
-		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/117/492/700/original/1011C243_20002.png.png",
-		qcImages: [
-			"https://si.geilicdn.com/pcitem902066111408-62d50000019ea1b1cfc00a21146b_1280_1280.jpg",
-			"https://si.geilicdn.com/pcitem902066111408-18230000019ea1a6eb7b0a239646_1440_1440.jpg",
-			"https://si.geilicdn.com/pcitem902066111408-7f460000019ea1a6eec70a231316_1440_1440.jpg",
-			"https://si.geilicdn.com/pcitem902066111408-7c0b0000019ea1a6f1a30a2304aa_1440_1440.jpg",
-			"https://si.geilicdn.com/pcitem902066111408-01640000019ea1a6f4070a20e2c5_1440_1440.jpg",
-			"https://si.geilicdn.com/pcitem902066111408-35260000019ea1a6f6c50a23038e_1440_1440.jpg"
-		],
+		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/090/482/327/original/1176959_00.png.png",
 		sourceSite: "YOLO66",
-		price: 52.8,
-		rating: 4.9,
-		reviewsCount: 410,
-		monthlySales: 2980,
-		trendStatus: "top-trending",
-		trendDeltaPct: 58,
+		price: 39.8,
+		rating: 4.8,
+		reviewsCount: 575,
+		monthlySales: 3161,
+		trendStatus: "rising",
+		trendDeltaPct: 57,
 		notes: "YOLO66 · Weidian #7875745405"
 	},
 	{
-		id: "wd-7719763369",
-		name: "New Balance 2002R Sneaker",
+		id: "curated-weidian-7719763369",
+		name: "New Balance 2002R Protection Pack Rain Cloud",
 		brand: "New Balance",
 		category: "footwear",
 		platform: "weidian",
@@ -21611,17 +21594,17 @@ var SEED_USFANS_CATALOG = [
 		yupooUrl: "https://2335499519.x.yupoo.com/albums/230495894?uid=1",
 		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/114/482/606/original/793108_00.png.png",
 		sourceSite: "Koala (2335499519)",
-		price: 39.5,
+		price: 42.5,
 		rating: 4.8,
 		reviewsCount: 648,
-		monthlySales: 1650,
+		monthlySales: 1350,
 		trendStatus: "top-trending",
 		trendDeltaPct: 58,
 		notes: "Koala (2335499519) · Weidian #7719763369"
 	},
 	{
-		id: "tb-1074973028908",
-		name: "Rick Owens Detroit Cut",
+		id: "curated-taobao-1074973028908",
+		name: "Rick Owens DRKSHDW Bolan Bootcut Pants Black",
 		brand: "Rick Owens",
 		category: "bottoms-denim",
 		platform: "taobao",
@@ -21630,19 +21613,19 @@ var SEED_USFANS_CATALOG = [
 		referenceUrl: "https://item.taobao.com/item.htm?id=1074973028908",
 		qcUrl: "https://findqc.com/detail/TB/1074973028908",
 		yupooUrl: "https://richbro.x.yupoo.com/albums/242683773?uid=1",
-		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/112/784/136/original/1673242_00.png.png",
+		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/114/895/381/original/1640818_00.png.png",
 		sourceSite: "RichBro",
-		price: 53.5,
+		price: 54,
 		rating: 4.9,
 		reviewsCount: 604,
-		monthlySales: 1580,
-		trendStatus: "rising",
-		trendDeltaPct: 24,
+		monthlySales: 1350,
+		trendStatus: "steady",
+		trendDeltaPct: 11,
 		notes: "RichBro · Taobao #1074973028908"
 	},
 	{
-		id: "wd-7928881885",
-		name: "Arc'teryx Beanie",
+		id: "curated-weidian-7928881885",
+		name: "Arc'teryx Bird Head Toque Orca",
 		brand: "Arc'teryx",
 		category: "accessories",
 		platform: "weidian",
@@ -21651,40 +21634,19 @@ var SEED_USFANS_CATALOG = [
 		referenceUrl: "https://weidian.com/item.html?itemID=7928881885",
 		qcUrl: "https://findqc.com/detail/WD/7928881885",
 		yupooUrl: "https://eaglerep.x.yupoo.com/albums/266451420?uid=1",
-		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/066/557/779/original/887810_00.png.png",
+		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/103/409/599/original/1469050_00.png.png",
 		sourceSite: "EagleRep",
-		price: 9.22,
+		price: 11.5,
 		rating: 4.8,
 		reviewsCount: 368,
-		monthlySales: 1490,
+		monthlySales: 1128,
 		trendStatus: "top-trending",
 		trendDeltaPct: 56,
 		notes: "EagleRep · Weidian #7928881885"
 	},
 	{
-		id: "yp-taobao-997367683125",
-		name: "Stüssy x Tekla Pillow Sham",
-		brand: "Stüssy",
-		category: "furniture",
-		platform: "taobao",
-		itemId: "997367683125",
-		usfansUrl: "https://www.usfans.com/product/2/997367683125",
-		referenceUrl: "https://item.taobao.com/item.htm?id=997367683125",
-		qcUrl: "https://findqc.com/detail/TB/997367683125",
-		yupooUrl: "https://3madman.x.yupoo.com/albums/206338972?uid=1",
-		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/119/342/633/original/1917413_00.png.png",
-		sourceSite: "3MadMan",
-		price: 36.2,
-		rating: 4.8,
-		reviewsCount: 309,
-		monthlySales: 1545,
-		trendStatus: "top-trending",
-		trendDeltaPct: 42,
-		notes: "3MadMan · Taobao #997367683125"
-	},
-	{
-		id: "wd-7924159970",
-		name: "Vintage Burberry Nova Check Blanket Scarf Shawl",
+		id: "curated-weidian-7924159970",
+		name: "Burberry Check Cashmere Scarf Sand",
 		brand: "Burberry",
 		category: "accessories",
 		platform: "weidian",
@@ -21693,7 +21655,7 @@ var SEED_USFANS_CATALOG = [
 		referenceUrl: "https://weidian.com/item.html?itemID=7924159970",
 		qcUrl: "https://findqc.com/detail/WD/7924159970",
 		yupooUrl: "https://eliterep.x.yupoo.com/albums/254536203?uid=1",
-		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/080/031/119/original/1073810_00.png.png",
+		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/112/597/803/original/1669556_00.png.png",
 		sourceSite: "EliteRep",
 		price: 32.2,
 		rating: 4.7,
@@ -21702,6 +21664,27 @@ var SEED_USFANS_CATALOG = [
 		trendStatus: "rising",
 		trendDeltaPct: 26,
 		notes: "EliteRep · Weidian #7924159970"
+	},
+	{
+		id: "curated-taobao-1049784852926",
+		name: "IKEA x Virgil Abloh Markerad Wet Grass Rug Green",
+		brand: "IKEA",
+		category: "furniture",
+		platform: "taobao",
+		itemId: "1049784852926",
+		usfansUrl: "https://www.usfans.com/product/2/1049784852926",
+		referenceUrl: "https://item.taobao.com/item.htm?id=1049784852926",
+		qcUrl: "https://findqc.com/detail/TB/1049784852926",
+		yupooUrl: "https://3madman.x.yupoo.com/albums/230631664?uid=1",
+		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/112/466/404/original/1665749_00.png.png",
+		sourceSite: "3MadMan",
+		price: 68,
+		rating: 4.9,
+		reviewsCount: 466,
+		monthlySales: 2928,
+		trendStatus: "steady",
+		trendDeltaPct: 45,
+		notes: "3MadMan · Taobao #1049784852926"
 	}
 ];
 // src/utils/productTitle.ts
@@ -21831,7 +21814,7 @@ var DISGUISED_REPLACEMENTS = [
 	[/\bNKSHORTS\b/gi, "Nike Shorts"],
 	[/\bDOCAP\b/gi, "Dior Cap"],
 	[/\bDO(?=\s+(?:SWEATER|HOODIE|JACKET|T-?SHIRT|CAP|BAG|JEANS))/gi, "Dior"],
-	[/\bNK(?=\s+(?:JACKET|SOCKS|HOODIE|SHORTS|CAP|PANTS|GLOVE|&))/gi, "Nike"],
+	[/(?<![A-Za-z*])\bNK(?=\s+(?:JACKET|SOCKS|HOODIE|SHORTS|CAP|PANTS|GLOVE|&))/gi, "Nike"],
 	[/\bNCA\b/gi, "Nike NOCTA"],
 	[/\bGY(?=\s+(?:SWEATER|HOODIE|JACKET|T-?SHIRT|CAP|BAG))/gi, "Givenchy"],
 	[/\bCAE(?=\s+(?:CAP|BAG|JACKET|HOODIE|SWEATER))/gi, "Celine"],
@@ -21851,7 +21834,7 @@ var DISGUISED_REPLACEMENTS = [
 	[/\bRICK\s+OWENS\s+RO\b/gi, "Rick Owens Ramones"],
 	[/\bOFF\s+White\s+OW\b/gi, "Off-White Out Of Office"],
 	[/\bUgg's\b/gi, "UGG"],
-	[/\bGOOSE\b/gi, "Golden Goose Super-Star"],
+	[/(?<!Canada\s+)(?<!Golden\s+)\bGOOSE\b/gi, "Golden Goose Super-Star"],
 	[/\bNorth\s+Face\b/gi, "The North Face"],
 	[/\bThe\s+The\s+North\s+Face\b/gi, "The North Face"],
 	[/\bNew\s+Balance\s+NB(\d{3,4})\b/gi, "New Balance $1"],
@@ -21991,6 +21974,14 @@ var EXACT_CASING_TOKENS = {
 	ugg: "UGG",
 	lv: "LV",
 	kaws: "KAWS",
+	ikea: "IKEA",
+	gg: "GG",
+	drkshdw: "DRKSHDW",
+	sb: "SB",
+	mx1: "MX1",
+	ee: "EE",
+	nrg: "NRG",
+	nyc: "NYC",
 	gat: "GAT",
 	mm6: "MM6",
 	"xt-6": "XT-6",
@@ -24395,32 +24386,7 @@ var QcVaultModal = ({ item, onClose }) => {
 		setLivePhotos([]);
 		setFailedUrls({});
 		setLoadedUrls({});
-		if (typeof window !== "undefined" && window.location.hostname.endsWith(".github.io")) {
-			setIsLoadingLive(false);
-			return;
-		}
-		const params = new URLSearchParams();
-		if (item.yupooUrl) params.set("yupooUrl", item.yupooUrl);
-		if (item.itemId) params.set("itemId", item.itemId);
-		if (item.platform) params.set("platform", item.platform);
-		if (!params.toString()) {
-			setIsLoadingLive(false);
-			return;
-		}
-		let cancelled = false;
-		setIsLoadingLive(true);
-		fetch(`/api/qc-photos?${params.toString()}`).then((res) => {
-			const ct = res.headers.get("content-type") || "";
-			return res.ok && ct.includes("application/json") ? res.json() : null;
-		}).then((data) => {
-			if (cancelled) return;
-			if (data && Array.isArray(data.photos) && data.photos.length > 0) setLivePhotos(data.photos);
-		}).catch(() => {}).finally(() => {
-			if (!cancelled) setIsLoadingLive(false);
-		});
-		return () => {
-			cancelled = true;
-		};
+		setIsLoadingLive(false);
 	}, [item]);
 	const { folders, totalRealPhotos, hasRealQcPhotos } = import_react$1.useMemo(() => {
 		if (!item) return {
@@ -25158,7 +25124,7 @@ function App() {
 	const [qcVaultItem, setQcVaultItem] = import_react$1.useState(null);
 	import_react$1.useEffect(() => {
 		let cancelled = false;
-		fetch(`./usfans-catalog.json?v=verified-v5`).then((res) => res.ok ? res.json() : null).then((catalogRows) => {
+		fetch(`./usfans-catalog.json?v=verified-v6`).then((res) => res.ok ? res.json() : null).then((catalogRows) => {
 			if (cancelled) return;
 			if (Array.isArray(catalogRows) && catalogRows.length > 0) setProducts(hydrateCompactCatalog(catalogRows));
 		}).catch(() => {}).finally(() => {

@@ -41,7 +41,7 @@ export const QcVaultModal: React.FC<QcVaultModalProps> = ({ item, onClose }) => 
   const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
   const [loadedUrls, setLoadedUrls] = useState<Record<string, boolean>>({});
 
-  // Fetch live per-item Yupoo/Weidian QC photos when local backend is available
+  // Reset QC Vault modal state when selecting a product
   useEffect(() => {
     if (!item) return;
     setOpenFolderId(null);
@@ -51,48 +51,7 @@ export const QcVaultModal: React.FC<QcVaultModalProps> = ({ item, onClose }) => 
     setLivePhotos([]);
     setFailedUrls({});
     setLoadedUrls({});
-
-    const isStaticGithubPages =
-      typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io');
-
-    if (isStaticGithubPages) {
-      setIsLoadingLive(false);
-      return;
-    }
-
-    const params = new URLSearchParams();
-    if (item.yupooUrl) params.set('yupooUrl', item.yupooUrl);
-    if (item.itemId) params.set('itemId', item.itemId);
-    if (item.platform) params.set('platform', item.platform);
-
-    if (!params.toString()) {
-      setIsLoadingLive(false);
-      return;
-    }
-
-    let cancelled = false;
-    setIsLoadingLive(true);
-    fetch(`/api/qc-photos?${params.toString()}`)
-      .then((res) => {
-        const ct = res.headers.get('content-type') || '';
-        return res.ok && ct.includes('application/json') ? res.json() : null;
-      })
-      .then((data) => {
-        if (cancelled) return;
-        if (data && Array.isArray(data.photos) && data.photos.length > 0) {
-          setLivePhotos(data.photos as string[]);
-        }
-      })
-      .catch(() => {
-        // Keep bundled per-item Weidian QC photos if present
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoadingLive(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
+    setIsLoadingLive(false);
   }, [item]);
 
   const qcBundle = useMemo(() => {

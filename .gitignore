@@ -7,7 +7,7 @@ coverage/
 .env*
 !.env.example
 firebase-applet-config.json
-data/
+/data/
 .playwright-cli/
 .aistudio/
 .vite/

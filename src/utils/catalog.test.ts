@@ -108,19 +108,20 @@ test('bundled catalog has ~140 curated unique products, zero Yupoo images, 100% 
     );
   }
 
-  // Strictly zero Yupoo image URLs, zero proxies, zero seller/model CDN photos, zero placeholders
+  // Strictly zero Yupoo image URLs, zero proxies, zero seller/model CDN photos, zero placeholders across BOTH catalog and seed
   assert.equal(
-    hydrated.filter(
+    [...hydrated, ...SEED_USFANS_CATALOG].filter(
       (p) =>
         !p.imageUrl.startsWith('https://image.goat.com/') ||
         /yupoo/i.test(p.imageUrl) ||
         p.imageUrl.includes('/api/img-proxy') ||
         p.imageUrl.includes('si.geilicdn.com') ||
         p.imageUrl.includes('placeholders/product_templates') ||
-        p.imageUrl.startsWith('tp:')
+        p.imageUrl.startsWith('tp:') ||
+        (p.qcImages ?? []).some((q) => /yupoo|si\.geilicdn\.com/i.test(q))
     ).length,
     0,
-    'All catalog images must be direct product-only GOAT studio HTTPS URLs with zero Yupoo, proxies, or placeholders'
+    'All catalog and seed images must be direct product-only GOAT studio HTTPS URLs with zero Yupoo, seller CDN, proxies, or placeholders'
   );
 
   // Zero unresolved "Designer" brands
