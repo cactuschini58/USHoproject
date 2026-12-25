@@ -64,7 +64,7 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    const catalogUrl = `${import.meta.env.BASE_URL}usfans-catalog.json?v=verified-v10`;
+    const catalogUrl = `${import.meta.env.BASE_URL}usfans-catalog.json?v=verified-v20`;
     fetch(catalogUrl)
       .then((res) => (res.ok ? res.json() : null))
       .then((catalogRows) => {

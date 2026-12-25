@@ -1106,7 +1106,7 @@ export interface SuggestionPreCheck {
 }
 
 const BANNED_FAST_FASHION_RE = /\b(zara|shein|primark|temu|h&m|pull\s*&\s*bear|bershka|stradivarius|forever\s*21)\b/i;
-const BANNED_NON_TRENDY_SHOE_RE = /\b(loro\s*piana|brunello\s*cucinelli|ferragamo|bally|hugo\s*boss)\b.*\b(shoe|loafer|moccasin|heel|pump|oxford|derby|slipper|sandal|boot)\b|\b(dress\s*shoe|penny\s*loafer|stiletto|formal\s*oxford)\b/i;
+const BANNED_NON_TRENDY_SHOE_RE = /\b(bally|hugo\s*boss)\b.*\b(shoe|loafer|moccasin|heel|pump|oxford|derby|slipper|sandal|boot)\b|\b(stiletto)\b/i;
 const BANNED_INAPPROPRIATE_RE = /\b(weapon|gun|knife|drug|cocaine|weed|nsfw|porn|xxx|scam|phishing|casino|gambling|crypto\s*airdrop|viagra|malware)\b/i;
 
 export function preValidateSuggestionInput(input: {

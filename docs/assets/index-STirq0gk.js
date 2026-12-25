@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-DeCSXlEL.js","./measure-BrsXOJPw.js","./drag-measure-CxMyoBph.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-DQA7mklI.js","./measure-DrZNJvBj.js","./drag-measure-sjLQjxya.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -21868,7 +21868,7 @@ var __vitePreloadThunk = (factory, deps, importerUrl) => __vitePreload(factory, 
 var featureLoaders = {
 	layout: {
 		keys: ["layout"],
-		load: () => __vitePreloadThunk(() => import("./layout-fetched-DeCSXlEL.js").then((m) => () => m.layout), __vite__mapDeps([0,1]), import.meta.url)
+		load: () => __vitePreloadThunk(() => import("./layout-fetched-DQA7mklI.js").then((m) => () => m.layout), __vite__mapDeps([0,1]), import.meta.url)
 	},
 	drag: {
 		keys: ["drag", "pan"],
@@ -21876,7 +21876,7 @@ var featureLoaders = {
 		* A press made before the code arrives starts a drag once it does.
 		*/
 		whileLoading: watchEarlyPresses,
-		load: () => __vitePreloadThunk(() => import("./drag-measure-CxMyoBph.js").then((m) => () => m.dragMeasure), __vite__mapDeps([2,1]), import.meta.url)
+		load: () => __vitePreloadThunk(() => import("./drag-measure-sjLQjxya.js").then((m) => () => m.dragMeasure), __vite__mapDeps([2,1]), import.meta.url)
 	}
 };
 // node_modules/framer-motion/dist/es/render/components/motion-async/proxy.mjs
@@ -22562,25 +22562,25 @@ var SEED_USFANS_CATALOG = [
 		"notes": "WWTOP (wwfake100) · Weidian #7783113392"
 	},
 	{
-		"id": "curated-taobao-1106053980202",
-		"name": "Maison Margiela Replica 'Red'",
+		"id": "curated-weidian-7779545401",
+		"name": "Maison Margiela Replica (Multi-Colorway)",
 		"brand": "Maison Margiela",
 		"category": "footwear",
-		"platform": "taobao",
-		"itemId": "1106053980202",
-		"usfansUrl": "https://www.usfans.com/product/2/1106053980202",
-		"referenceUrl": "https://item.taobao.com/item.htm?id=1106053980202",
-		"qcUrl": "https://findqc.com/detail/TB/1106053980202",
-		"yupooUrl": "https://mvt-shop01.x.yupoo.com/albums/264463247?uid=1",
-		"imageUrl": "https://image.goat.com/750/attachments/product_template_pictures/images/115/938/053/original/S57WS0517_20P7644_20T4417.png.png",
-		"sourceSite": "MVT-Shop01",
+		"platform": "weidian",
+		"itemId": "7779545401",
+		"usfansUrl": "https://www.usfans.com/product/3/7779545401",
+		"referenceUrl": "https://weidian.com/item.html?itemID=7779545401",
+		"qcUrl": "https://findqc.com/detail/WD/7779545401",
+		"yupooUrl": "https://wwfake100.x.yupoo.com/albums/267835567?uid=1",
+		"imageUrl": "https://image.goat.com/750/attachments/product_template_pictures/images/073/260/435/original/912320_00.png.png",
+		"sourceSite": "WWTOP (wwfake100)",
 		"price": 48,
 		"rating": 4.7,
-		"reviewsCount": 213,
-		"monthlySales": 3454,
+		"reviewsCount": 682,
+		"monthlySales": 3338,
 		"trendStatus": "top-trending",
-		"trendDeltaPct": 69,
-		"notes": "MVT-Shop01 · Taobao #1106053980202"
+		"trendDeltaPct": 66,
+		"notes": "WWTOP (wwfake100) · Weidian #7779545401"
 	},
 	{
 		"id": "curated-weidian-7806427994",
@@ -22605,7 +22605,7 @@ var SEED_USFANS_CATALOG = [
 	},
 	{
 		"id": "curated-weidian-7878828148",
-		"name": "adidas Samba OG 'White Black Gum'",
+		"name": "adidas Samba OG 'Grey White'",
 		"brand": "Adidas",
 		"category": "footwear",
 		"platform": "weidian",
@@ -22614,7 +22614,7 @@ var SEED_USFANS_CATALOG = [
 		"referenceUrl": "https://weidian.com/item.html?itemID=7878828148",
 		"qcUrl": "https://findqc.com/detail/WD/7878828148",
 		"yupooUrl": "https://yolo66.x.yupoo.com/albums/232598694?uid=1",
-		"imageUrl": "https://image.goat.com/750/attachments/product_template_pictures/images/070/577/101/original/437050_00.png.png",
+		"imageUrl": "https://image.goat.com/750/attachments/product_template_pictures/images/117/874/696/original/LA3858.png.png",
 		"sourceSite": "YOLO66",
 		"price": 23.9,
 		"rating": 4.8,
@@ -22646,25 +22646,25 @@ var SEED_USFANS_CATALOG = [
 		"notes": "TopPoloX · Weidian #7881424919"
 	},
 	{
-		"id": "curated-taobao-1066467432016",
-		"name": "Supreme x MM6 Maison Margiela Zip Up Hooded Sweatshirt 'Black'",
-		"brand": "Supreme",
+		"id": "curated-weidian-7932153921",
+		"name": "Polo Ralph Lauren Original Label Long-Sleeve Ultra Lightweight Striped Pennant Rugby Polo 'Newport Navy/Deckwash White'",
+		"brand": "Ralph Lauren",
 		"category": "tops-hoodies",
-		"platform": "taobao",
-		"itemId": "1066467432016",
-		"usfansUrl": "https://www.usfans.com/product/2/1066467432016",
-		"referenceUrl": "https://item.taobao.com/item.htm?id=1066467432016",
-		"qcUrl": "https://findqc.com/detail/TB/1066467432016",
-		"yupooUrl": "https://mvt-shop01.x.yupoo.com/albums/229898183?uid=1",
-		"imageUrl": "https://image.goat.com/750/attachments/product_template_pictures/images/099/213/044/original/1396837_00.png.png",
-		"sourceSite": "MVT-Shop01",
+		"platform": "weidian",
+		"itemId": "7932153921",
+		"usfansUrl": "https://www.usfans.com/product/3/7932153921",
+		"referenceUrl": "https://weidian.com/item.html?itemID=7932153921",
+		"qcUrl": "https://findqc.com/detail/WD/7932153921",
+		"yupooUrl": "https://eaglerep.x.yupoo.com/albums/267091088?uid=1",
+		"imageUrl": "https://image.goat.com/750/attachments/product_template_pictures/images/116/483/491/original/1754383_00.png.png",
+		"sourceSite": "EagleRep",
 		"price": 28,
 		"rating": 4.7,
-		"reviewsCount": 502,
-		"monthlySales": 2734,
-		"trendStatus": "rising",
-		"trendDeltaPct": 46,
-		"notes": "MVT-Shop01 · Taobao #1066467432016"
+		"reviewsCount": 453,
+		"monthlySales": 1208,
+		"trendStatus": "steady",
+		"trendDeltaPct": 20,
+		"notes": "EagleRep · Weidian #7932153921"
 	},
 	{
 		"id": "curated-weidian-7882935702",
@@ -22709,67 +22709,67 @@ var SEED_USFANS_CATALOG = [
 		"notes": "YOLO66 · Weidian #7835618369"
 	},
 	{
-		"id": "curated-taobao-1074973028908",
-		"name": "Rick Owens DRKSHDW Detroit Cut Jeans 'Black'",
-		"brand": "Rick Owens",
+		"id": "curated-weidian-7879828855",
+		"name": "Nike Tech Fleece Open-Hem Pants 'Black'",
+		"brand": "Nike",
 		"category": "bottoms-denim",
-		"platform": "taobao",
-		"itemId": "1074973028908",
-		"usfansUrl": "https://www.usfans.com/product/2/1074973028908",
-		"referenceUrl": "https://item.taobao.com/item.htm?id=1074973028908",
-		"qcUrl": "https://findqc.com/detail/TB/1074973028908",
-		"yupooUrl": "https://richbro.x.yupoo.com/albums/242683773?uid=1",
-		"imageUrl": "https://image.goat.com/750/attachments/product_template_pictures/images/082/590/180/original/1108141_00.png.png",
-		"sourceSite": "RichBro",
-		"price": 42,
-		"rating": 4.9,
-		"reviewsCount": 256,
-		"monthlySales": 2402,
-		"trendStatus": "rising",
-		"trendDeltaPct": 24,
-		"notes": "RichBro · Taobao #1074973028908"
-	},
-	{
-		"id": "curated-taobao-995224958371",
-		"name": "Acne Studios 2021 Yoyogi Jeans 'Dark Blue'",
-		"brand": "Acne Studios",
-		"category": "bottoms-denim",
-		"platform": "taobao",
-		"itemId": "995224958371",
-		"usfansUrl": "https://www.usfans.com/product/2/995224958371",
-		"referenceUrl": "https://item.taobao.com/item.htm?id=995224958371",
-		"qcUrl": "https://findqc.com/detail/TB/995224958371",
-		"yupooUrl": "https://mvt-shop01.x.yupoo.com/albums/210393448?uid=1",
-		"imageUrl": "https://image.goat.com/750/attachments/product_template_pictures/images/113/527/181/original/1694051_00.png.png",
-		"sourceSite": "MVT-Shop01",
-		"price": 42,
-		"rating": 4.8,
-		"reviewsCount": 574,
-		"monthlySales": 2462,
-		"trendStatus": "rising",
-		"trendDeltaPct": 34,
-		"notes": "MVT-Shop01 · Taobao #995224958371"
-	},
-	{
-		"id": "curated-weidian-7928881885",
-		"name": "Arc'teryx Bird Head Toque Hat 'Black Sapphire/Alpine Beanie'",
-		"brand": "Arc'teryx",
-		"category": "accessories",
 		"platform": "weidian",
-		"itemId": "7928881885",
-		"usfansUrl": "https://www.usfans.com/product/3/7928881885",
-		"referenceUrl": "https://weidian.com/item.html?itemID=7928881885",
-		"qcUrl": "https://findqc.com/detail/WD/7928881885",
-		"yupooUrl": "https://eaglerep.x.yupoo.com/albums/266451420?uid=1",
-		"imageUrl": "https://image.goat.com/750/attachments/product_template_pictures/images/117/668/719/original/1792750_00.png.png",
-		"sourceSite": "EagleRep",
-		"price": 24,
+		"itemId": "7879828855",
+		"usfansUrl": "https://www.usfans.com/product/3/7879828855",
+		"referenceUrl": "https://weidian.com/item.html?itemID=7879828855",
+		"qcUrl": "https://findqc.com/detail/WD/7879828855",
+		"yupooUrl": "https://huskyreps.x.yupoo.com/albums/252822876?uid=1",
+		"imageUrl": "https://image.goat.com/750/attachments/product_template_pictures/images/091/291/357/original/1255180_00.png.png",
+		"sourceSite": "HuskyReps",
+		"price": 34,
+		"rating": 4.9,
+		"reviewsCount": 240,
+		"monthlySales": 2405,
+		"trendStatus": "top-trending",
+		"trendDeltaPct": 54,
+		"notes": "HuskyReps · Weidian #7879828855"
+	},
+	{
+		"id": "curated-weidian-7879878237",
+		"name": "Nike Tech Fleece Shorts 'Grey'",
+		"brand": "Nike",
+		"category": "bottoms-denim",
+		"platform": "weidian",
+		"itemId": "7879878237",
+		"usfansUrl": "https://www.usfans.com/product/3/7879878237",
+		"referenceUrl": "https://weidian.com/item.html?itemID=7879878237",
+		"qcUrl": "https://findqc.com/detail/WD/7879878237",
+		"yupooUrl": "https://huskyreps.x.yupoo.com/albums/239743081?uid=1",
+		"imageUrl": "https://image.goat.com/750/attachments/product_template_pictures/images/112/070/585/original/1657729_00.png.png",
+		"sourceSite": "HuskyReps",
+		"price": 28,
 		"rating": 4.7,
-		"reviewsCount": 545,
-		"monthlySales": 1889,
+		"reviewsCount": 437,
+		"monthlySales": 1936,
 		"trendStatus": "steady",
 		"trendDeltaPct": 8,
-		"notes": "EagleRep · Weidian #7928881885"
+		"notes": "HuskyReps · Weidian #7879878237"
+	},
+	{
+		"id": "curated-weidian-7929841127",
+		"name": "Prada Small Re-Nylon Backpack 'Black'",
+		"brand": "Prada",
+		"category": "accessories",
+		"platform": "weidian",
+		"itemId": "7929841127",
+		"usfansUrl": "https://www.usfans.com/product/3/7929841127",
+		"referenceUrl": "https://weidian.com/item.html?itemID=7929841127",
+		"qcUrl": "https://findqc.com/detail/WD/7929841127",
+		"yupooUrl": "https://huskyreps.x.yupoo.com/albums/266595774?uid=1",
+		"imageUrl": "https://image.goat.com/750/attachments/product_template_pictures/images/105/515/027/original/1518016_00.png.png",
+		"sourceSite": "HuskyReps",
+		"price": 33.7,
+		"rating": 4.8,
+		"reviewsCount": 469,
+		"monthlySales": 1875,
+		"trendStatus": "steady",
+		"trendDeltaPct": 18,
+		"notes": "HuskyReps · Weidian #7929841127"
 	},
 	{
 		"id": "curated-weidian-7722637725",
@@ -27371,7 +27371,7 @@ function App() {
 	});
 	import_react$1.useEffect(() => {
 		let cancelled = false;
-		fetch(`./usfans-catalog.json?v=verified-v10`).then((res) => res.ok ? res.json() : null).then((catalogRows) => {
+		fetch(`./usfans-catalog.json?v=verified-v18`).then((res) => res.ok ? res.json() : null).then((catalogRows) => {
 			if (cancelled) return;
 			if (Array.isArray(catalogRows) && catalogRows.length > 0) setProducts(hydrateCompactCatalog(catalogRows));
 		}).catch(() => {}).finally(() => {

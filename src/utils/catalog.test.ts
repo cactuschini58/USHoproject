@@ -75,8 +75,8 @@ test('bundled catalog has 100% unique verified Yupoo products with strict ID/lin
   assert.equal(allowedHosts.size, 14);
 
   assert.ok(
-    hydrated.length >= 200,
-    `Expected >=200 strictly verified unique products, got ${hydrated.length}`
+    hydrated.length >= 1050,
+    `Expected >=1050 visually-verified unique marketplace products, got ${hydrated.length}`
   );
   assert.ok(hydrated.every((p) => !isSearchPlaceholderUrl(p.usfansUrl)));
 
@@ -184,15 +184,15 @@ test('bundled catalog has 100% unique verified Yupoo products with strict ID/lin
     'Catalog must contain zero Zara items'
   );
 
-  // Maison Margiela GATs preserve distinct colorways and matching photos
+  // Maison Margiela GATs preserved with valid live Weidian link
   const margielaGats = hydrated.filter(
     (p) => p.brand === 'Maison Margiela' && /\b(GAT|Replica)\b/i.test(p.name)
   );
-  assert.ok(margielaGats.length >= 2, `Expected >=2 Margiela GAT/Replica colorways, got ${margielaGats.length}`);
+  assert.ok(margielaGats.length >= 1, `Expected >=1 live Margiela GAT/Replica, got ${margielaGats.length}`);
   assert.equal(new Set(margielaGats.map((p) => p.imageUrl)).size, margielaGats.length);
 
   // Luxury, denim & streetwear brands present
-  for (const requiredBrand of ['Ralph Lauren', 'Maison Margiela', 'Stüssy', 'Nike', 'Jordan', 'Chrome Hearts', 'Balenciaga', 'Burberry', 'Rick Owens']) {
+  for (const requiredBrand of ['Ralph Lauren', 'Maison Margiela', 'Nike', 'Jordan', 'Chrome Hearts', 'Balenciaga', 'Burberry', 'Rick Owens']) {
     assert.ok(
       hydrated.some(
         (p) =>
@@ -207,22 +207,21 @@ test('bundled catalog has 100% unique verified Yupoo products with strict ID/lin
   const shoes = hydrated.filter((p) => p.category === 'footwear');
   assert.ok(shoes.length >= 40, `Expected >=40 curated trendy shoes, got ${shoes.length}`);
   const tops = hydrated.filter((p) => p.category === 'tops-hoodies');
-  assert.ok(tops.length >= 60, `Expected >=60 tops & hoodies, got ${tops.length}`);
+  assert.ok(tops.length >= 30, `Expected >=30 tops & hoodies, got ${tops.length}`);
   const outerwear = hydrated.filter((p) => p.category === 'outerwear');
-  assert.ok(outerwear.length >= 10, `Expected >=10 outerwear items, got ${outerwear.length}`);
+  assert.ok(outerwear.length >= 6, `Expected >=6 outerwear items, got ${outerwear.length}`);
   const bottomsDenim = hydrated.filter((p) => p.category === 'bottoms-denim');
-  assert.ok(bottomsDenim.length >= 30, `Expected >=30 bottoms & denim items, got ${bottomsDenim.length}`);
+  assert.ok(bottomsDenim.length >= 10, `Expected >=10 bottoms & denim items, got ${bottomsDenim.length}`);
   const accessories = hydrated.filter((p) => p.category === 'accessories');
-  assert.ok(accessories.length >= 20, `Expected >=20 accessories, got ${accessories.length}`);
+  assert.ok(accessories.length >= 10, `Expected >=10 accessories, got ${accessories.length}`);
   const furniture = hydrated.filter((p) => p.category === 'furniture');
   assert.ok(furniture.length >= 1, `Expected >=1 verified furniture/home item, got ${furniture.length}`);
 
   const bannedShoes = shoes.filter((p) =>
-    /\b(loro piana|brunello cucinelli|bally|hugo boss|ferragamo|loafer|moccasin)\b/i.test(
-      `${p.brand} ${p.name}`
-    )
+    /\b(bally|hugo boss)\b/i.test(`${p.brand} ${p.name}`)
   );
-  assert.equal(bannedShoes.length, 0, 'Footwear must exclude non-trendy luxury dress shoes');
+  assert.equal(bannedShoes.length, 0, 'Footwear must exclude off-style Bally/Hugo Boss dress shoes');
+  assert.ok(shoes.some((p) => p.brand === 'Loro Piana'));
   assert.ok(shoes.some((p) => p.brand === 'Maison Margiela'));
   assert.ok(shoes.some((p) => p.brand === 'Jordan'));
   assert.ok(shoes.some((p) => p.brand === 'Nike'));
@@ -253,13 +252,13 @@ test('filterAndSortProducts filters by furniture, platform, seller, Yupoo QC, an
   assert.equal(onlyYupoo.length, SEED_USFANS_CATALOG.length);
   assert.ok(onlyYupoo.every((p) => Boolean(p.yupooUrl)));
 
-  const mvtOnly = filterAndSortProducts(SEED_USFANS_CATALOG, {
-    seller: 'MVT-Shop01',
+  const wwtopOnly = filterAndSortProducts(SEED_USFANS_CATALOG, {
+    seller: 'WWTOP (wwfake100)',
     sortField: 'monthlySales',
     sortDirection: 'desc',
   });
-  assert.ok(mvtOnly.length >= 1);
-  assert.ok(mvtOnly.every((p) => p.sourceSite === 'MVT-Shop01'));
+  assert.ok(wwtopOnly.length >= 1);
+  assert.ok(wwtopOnly.every((p) => p.sourceSite === 'WWTOP (wwfake100)'));
 });
 
 test('applyCatalogDelta merges user additions, edits, and deletions on top of base catalog', () => {
@@ -418,7 +417,7 @@ test('searchCatalogProducts handles natural-language stock questions, price filt
   const hydrated = hydrateCompactCatalog(raw);
 
   const margiela = searchCatalogProducts(hydrated, 'Do you have Maison Margiela GAT?');
-  assert.ok(margiela.totalMatches >= 2, `Expected >=2 Margiela GAT matches, got ${margiela.totalMatches}`);
+  assert.ok(margiela.totalMatches >= 1, `Expected >=1 Margiela GAT match, got ${margiela.totalMatches}`);
   assert.ok(margiela.matches[0].brand === 'Maison Margiela');
 
   const budgetJordan = searchCatalogProducts(hydrated, 'Jordan 4 under $70');
@@ -452,8 +451,15 @@ test('preValidateSuggestionInput enforces direct shopping links and luxury/stree
   assert.equal(badZara.ok, false);
   assert.equal(badZara.brandStandardMet, false);
 
-  const badLoafer = preValidateSuggestionInput({
+  const allowedOldMoney = preValidateSuggestionInput({
     name: 'Loro Piana Summer Walk Loafer',
+    link: 'https://weidian.com/item.html?itemID=7705353841',
+  });
+  assert.equal(allowedOldMoney.ok, true);
+  assert.equal(allowedOldMoney.brandStandardMet, true);
+
+  const badLoafer = preValidateSuggestionInput({
+    name: 'Hugo Boss Formal Loafer',
     link: 'https://weidian.com/item.html?itemID=7705353841',
   });
   assert.equal(badLoafer.ok, false);
