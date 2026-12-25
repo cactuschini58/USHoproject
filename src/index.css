@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FAF7F2;
-    color: #1C1917;
+    background-color: #FAF6F0;
+    color: #2C1E16;
+    -webkit-tap-highlight-color: rgba(182, 139, 100, 0.18);
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #FAF7F2;
-    color: #1C1917;
+    background-color: #FAF6F0;
+    color: #2C1E16;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -31,7 +32,111 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Warm architectural scrollbars */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Warm atelier studio cutout shadows */
+.product-cutout-shadow {
+  filter: drop-shadow(0 16px 20px rgba(44, 30, 22, 0.14));
+}
+
+.product-cutout-shadow-lg {
+  filter: drop-shadow(0 26px 34px rgba(44, 30, 22, 0.19));
+}
+
+/* Smooth GPU-composited warm cream loading shimmer */
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.animate-skeleton {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 253, 249, 0.78) 50%,
+    transparent 100%
+  );
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* GPU-composited infinite brand marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle luxury champagne light sheen */
+@keyframes sheen-sweep {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-20deg);
+  }
+  36%, 100% {
+    transform: translate3d(260%, 0, 0) skewX(-20deg);
+  }
+}
+
+.animate-sheen {
+  animation: sheen-sweep 6.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+/* Interactive CTA button shine on hover */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 248, 238, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-22deg);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  transform: translate3d(260%, 0, 0) skewX(-22deg);
+}
+
+/* Crisp warm scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -40,14 +145,19 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(140, 118, 96, 0.28);
+  background: rgba(78, 54, 41, 0.2);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(140, 118, 96, 0.48);
+  background: rgba(78, 54, 41, 0.38);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-sheen,
+  .animate-skeleton::after {
+    animation: none !important;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

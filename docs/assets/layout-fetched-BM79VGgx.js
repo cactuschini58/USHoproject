@@ -1,14 +1,5 @@
-import { n as __toESM } from "./rolldown-runtime-C78Zp_UF.js";
-import { $ as clamp, A as notifyLayoutAnimationStart, B as getSpringOptions, C as getValueTransition, D as compositorLayers, E as transformProps, F as px, G as circOut, H as calcGeneratorDuration, J as SubscriptionManager, L as cancelFrame, M as analyseComplexValue, N as buildTransformer, O as isRepainting, P as percent, Q as isObject, R as frame, S as startValueAnimation, U as time, V as spring, W as frameData, Y as progress, Z as noop, _ as addToScope, c as addDomEvent, d as microtask, et as addUniqueItem, g as createDelta, h as createBox, j as mixNumber, k as transformGroups, l as resolveMotionValue, nt as require_jsx_runtime, q as secondsToMilliseconds, rt as require_react, s as rootProjectionNode, tt as removeItem, u as scaleCorrectors, v as bindToScope, w as motionValue, y as getOptimisedAppearId, z as frameSteps } from "./index-fr-indtf.js";
-import { _ as hasDistortingTransform, a as calcBoxDelta, c as calcRelativePosition, d as applyTreeDeltas, f as scalePoint, g as has2DTranslate, h as angleTransforms, i as roundBox, l as isNear, m as translateAxis, o as calcLength, p as transformBox, r as eachAxis, s as calcRelativeBox, t as measureDocumentScroll, u as applyBoxDelta, v as hasScale, y as hasTransform } from "./measure-DG0UeKd2.js";
-// node_modules/motion-dom/dist/es/utils/is-svg-element.mjs
-/**
-* Checks if an element is an SVG element in a way
-* that works across iframes
-*/
-function isSVGElement(element) {
-	return isObject(element) && "ownerSVGElement" in element;
-}
+import { $ as noop, A as isRepainting, B as frame, E as motionValue, F as buildTransformer, G as time, H as getSpringOptions, I as percent, K as frameData, L as px, M as notifyLayoutAnimationStart, N as mixNumber, O as transformProps, P as analyseComplexValue, T as getValueTransition, U as spring, V as frameSteps, W as calcGeneratorDuration, X as SubscriptionManager, Y as secondsToMilliseconds, Z as progress, _ as createDelta, at as __toESM, b as isSVGElement, c as addDomEvent, d as scaleCorrectors, et as clamp, f as microtask, g as createBox, it as require_react, j as transformGroups, k as compositorLayers, l as asNumber, nt as removeItem, q as circOut, rt as require_jsx_runtime, s as rootProjectionNode, tt as addUniqueItem, u as resolveMotionValue, v as addToScope, w as startValueAnimation, x as getOptimisedAppearId, y as bindToScope, z as cancelFrame } from "./index-BorCEppF.js";
+import { _ as hasDistortingTransform, a as calcBoxDelta, c as calcRelativePosition, d as applyTreeDeltas, f as scalePoint, g as has2DTranslate, h as angleTransforms, i as roundBox, l as isNear, m as translateAxis, o as calcLength, p as transformBox, r as eachAxis, s as calcRelativeBox, t as measureDocumentScroll, u as applyBoxDelta, v as hasScale, y as hasTransform } from "./measure-Dy0uQbhm.js";
 // node_modules/motion-dom/dist/es/frameloop/flush-frame.mjs
 /**
 * Run what's scheduled on the update, preRender and render steps now, so
@@ -72,8 +63,6 @@ var cornerRadiusProps = [
 	"borderBottomRightRadius",
 	"borderBottomLeftRadius"
 ];
-// node_modules/motion-dom/dist/es/value/utils/as-number.mjs
-var asNumber = (v) => typeof v === "number" ? v : parseFloat(v);
 // node_modules/motion-dom/dist/es/projection/animation/mix-values.mjs
 var isPx = (value) => typeof value === "number" || px.test(value);
 function mixValues(target, follow, lead, progress, shouldCrossfadeOpacity, isOnlyMember) {

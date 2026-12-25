@@ -1,4 +1,4 @@
-import { Z as noop, f as measureViewportBox, j as mixNumber } from "./index-fr-indtf.js";
+import { $ as noop, N as mixNumber, p as measureViewportBox } from "./index-BorCEppF.js";
 // node_modules/motion-dom/dist/es/projection/utils/has-transform.mjs
 function isIdentityScale(scale) {
 	return scale === void 0 || scale === 1;

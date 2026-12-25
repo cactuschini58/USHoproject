@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Image as ImageIcon } from 'lucide-react';
 
 interface ProductThumbnailProps {
@@ -14,10 +14,18 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
   size = 'sm',
   onClick,
 }) => {
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setFailed(false);
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
   }, [src]);
 
   const dims =
@@ -37,16 +45,23 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
   );
 
   const inner = hasValidImg ? (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-      className="w-full h-full object-contain p-1 bg-white"
-    />
+    <div className="relative w-full h-full">
+      {!loaded && <div className="absolute inset-0 bg-[#EFE6DA] animate-skeleton" />}
+      <img
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onLoad={() => setLoaded(true)}
+        onError={() => setFailed(true)}
+        className={`w-full h-full object-contain mix-blend-multiply p-1.5 transition-all duration-300 group-hover:scale-110 ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+    </div>
   ) : (
-    <div className="w-full h-full flex items-center justify-center bg-[#F6F1E9] text-[#A89F91]">
+    <div className="w-full h-full flex items-center justify-center bg-[#F4EDE3] text-[#A68E7A]">
       <ImageIcon className="w-4 h-4" aria-hidden="true" />
     </div>
   );
@@ -56,8 +71,8 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
       <button
         type="button"
         onClick={onClick}
-        aria-label={`Preview image for ${alt}`}
-        className={`${dims} shrink-0 rounded-lg border border-[#E7DFD2] bg-white overflow-hidden hover:border-[#8B5E34] focus:outline-none focus:ring-2 focus:ring-[#8B5E34] transition-colors cursor-pointer`}
+        aria-label={`Quick view ${alt}`}
+        className={`${dims} group shrink-0 rounded-xl border border-[#E8DEC9] bg-[#F4EDE3] overflow-hidden hover:border-[#B68B64] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] transition-colors cursor-pointer`}
       >
         {inner}
       </button>
@@ -66,7 +81,7 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
 
   return (
     <div
-      className={`${dims} shrink-0 rounded-lg border border-[#E7DFD2] bg-white overflow-hidden`}
+      className={`${dims} shrink-0 rounded-xl border border-[#E8DEC9] bg-[#F4EDE3] overflow-hidden`}
     >
       {inner}
     </div>

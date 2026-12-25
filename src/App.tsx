@@ -1,13 +1,22 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useScroll,
+  useSpring,
+} from 'motion/react';
 import {
   Armchair,
   BookOpen,
+  Gift,
   Home,
+  LayoutGrid,
   Loader2,
   Menu,
   Search,
   Shirt,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { SEED_USFANS_CATALOG } from './data/seedCatalog';
@@ -22,13 +31,15 @@ import type {
   ProductItem,
   WorkspaceViewId,
 } from './types/catalog';
+import { BrandLogo } from './components/BrandLogo';
 import { HomeView } from './components/HomeView';
 import { SpreadsheetView } from './components/SpreadsheetView';
 import { DictionaryView } from './components/DictionaryView';
 import { GlobalSearchResultsView } from './components/GlobalSearchResultsView';
+import { ProductQuickViewModal } from './components/ProductQuickViewModal';
 import { QcVaultModal } from './components/QcVaultModal';
 
-const SPRING_NAV = { type: 'spring' as const, stiffness: 460, damping: 36 };
+const SPRING_NAV = { type: 'spring' as const, stiffness: 420, damping: 34 };
 const VIEW_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function App() {
@@ -38,11 +49,22 @@ export default function App() {
   const [activeView, setActiveView] = useState<WorkspaceViewId>('home');
   const [globalSearchQuery, setGlobalSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [quickViewItem, setQuickViewItem] = useState<ProductItem | null>(null);
   const [qcVaultItem, setQcVaultItem] = useState<ProductItem | null>(null);
+
+  const mobileSearchInputRef = useRef<HTMLInputElement | null>(null);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     let cancelled = false;
-    const catalogUrl = `${import.meta.env.BASE_URL}usfans-catalog.json?v=verified-v7`;
+    const catalogUrl = `${import.meta.env.BASE_URL}usfans-catalog.json?v=verified-v9`;
     fetch(catalogUrl)
       .then((res) => (res.ok ? res.json() : null))
       .then((catalogRows) => {
@@ -61,6 +83,15 @@ export default function App() {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    if (mobileSearchOpen) {
+      const timer = window.setTimeout(() => {
+        mobileSearchInputRef.current?.focus();
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
+  }, [mobileSearchOpen]);
 
   const tabCounts = useMemo(() => {
     const counts: Record<CategoryTabId, number> = {
@@ -81,216 +112,233 @@ export default function App() {
     setGlobalSearchQuery('');
     setActiveView(view);
     setMobileMenuOpen(false);
+    setMobileSearchOpen(false);
     if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  };
+
+  const handleQuickSearch = (query: string) => {
+    setGlobalSearchQuery(query);
+    setMobileMenuOpen(false);
+    setMobileSearchOpen(false);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   };
 
   const isCategoryView = CATEGORY_TABS.some((t) => t.id === activeView);
   const isSearchingGlobally = globalSearchQuery.trim().length > 0;
-
-  const currentBreadcrumb = useMemo(() => {
-    if (isSearchingGlobally) return 'Search Results';
-    if (activeView === 'home') return 'Home';
-    if (activeView === 'dictionary') return 'A–Z Dictionary';
-    return getCategoryMeta(activeView as CategoryTabId).label;
-  }, [activeView, isSearchingGlobally]);
-
-  const clothingTabs = CATEGORY_TABS.filter((t) => t.group === 'Clothing');
-  const furnitureTab = CATEGORY_TABS.find((t) => t.id === 'furniture')!;
-
-  const renderNavContent = (navPrefix: 'desktop' | 'mobile') => {
-    const activePillId = `sidebarActiveNav-${navPrefix}`;
-
-    const renderNavButton = ({
-      id,
-      label,
-      icon,
-      count,
-      isActive,
-    }: {
-      id: WorkspaceViewId;
-      label: string;
-      icon: React.ReactNode;
-      count?: string;
-      isActive: boolean;
-    }) => (
-      <button
-        key={id}
-        type="button"
-        onClick={() => navigateToView(id)}
-        className={`relative w-full flex items-center justify-between px-3 py-2 text-sm rounded-xl transition-colors cursor-pointer ${
-          isActive
-            ? 'text-[#1C1917] font-semibold'
-            : 'text-[#57534E] hover:text-[#1C1917] hover:bg-white/60 font-medium'
-        }`}
-      >
-        {isActive && (
-          <motion.span
-            layoutId={activePillId}
-            transition={SPRING_NAV}
-            className="absolute inset-0 rounded-xl bg-white border border-[#E7DFD2] shadow-[0_2px_10px_rgba(28,25,23,0.04)]"
-            aria-hidden="true"
-          />
-        )}
-        <span className="relative z-10 flex items-center gap-2.5 truncate">
-          {icon}
-          <span className="truncate">{label}</span>
-        </span>
-        {count && (
-          <span
-            className={`relative z-10 font-mono text-[11px] tabular-nums ${
-              isActive ? 'text-[#8B5E34]' : 'text-[#8C8277]'
-            }`}
-          >
-            {count}
-          </span>
-        )}
-      </button>
-    );
-
-    return (
-      <div className="flex flex-col h-full bg-[#F3ECE1] text-[#1C1917]">
-        <div className="px-5 h-16 flex items-center justify-between border-b border-[#E5DAC8] shrink-0">
-          <motion.button
-            type="button"
-            whileHover={{ x: 1 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigateToView('home')}
-            className="flex items-center gap-2.5 text-left group min-w-0 cursor-pointer"
-          >
-            <span className="w-8 h-8 rounded-xl bg-[#1C1917] text-[#FAF7F2] font-display font-bold text-base flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105">
-              U
-            </span>
-            <div className="min-w-0 leading-tight">
-              <span className="block font-display text-base font-bold tracking-tight text-[#1C1917] whitespace-nowrap">
-                USHop project
-              </span>
-              <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B5E34]">
-                Curated Catalog
-              </span>
-            </div>
-          </motion.button>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-label="Close navigation menu"
-            className="lg:hidden p-1.5 text-[#57534E] hover:text-[#1C1917] rounded-md cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        <nav aria-label="Catalog navigation" className="flex-1 overflow-y-auto px-3 py-5 space-y-6">
-          <div>
-            <p className="px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-[#8C8277] mb-2">
-              Discover
-            </p>
-            <div className="space-y-1">
-              {renderNavButton({
-                id: 'home',
-                label: 'Home',
-                isActive: !isSearchingGlobally && activeView === 'home',
-                icon: (
-                  <Home
-                    className={`w-4 h-4 shrink-0 ${
-                      !isSearchingGlobally && activeView === 'home'
-                        ? 'text-[#8B5E34]'
-                        : 'text-[#8C8277]'
-                    }`}
-                    aria-hidden="true"
-                  />
-                ),
-              })}
-
-              {renderNavButton({
-                id: 'dictionary',
-                label: 'A–Z Dictionary',
-                count: 'A–Z',
-                isActive: !isSearchingGlobally && activeView === 'dictionary',
-                icon: (
-                  <BookOpen
-                    className={`w-4 h-4 shrink-0 ${
-                      !isSearchingGlobally && activeView === 'dictionary'
-                        ? 'text-[#8B5E34]'
-                        : 'text-[#8C8277]'
-                    }`}
-                    aria-hidden="true"
-                  />
-                ),
-              })}
-            </div>
-          </div>
-
-          <div>
-            <p className="px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-[#8C8277] mb-2">
-              Catalog Sheets
-            </p>
-            <div className="space-y-1">
-              {clothingTabs.map((tab) => {
-                const active = !isSearchingGlobally && activeView === tab.id;
-                return renderNavButton({
-                  id: tab.id,
-                  label: tab.label,
-                  count: tabCounts[tab.id].toLocaleString(),
-                  isActive: active,
-                  icon: (
-                    <Shirt
-                      className={`w-4 h-4 shrink-0 ${active ? 'text-[#8B5E34]' : 'text-[#8C8277]'}`}
-                      aria-hidden="true"
-                    />
-                  ),
-                });
-              })}
-            </div>
-          </div>
-
-          <div>
-            <p className="px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-[#8C8277] mb-2">
-              Objects &amp; Living
-            </p>
-            {renderNavButton({
-              id: 'furniture',
-              label: furnitureTab.label,
-              count: tabCounts.furniture.toLocaleString(),
-              isActive: !isSearchingGlobally && activeView === 'furniture',
-              icon: (
-                <Armchair
-                  className={`w-4 h-4 shrink-0 ${
-                    !isSearchingGlobally && activeView === 'furniture'
-                      ? 'text-[#8B5E34]'
-                      : 'text-[#8C8277]'
-                  }`}
-                  aria-hidden="true"
-                />
-              ),
-            })}
-          </div>
-        </nav>
-
-        <div className="p-4 border-t border-[#E5DAC8] bg-[#EDE4D5]/70 shrink-0">
-          <p className="font-display text-sm font-semibold text-[#1C1917] truncate">
-            USHop project
-          </p>
-          <p className="text-[11px] text-[#6B6258] font-mono tabular-nums mt-0.5">
-            {products.length.toLocaleString()} products
-          </p>
-        </div>
-      </div>
-    );
-  };
-
   const viewKey = isSearchingGlobally ? 'global-search' : activeView;
+
+  const navItems: Array<{
+    id: WorkspaceViewId;
+    label: string;
+    count?: number;
+  }> = [
+    { id: 'home', label: 'Home' },
+    ...CATEGORY_TABS.map((t) => ({
+      id: t.id as WorkspaceViewId,
+      label: t.label,
+      count: tabCounts[t.id],
+    })),
+    { id: 'dictionary', label: 'A–Z Index' },
+  ];
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#FAF7F2] text-[#1C1917] flex">
-        {/* Desktop Left Navigation Sidebar */}
-        <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 bg-[#F3ECE1] border-r border-[#E5DAC8] sticky top-0 h-screen">
-          {renderNavContent('desktop')}
-        </aside>
+      <div className="min-h-screen bg-[#FAF6F0] text-[#2C1E16] flex flex-col">
+        {/* Refined Caramel-Brown Scroll Progress Bar */}
+        <motion.div
+          style={{ scaleX }}
+          className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#4E3629] via-[#B68B64] to-[#D6B089] origin-left z-50 pointer-events-none"
+          aria-hidden="true"
+        />
 
-        {/* Mobile Navigation Drawer */}
+        {/* Sticky Cream-Ivory Glass Header */}
+        <header className="sticky top-0 z-30 bg-[#FFFDF9]/90 backdrop-blur-xl border-b border-[#E8DEC9]/90">
+          <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8">
+            {/* Mobile Compact Top Bar (56px, centered refined brown logo + 44px touch buttons) */}
+            <div className="h-14 lg:hidden flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileSearchOpen(false);
+                  setMobileMenuOpen(true);
+                }}
+                aria-label="Open categories menu"
+                className="w-11 h-11 flex items-center justify-center text-[#4E3629] hover:bg-[#F4EDE3] rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341]"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigateToView('home')}
+                aria-label="USHop project — Home"
+                className="group py-1 px-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] cursor-pointer"
+              >
+                <BrandLogo size="sm" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setMobileSearchOpen((open) => !open)}
+                aria-label={mobileSearchOpen ? 'Close search' : 'Search catalog'}
+                aria-expanded={mobileSearchOpen}
+                className={`w-11 h-11 flex items-center justify-center rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] ${
+                  mobileSearchOpen || isSearchingGlobally
+                    ? 'bg-[#4E3629] text-[#FAF6F0]'
+                    : 'text-[#4E3629] hover:bg-[#F4EDE3]'
+                }`}
+              >
+                {mobileSearchOpen ? <X className="w-5 h-5" /> : <Search className="w-5 h-5" />}
+              </button>
+            </div>
+
+            {/* Expandable Mobile Search Bar */}
+            <AnimatePresence>
+              {mobileSearchOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.18, ease: VIEW_EASE }}
+                  className="lg:hidden pb-3 pt-1"
+                >
+                  <div className="relative">
+                    <Search
+                      className="w-4 h-4 text-[#9C7350] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                      aria-hidden="true"
+                    />
+                    <input
+                      ref={mobileSearchInputRef}
+                      type="search"
+                      value={globalSearchQuery}
+                      onChange={(e) => setGlobalSearchQuery(e.target.value)}
+                      placeholder={`Search ${products.length.toLocaleString()} items, brands, or IDs...`}
+                      aria-label="Search entire catalog"
+                      className="w-full min-h-[44px] pl-10 pr-10 py-2.5 text-sm bg-[#FAF6F0] focus:bg-[#FFFDF9] border border-[#DFD1BC] focus:border-[#8F6341] focus:ring-2 focus:ring-[#B68B64]/20 rounded-2xl text-[#2C1E16] placeholder:text-[#A68E7A] focus:outline-none"
+                    />
+                    {globalSearchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setGlobalSearchQuery('')}
+                        aria-label="Clear search"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#6B5344] hover:text-[#2C1E16] rounded-full cursor-pointer"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Desktop Boutique Top Bar */}
+            <div className="hidden lg:flex h-[72px] items-center justify-between gap-8">
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.015 }}
+                whileTap={{ scale: 0.985 }}
+                onClick={() => navigateToView('home')}
+                aria-label="USHop project — Home"
+                className="group text-left rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] cursor-pointer"
+              >
+                <BrandLogo size="md" />
+              </motion.button>
+
+              {/* Warm Cream Global Search Input */}
+              <div className="flex-1 max-w-xl relative">
+                <Search
+                  className="w-4 h-4 text-[#9C7350] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={globalSearchQuery}
+                  onChange={(e) => setGlobalSearchQuery(e.target.value)}
+                  placeholder={`Search ${products.length.toLocaleString()} items, brands, or IDs...`}
+                  aria-label="Search entire catalog"
+                  className="w-full pl-11 pr-10 py-2.5 text-sm bg-[#FAF6F0] hover:bg-[#F4EDE3] focus:bg-[#FFFDF9] border border-[#E6DAC7] focus:border-[#B68B64] focus:ring-2 focus:ring-[#B68B64]/20 rounded-2xl text-[#2C1E16] placeholder:text-[#A68E7A] focus:outline-none transition-all duration-200"
+                />
+                {globalSearchQuery ? (
+                  <button
+                    type="button"
+                    onClick={() => setGlobalSearchQuery('')}
+                    aria-label="Clear search query"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#6B5344] hover:text-[#2C1E16] hover:bg-[#EAE0D2]/70 rounded-full cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                ) : isHydratingCatalog ? (
+                  <Loader2
+                    className="w-4 h-4 text-[#8F6341] animate-spin absolute right-3.5 top-1/2 -translate-y-1/2"
+                    aria-hidden="true"
+                  />
+                ) : null}
+              </div>
+
+              {/* Primary Right Action */}
+              <div className="flex items-center gap-2.5 shrink-0">
+                <motion.a
+                  href="https://www.usfans.com/register?ref=USHOP"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="btn-shine inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#FAF6F0] bg-[#4E3629] hover:bg-[#8F6341] rounded-xl shadow-[0_6px_18px_rgba(78,54,41,0.2)] transition-colors whitespace-nowrap"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#DFB990]" aria-hidden="true" />
+                  <span>500€ Coupons</span>
+                </motion.a>
+              </div>
+            </div>
+
+            {/* Desktop Editorial Typography Category Rail (clean text + caramel underline, zero heavy pills) */}
+            <nav
+              aria-label="Catalog categories"
+              className="hidden lg:flex items-center gap-6 border-t border-[#F1E8DC] overflow-x-auto"
+            >
+              {navItems.map((nav) => {
+                const isActive = !isSearchingGlobally && activeView === nav.id;
+                return (
+                  <button
+                    key={nav.id}
+                    type="button"
+                    onClick={() => navigateToView(nav.id)}
+                    className={`relative py-3 text-[13px] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:text-[#8F6341] ${
+                      isActive
+                        ? 'text-[#2C1E16] font-semibold'
+                        : 'text-[#6B5344] hover:text-[#2C1E16] font-medium'
+                    }`}
+                  >
+                    <span>{nav.label}</span>
+                    {typeof nav.count === 'number' && (
+                      <span
+                        className={`font-mono text-[11px] tabular-nums ${
+                          isActive ? 'text-[#8F6341] font-semibold' : 'text-[#A68E7A]'
+                        }`}
+                      >
+                        {nav.count.toLocaleString()}
+                      </span>
+                    )}
+                    {isActive && (
+                      <motion.span
+                        layoutId="topNavActiveUnderline"
+                        transition={SPRING_NAV}
+                        className="absolute inset-x-0 bottom-0 h-[2px] bg-[#8F6341] rounded-full"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+        </header>
+
+        {/* Mobile Ergonomic Slide-Up Category Sheet */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
@@ -298,160 +346,282 @@ export default function App() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
-              className="fixed inset-0 z-40 lg:hidden flex"
+              className="fixed inset-0 z-50 lg:hidden flex items-end"
             >
               <div
-                className="fixed inset-0 bg-[#1C1917]/40 backdrop-blur-xs"
+                className="fixed inset-0 bg-[#2C1E16]/55 backdrop-blur-xs"
                 onClick={() => setMobileMenuOpen(false)}
               />
               <motion.aside
-                initial={{ x: '-100%' }}
-                animate={{ x: 0 }}
-                exit={{ x: '-100%' }}
-                transition={{ type: 'spring', stiffness: 380, damping: 36 }}
-                className="relative z-10 w-72 max-w-[85vw] bg-[#F3ECE1] h-full border-r border-[#E5DAC8] shadow-2xl"
+                aria-label="Categories menu"
+                initial={{ y: '100%' }}
+                animate={{ y: 0 }}
+                exit={{ y: '100%' }}
+                transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+                className="relative z-10 w-full max-h-[85vh] bg-[#FFFDF9] rounded-t-[28px] border-t border-[#E6DAC7] shadow-2xl flex flex-col pb-safe"
               >
-                {renderNavContent('mobile')}
+                <div className="pt-3 pb-1 flex justify-center">
+                  <span className="w-10 h-1 rounded-full bg-[#D3C1AD]" aria-hidden="true" />
+                </div>
+
+                <div className="px-5 py-3 flex items-center justify-between border-b border-[#EFE6DA]">
+                  <BrandLogo size="sm" />
+                  <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen(false)}
+                    aria-label="Close menu"
+                    className="w-11 h-11 flex items-center justify-center text-[#6B5344] hover:text-[#2C1E16] hover:bg-[#F4EDE3] rounded-xl cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <nav className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
+                  <div className="space-y-1.5">
+                    <p className="px-3 text-[11px] font-mono uppercase tracking-[0.14em] text-[#9C7350]">
+                      Explore
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => navigateToView('home')}
+                      className={`w-full min-h-[48px] flex items-center gap-3 px-3.5 rounded-2xl text-sm font-semibold transition-colors cursor-pointer ${
+                        !isSearchingGlobally && activeView === 'home'
+                          ? 'bg-[#4E3629] text-[#FAF6F0]'
+                          : 'text-[#2C1E16] hover:bg-[#F4EDE3]'
+                      }`}
+                    >
+                      <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>Home</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigateToView('dictionary')}
+                      className={`w-full min-h-[48px] flex items-center justify-between px-3.5 rounded-2xl text-sm font-semibold transition-colors cursor-pointer ${
+                        !isSearchingGlobally && activeView === 'dictionary'
+                          ? 'bg-[#4E3629] text-[#FAF6F0]'
+                          : 'text-[#2C1E16] hover:bg-[#F4EDE3]'
+                      }`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>A–Z Brand Index</span>
+                      </span>
+                      <span className="font-mono text-xs opacity-75">A–Z</span>
+                    </button>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <p className="px-3 text-[11px] font-mono uppercase tracking-[0.14em] text-[#9C7350]">
+                      Categories ({products.length.toLocaleString()} items)
+                    </p>
+                    {CATEGORY_TABS.map((tab) => {
+                      const active = !isSearchingGlobally && activeView === tab.id;
+                      const Icon = tab.id === 'furniture' ? Armchair : Shirt;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => navigateToView(tab.id)}
+                          className={`w-full min-h-[48px] flex items-center justify-between px-3.5 rounded-2xl text-sm font-semibold transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#4E3629] text-[#FAF6F0]'
+                              : 'text-[#2C1E16] hover:bg-[#F4EDE3]'
+                          }`}
+                        >
+                          <span className="flex items-center gap-3 truncate">
+                            <Icon className="w-4 h-4 shrink-0 text-[#B68B64]" aria-hidden="true" />
+                            <span className="truncate">{tab.label}</span>
+                          </span>
+                          <span className="font-mono text-xs tabular-nums opacity-75">
+                            {tabCounts[tab.id].toLocaleString()}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </nav>
+
+                <div className="p-4 border-t border-[#EFE6DA] bg-[#FAF6F0]">
+                  <a
+                    href="https://www.usfans.com/register?ref=USHOP"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-shine w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#FAF6F0] bg-[#4E3629] hover:bg-[#8F6341] rounded-2xl"
+                  >
+                    <Gift className="w-4 h-4 text-[#DFB990]" aria-hidden="true" />
+                    <span>Claim 500€ USFans Coupons</span>
+                  </a>
+                </div>
               </motion.aside>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Main Content Area */}
-        <div className="flex-1 min-w-0 flex flex-col">
-          {/* Top Header */}
-          <header className="sticky top-0 z-20 bg-[#FAF7F2]/92 backdrop-blur-md border-b border-[#E7DFD2] min-h-16 px-4 sm:px-6 py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0 shrink-0">
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(true)}
-                aria-label="Open navigation menu"
-                className="lg:hidden p-2 -ml-2 text-[#57534E] hover:text-[#1C1917] rounded-lg shrink-0 cursor-pointer"
-              >
-                <Menu className="w-5 h-5" />
-              </button>
+        {/* Main Storefront Viewport (extra bottom padding on mobile for thumb nav bar) */}
+        <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 pb-24 lg:pb-10">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={viewKey}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: VIEW_EASE }}
+            >
+              {isSearchingGlobally ? (
+                <GlobalSearchResultsView
+                  query={globalSearchQuery.trim()}
+                  products={products}
+                  onClearSearch={() => setGlobalSearchQuery('')}
+                  onSelectCategoryTab={(tabId) => navigateToView(tabId)}
+                  onQuickView={(item) => setQuickViewItem(item)}
+                  onOpenQcVault={(item) => setQcVaultItem(item)}
+                />
+              ) : (
+                <>
+                  {activeView === 'home' && (
+                    <HomeView
+                      products={products}
+                      onSelectCategoryTab={(tabId) => navigateToView(tabId)}
+                      onOpenDictionary={() => navigateToView('dictionary')}
+                      onQuickSearch={handleQuickSearch}
+                      onQuickView={(item) => setQuickViewItem(item)}
+                      onOpenQcVault={(item) => setQcVaultItem(item)}
+                    />
+                  )}
 
-              <div className="flex items-center gap-2 min-w-0">
-                <button
-                  type="button"
-                  onClick={() => navigateToView('home')}
-                  className="lg:hidden font-display text-lg font-bold text-[#1C1917] tracking-tight cursor-pointer"
-                >
-                  USHop project
-                </button>
-                <span className="lg:hidden text-[#C9B9A3]" aria-hidden="true">
-                  /
-                </span>
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.h1
-                    key={currentBreadcrumb}
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.16, ease: VIEW_EASE }}
-                    className="font-display text-xl font-semibold text-[#1C1917] truncate tracking-tight"
-                  >
-                    {currentBreadcrumb}
-                  </motion.h1>
-                </AnimatePresence>
-                {isHydratingCatalog && (
-                  <Loader2
-                    className="w-3.5 h-3.5 text-[#8B5E34] animate-spin shrink-0"
-                    aria-hidden="true"
-                  />
-                )}
-              </div>
-            </div>
+                  {activeView === 'dictionary' && (
+                    <DictionaryView
+                      products={products}
+                      onSelectCategoryTab={(tabId) => navigateToView(tabId)}
+                      onQuickView={(item) => setQuickViewItem(item)}
+                      onOpenQcVault={(item) => setQcVaultItem(item)}
+                    />
+                  )}
 
-            {/* Global Search Bar */}
-            <div className="order-3 sm:order-2 w-full sm:flex-1 sm:max-w-lg relative">
-              <Search
-                className="w-4 h-4 text-[#8C8277] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={globalSearchQuery}
-                onChange={(e) => setGlobalSearchQuery(e.target.value)}
-                placeholder={`Search ${products.length.toLocaleString()} products, brands...`}
-                aria-label="Search entire catalog"
-                className="w-full pl-10 pr-8 py-2 text-sm bg-white border border-[#E7DFD2] rounded-xl text-[#1C1917] placeholder:text-[#A89F91] focus:outline-none focus:border-[#8B5E34] focus:ring-1 focus:ring-[#8B5E34] transition-all duration-150"
-              />
-              {globalSearchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setGlobalSearchQuery('')}
-                  aria-label="Clear search query"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-[#8C8277] hover:text-[#1C1917] rounded cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
+                  {isCategoryView && (
+                    <SpreadsheetView
+                      activeCategory={activeView as CategoryTabId}
+                      products={products}
+                      onSelectCategory={(tabId) => navigateToView(tabId)}
+                      onQuickView={(item) => setQuickViewItem(item)}
+                      onOpenQcVault={(item) => setQcVaultItem(item)}
+                    />
+                  )}
+                </>
               )}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+
+        {/* Refined Atelier Footer */}
+        <footer className="hidden lg:block mt-8 border-t border-[#E8DEC9] bg-[#FFFDF9]">
+          <div className="max-w-[1440px] mx-auto px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6B5344]">
+            <div className="flex items-center gap-4">
+              <BrandLogo size="sm" />
+              <span className="text-[#D6C5B3]" aria-hidden="true">
+                |
+              </span>
+              <span className="font-mono tabular-nums text-[#8E7666]">
+                {products.length.toLocaleString()} verified items
+              </span>
             </div>
-
-            <div className="order-2 sm:order-3 hidden sm:flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => navigateToView('dictionary')}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1C1917] bg-white hover:bg-[#F3ECE1] border border-[#E7DFD2] rounded-xl transition-colors whitespace-nowrap cursor-pointer"
-              >
-                <BookOpen className="w-3.5 h-3.5 text-[#8B5E34]" aria-hidden="true" />
-                <span>A–Z Index</span>
-              </button>
+            <div className="flex flex-wrap items-center justify-center gap-5">
+              {CATEGORY_TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => navigateToView(tab.id)}
+                  className="hover:text-[#2C1E16] font-medium transition-colors cursor-pointer"
+                >
+                  {getCategoryMeta(tab.id).label}
+                </button>
+              ))}
             </div>
-          </header>
+          </div>
+        </footer>
 
-          {/* Main Viewport */}
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={viewKey}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2, ease: VIEW_EASE }}
-              >
-                {isSearchingGlobally ? (
-                  <GlobalSearchResultsView
-                    query={globalSearchQuery.trim()}
-                    products={products}
-                    onClearSearch={() => setGlobalSearchQuery('')}
-                    onSelectCategoryTab={(tabId) => navigateToView(tabId)}
-                    onOpenQcVault={(item) => setQcVaultItem(item)}
-                  />
-                ) : (
-                  <>
-                    {activeView === 'home' && (
-                      <HomeView
-                        products={products}
-                        onSelectCategoryTab={(tabId) => navigateToView(tabId)}
-                        onOpenDictionary={() => navigateToView('dictionary')}
-                        onOpenQcVault={(item) => setQcVaultItem(item)}
-                      />
-                    )}
+        {/* Mobile Fixed Bottom Thumb-Zone Navigation Bar (60px — total sticky chrome <= 14%) */}
+        <nav
+          aria-label="Mobile quick navigation"
+          className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF9]/94 backdrop-blur-xl border-t border-[#E8DEC9] pb-safe shadow-[0_-6px_24px_rgba(44,30,22,0.06)]"
+        >
+          <div className="grid grid-cols-4 h-[60px] max-w-md mx-auto px-1">
+            <button
+              type="button"
+              onClick={() => navigateToView('home')}
+              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10.5px] font-semibold transition-colors cursor-pointer ${
+                !isSearchingGlobally && activeView === 'home'
+                  ? 'text-[#4E3629]'
+                  : 'text-[#8E7666]'
+              }`}
+            >
+              {!isSearchingGlobally && activeView === 'home' && (
+                <span className="absolute top-0 w-8 h-[2.5px] rounded-full bg-[#B68B64]" aria-hidden="true" />
+              )}
+              <Home className="w-[20px] h-[20px]" aria-hidden="true" />
+              <span>Home</span>
+            </button>
 
-                    {activeView === 'dictionary' && (
-                      <DictionaryView
-                        products={products}
-                        onSelectCategoryTab={(tabId) => navigateToView(tabId)}
-                        onOpenQcVault={(item) => setQcVaultItem(item)}
-                      />
-                    )}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileSearchOpen(false);
+                setMobileMenuOpen(true);
+              }}
+              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10.5px] font-semibold transition-colors cursor-pointer ${
+                !isSearchingGlobally && isCategoryView ? 'text-[#4E3629]' : 'text-[#8E7666]'
+              }`}
+            >
+              {!isSearchingGlobally && isCategoryView && (
+                <span className="absolute top-0 w-8 h-[2.5px] rounded-full bg-[#B68B64]" aria-hidden="true" />
+              )}
+              <LayoutGrid className="w-[20px] h-[20px]" aria-hidden="true" />
+              <span>Categories</span>
+            </button>
 
-                    {isCategoryView && (
-                      <SpreadsheetView
-                        activeCategory={activeView as CategoryTabId}
-                        products={products}
-                        onSelectCategory={(tabId) => navigateToView(tabId)}
-                        onOpenQcVault={(item) => setQcVaultItem(item)}
-                      />
-                    )}
-                  </>
-                )}
-              </motion.div>
-            </AnimatePresence>
-          </main>
-        </div>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setMobileSearchOpen(true);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10.5px] font-semibold transition-colors cursor-pointer ${
+                mobileSearchOpen || isSearchingGlobally ? 'text-[#4E3629]' : 'text-[#8E7666]'
+              }`}
+            >
+              {(mobileSearchOpen || isSearchingGlobally) && (
+                <span className="absolute top-0 w-8 h-[2.5px] rounded-full bg-[#B68B64]" aria-hidden="true" />
+              )}
+              <Search className="w-[20px] h-[20px]" aria-hidden="true" />
+              <span>Search</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigateToView('dictionary')}
+              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10.5px] font-semibold transition-colors cursor-pointer ${
+                !isSearchingGlobally && activeView === 'dictionary'
+                  ? 'text-[#4E3629]'
+                  : 'text-[#8E7666]'
+              }`}
+            >
+              {!isSearchingGlobally && activeView === 'dictionary' && (
+                <span className="absolute top-0 w-8 h-[2.5px] rounded-full bg-[#B68B64]" aria-hidden="true" />
+              )}
+              <BookOpen className="w-[20px] h-[20px]" aria-hidden="true" />
+              <span>A–Z Index</span>
+            </button>
+          </div>
+        </nav>
+
+        {/* Interactive Product Quick View Modal */}
+        <ProductQuickViewModal
+          item={quickViewItem}
+          onClose={() => setQuickViewItem(null)}
+          onOpenQcVault={(item) => setQcVaultItem(item)}
+          onSelectCategory={(tabId) => navigateToView(tabId)}
+        />
 
         {/* Authentic Per-Product QC Vault Modal */}
         <QcVaultModal item={qcVaultItem} onClose={() => setQcVaultItem(null)} />

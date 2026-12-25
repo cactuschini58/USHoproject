@@ -1,5 +1,28 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-DYF1bZgw.js","./rolldown-runtime-C78Zp_UF.js","./measure-DG0UeKd2.js","./drag-measure-C0M6pTAE.js"])))=>i.map(i=>d[i]);
-import { n as __toESM, t as __commonJSMin } from "./rolldown-runtime-C78Zp_UF.js";
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-BM79VGgx.js","./measure-Dy0uQbhm.js","./drag-measure-VJfFK_OM.js"])))=>i.map(i=>d[i]);
+// \0rolldown/runtime.js
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+var __copyProps = (to, from, except, desc) => {
+	if (from && typeof from === "object" || typeof from === "function") {
+		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+			desc = __getOwnPropDesc(from, key);
+			__defProp(to, key, {
+				get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+				enumerable: !desc || desc.enumerable
+			});
+		}
+	}
+	return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", {
+	value: mod,
+	enumerable: true
+}) : target, mod));
 // \0vite/modulepreload-polyfill.js
 (function polyfill() {
 	const relList = document.createElement("link").relList;
@@ -11437,6 +11460,21 @@ var time = {
 		queueMicrotask(clearTime);
 	}
 };
+// node_modules/motion-dom/dist/es/animation/generators/utils/velocity.mjs
+var velocitySampleDuration = 5;
+function getGeneratorVelocity(resolveValue, t, current) {
+	const prevT = Math.max(t - velocitySampleDuration, 0);
+	return /* @__PURE__ */ velocityPerSecond(current - resolveValue(prevT), t - prevT);
+}
+/**
+* A generator's velocity at time t in units/second: analytical where the
+* generator provides it (springs), otherwise by finite difference. Before
+* the animation has started this is its initial velocity.
+*/
+function calcGeneratorVelocity(generator, t, initialVelocity = 0) {
+	if (t <= 0) return initialVelocity;
+	return generator.velocity ? generator.velocity(t) : getGeneratorVelocity((s) => generator.next(s).value, t, generator.next(t).value);
+}
 // node_modules/motion-dom/dist/es/render/dom/is-css-var.mjs
 var isCSSVar = (name) => name.startsWith("--");
 // node_modules/motion-dom/dist/es/effects/style/output.mjs
@@ -12072,7 +12110,7 @@ function createRenderStep(runNextFrame) {
 	return step;
 }
 // node_modules/motion-dom/dist/es/frameloop/batcher.mjs
-var maxElapsed = 40;
+var maxElapsed$1 = 40;
 function createRenderBatcher(scheduleNextBatch, allowKeepAlive, state = {
 	delta: 0,
 	timestamp: 0,
@@ -12095,7 +12133,7 @@ function createRenderBatcher(scheduleNextBatch, allowKeepAlive, state = {
 		const useManualTiming = MotionGlobalConfig.useManualTiming;
 		const timestamp = useManualTiming ? state.timestamp : performance.now();
 		runNextFrame = false;
-		if (!useManualTiming) state.delta = useDefaultElapsed ? 1e3 / 60 : Math.max(Math.min(timestamp - state.timestamp, maxElapsed), 1);
+		if (!useManualTiming) state.delta = useDefaultElapsed ? 1e3 / 60 : Math.max(Math.min(timestamp - state.timestamp, maxElapsed$1), 1);
 		state.timestamp = timestamp;
 		state.isProcessing = true;
 		setup.process(state);
@@ -12618,7 +12656,7 @@ function interpolate(input, output, { clamp: isClamp = true, ease, mixer } = {})
 	return isClamp ? (v) => interpolator(clamp(input[0], input[inputLength - 1], v)) : interpolator;
 }
 // node_modules/motion-dom/dist/es/animation/keyframes/offsets/default.mjs
-function defaultOffset(arr) {
+function defaultOffset$1(arr) {
 	const offset = [0];
 	const remaining = arr.length - 1;
 	/**
@@ -12680,7 +12718,7 @@ function createKeyframes({ duration = 300, keyframes: keyframeValues, times, eas
 	* Only use the provided offsets if they're the correct length
 	* TODO Maybe we should warn here if there's a length mismatch
 	*/
-	const offsets = times && times.length === keyframeValues.length ? times : defaultOffset(keyframeValues);
+	const offsets = times && times.length === keyframeValues.length ? times : defaultOffset$1(keyframeValues);
 	if (span >= 0 || !interpolateValues) {
 		const from = offsets[span] * duration;
 		const to = offsets[span + 1] * duration;
@@ -13803,6 +13841,9 @@ function memoSupports(callback, supportsFlag) {
 	const memoized = /* @__PURE__ */ memo$1(callback);
 	return () => supportsFlags[supportsFlag] ?? memoized();
 }
+// node_modules/motion-dom/dist/es/utils/supports/scroll-timeline.mjs
+var supportsScrollTimeline = /* @__PURE__ */ memoSupports(() => window.ScrollTimeline !== void 0, "scrollTimeline");
+var supportsViewTimeline = /* @__PURE__ */ memoSupports(() => window.ViewTimeline !== void 0, "viewTimeline");
 // node_modules/motion-dom/dist/es/render/dom/parse-transform.mjs
 var radToDeg = (rad) => rad * 180 / Math.PI;
 var rotate = (v) => {
@@ -14600,7 +14641,7 @@ function nativeOf(track, isScroll) {
 	const { keyframes: keyframes$1, repeat, repeatType, repeatDelay, type, delay } = options;
 	const samples = clamp(2, maxSamples, Math.ceil(calculatedDuration / 10));
 	let { ease, times } = options;
-	let offsets = times || defaultOffset(keyframes$1);
+	let offsets = times || defaultOffset$1(keyframes$1);
 	let easings;
 	if (!(resolvedDuration < 1e400) || !speed || repeatType === "mirror" || isScroll && repeat || offsets.length !== keyframes$1.length || offsets[0] || offsets[offsets.length - 1] !== 1 || offsets.some((o, i) => i && o <= offsets[i - 1])) return;
 	if (type === keyframes) {
@@ -16648,6 +16689,76 @@ var DOMKeyframesResolver = class extends KeyframeResolver {
 		this.resolveNoneKeyframes();
 	}
 };
+// node_modules/motion-dom/dist/es/animation/waapi/accelerate.mjs
+/**
+* Play a style of an element with a WAAPI animation that the config's
+* factory links to a timeline. Set as the `bind` of an accelerate config,
+* so only the code that makes those configs carries it.
+*/
+function bindAccelerate(element, name, config) {
+	const { factory, keyframes, times, ease, duration } = config;
+	/**
+	* The factory links this to a scroll timeline, so it only needs
+	* the part of the playback controls that linking calls.
+	*/
+	const ms = /* @__PURE__ */ secondsToMilliseconds(duration);
+	/**
+	* A config's easing is a function, a list of them or nothing, so
+	* this doesn't need the map of every easing definition.
+	*/
+	const toEasing = (easingFunction) => easingFunction && supportsLinearEasing() ? generateLinearEasing(easingFunction, ms) : "ease-out";
+	const perKeyframe = Array.isArray(ease);
+	const easing = perKeyframe ? ease.map(toEasing) : toEasing(ease);
+	const frames = {
+		[name]: keyframes,
+		offset: times
+	};
+	if (perKeyframe) frames.easing = easing;
+	const waapi = animateStyle(element, frames, {
+		duration: ms,
+		easing: perKeyframe ? "linear" : easing,
+		fill: "both"
+	});
+	waapi.onfinish = () => {
+		setStyle(element, name, keyframes[keyframes.length - 1]);
+		waapi.cancel();
+	};
+	const animation = {
+		attachTimeline({ timeline, onAttach, observe }) {
+			waapi.onfinish = null;
+			if (timeline && supportsScrollTimeline()) {
+				waapi.timeline = timeline;
+				onAttach?.(waapi);
+				return noop;
+			}
+			return observe(animation);
+		},
+		pause: () => waapi.pause(),
+		set time(newTime) {
+			waapi.currentTime = /* @__PURE__ */ secondsToMilliseconds(newTime);
+		},
+		iterationDuration: duration,
+		cancel() {
+			waapi.onfinish = null;
+			try {
+				waapi.cancel();
+			} catch (e) {}
+		}
+	};
+	notifyAnimationStart(animation, {
+		element,
+		name,
+		keyframes,
+		times,
+		ease,
+		duration: ms
+	});
+	const cleanup = factory(animation);
+	return () => {
+		cleanup();
+		animation.cancel();
+	};
+}
 // node_modules/motion-dom/dist/es/render/store.mjs
 /**
 * The node that owns each DOM element: the VisualElement of a motion
@@ -16662,6 +16773,14 @@ var nodeStore = /* @__PURE__ */ new WeakMap();
 */
 function isHTMLElement(element) {
 	return isObject(element) && "offsetHeight" in element && !("ownerSVGElement" in element);
+}
+// node_modules/motion-dom/dist/es/utils/is-svg-element.mjs
+/**
+* Checks if an element is an SVG element in a way
+* that works across iframes
+*/
+function isSVGElement(element) {
+	return isObject(element) && "ownerSVGElement" in element;
 }
 // node_modules/motion-dom/dist/es/scope/active.mjs
 var activeScope = {};
@@ -17274,6 +17393,7 @@ function measureViewportBox(instance, transformPoint) {
 // node_modules/motion-dom/dist/es/frameloop/microtask.mjs
 var microtaskBatcher = /* @__PURE__ */ createRenderBatcher(queueMicrotask, false);
 var microtask = /* @__PURE__ */ (() => microtaskBatcher.schedule)();
+var cancelMicrotask = /* @__PURE__ */ (() => microtaskBatcher.cancel)();
 // node_modules/motion-dom/dist/es/projection/styles/scale-correction.mjs
 var scaleCorrectors = {};
 // node_modules/motion-dom/dist/es/value/utils/resolve-motion-value.mjs
@@ -17283,6 +17403,8 @@ var scaleCorrectors = {};
 function resolveMotionValue(value) {
 	return isMotionValue(value) ? value.get() : value;
 }
+// node_modules/motion-dom/dist/es/value/utils/as-number.mjs
+var asNumber = (v) => typeof v === "number" ? v : parseFloat(v);
 // node_modules/motion-dom/dist/es/events/add-dom-event.mjs
 function addDomEvent(target, eventName, handler, options = { passive: true }) {
 	target.addEventListener(eventName, handler, options);
@@ -17305,6 +17427,134 @@ function initPrefersReducedMotion() {
 		setReducedMotionPreferences();
 	} else prefersReducedMotion.current = false;
 }
+// node_modules/motion-dom/dist/es/animation/FollowAnimation.mjs
+/**
+* Every running follower ticks from this one frame callback.
+*/
+var active = /* @__PURE__ */ new Set();
+var tickAll = ({ timestamp }) => {
+	active.forEach((animation) => animation.tick(timestamp));
+};
+/**
+* A lean animation for values that follow a target (`followValue`,
+* `springValue`): a single numeric generator, retargeted in place as
+* the target moves and ticked from a frame callback shared by every
+* follower. Only implements the controls `MotionValue.animation`
+* exposes. Repeat options are ignored: a follower only ever heads for
+* its latest target.
+*/
+var FollowAnimation = class extends WithPromise {
+	constructor(options) {
+		super();
+		this.state = "idle";
+		/** @internal */
+		this.startTime = 0;
+		this.currentTime = 0;
+		/**
+		* Whether the first tick has fired `onPlay`.
+		*/
+		this.started = false;
+		/**
+		* A target set since the last tick, applied at the next one so any
+		* number of sets per frame cost one retarget.
+		*/
+		this.hasNextTarget = false;
+		this.nextTarget = 0;
+		/**
+		* Bound to the instance so `animation.stop` can be passed around.
+		*/
+		this.stop = () => {
+			if (this.state === "idle") return;
+			this.teardown();
+			this.options.onStop?.();
+		};
+		this.options = options;
+		this.factory = options.type;
+		this.generator = this.factory(options);
+		const { driver } = options;
+		if (driver) this.driver = driver((timestamp) => this.tick(timestamp));
+		this.startTime = this.now();
+		this.state = "running";
+		if (this.driver) this.driver.start();
+		else {
+			active.size || frame.update(tickAll, true);
+			active.add(this);
+		}
+	}
+	/**
+	* Aim at a new target from wherever the animation has reached by the
+	* next tick. `velocity` fixes the velocity to steer with, otherwise
+	* the generator's is used.
+	*/
+	setTarget(target, velocity) {
+		this.nextTarget = target;
+		this.nextVelocity = velocity;
+		this.hasNextTarget = true;
+	}
+	/**
+	* Steer towards new keyframes from the current position and velocity.
+	* Springs are updated in place; other generators are recreated.
+	*/
+	retarget(keyframes, velocity) {
+		const { options, generator } = this;
+		options.keyframes = keyframes;
+		options.velocity = velocity;
+		this.startTime = this.now();
+		this.currentTime = 0;
+		if (generator.retarget) generator.retarget(keyframes, velocity);
+		else this.generator = this.factory(options);
+	}
+	tick(timestamp) {
+		const { options, hasNextTarget: retargeted } = this;
+		const { delay = 0, onUpdate, onPlay } = options;
+		if (!this.started) this.startTime = resolveStartTime(this.startTime, timestamp);
+		const elapsed = Math.round(timestamp - this.startTime) - delay;
+		const t = this.currentTime = Math.max(0, elapsed);
+		const state = this.generator.next(t);
+		const value = elapsed < 0 ? options.keyframes[0] : state.value;
+		if (retargeted) {
+			/**
+			* Steer from where the current trajectory has reached this
+			* frame, then render that position as the new origin.
+			*/
+			this.hasNextTarget = false;
+			const { keyframes } = options;
+			keyframes[0] = value;
+			keyframes[1] = this.nextTarget;
+			this.retarget(keyframes, this.nextVelocity ?? this.getGeneratorVelocity());
+		}
+		if (retargeted || !this.started) {
+			this.started = true;
+			onPlay?.();
+		}
+		/**
+		* Callbacks may stop this animation or set a new target, so check
+		* the live state rather than what was read at the top of the tick.
+		*/
+		if (this.state !== "running") return;
+		onUpdate?.(value);
+		if (state.done && elapsed >= 0 && !retargeted && !this.hasNextTarget && this.state === "running") {
+			this.notifyFinished();
+			this.teardown();
+			this.state = "finished";
+			options.onComplete?.();
+		}
+	}
+	getGeneratorVelocity() {
+		return calcGeneratorVelocity(this.generator, this.currentTime, this.options.velocity);
+	}
+	now() {
+		return this.driver ? this.driver.now() : time.now();
+	}
+	teardown() {
+		this.state = "idle";
+		if (this.driver) this.driver.stop();
+		else {
+			active.delete(this);
+			active.size || cancelFrame(tickAll);
+		}
+	}
+};
 // node_modules/motion-dom/dist/es/gestures/utils/is-primary-pointer.mjs
 var isPrimaryPointer = (event) => {
 	if (event.pointerType === "mouse") return typeof event.button !== "number" || event.button <= 0;
@@ -17708,6 +17958,194 @@ function press$1(targetOrSelector, onPressStart, options = {}) {
 		}
 	});
 	return cancelEvents;
+}
+// node_modules/motion-dom/dist/es/resize/handle-element.mjs
+var resizeHandlers = /* @__PURE__ */ new WeakMap();
+var observer;
+var getSize = (borderBoxAxis, svgAxis, htmlAxis) => (target, borderBoxSize) => {
+	if (borderBoxSize && borderBoxSize[0]) return borderBoxSize[0][borderBoxAxis + "Size"];
+	else if (isSVGElement(target) && "getBBox" in target) return target.getBBox()[svgAxis];
+	else return target[htmlAxis];
+};
+var getWidth = /*@__PURE__*/ getSize("inline", "width", "offsetWidth");
+var getHeight = /*@__PURE__*/ getSize("block", "height", "offsetHeight");
+function notifyTarget({ target, borderBoxSize }) {
+	resizeHandlers.get(target)?.forEach((handler) => {
+		handler(target, {
+			get width() {
+				return getWidth(target, borderBoxSize);
+			},
+			get height() {
+				return getHeight(target, borderBoxSize);
+			}
+		});
+	});
+}
+function notifyAll(entries) {
+	entries.forEach(notifyTarget);
+}
+function createResizeObserver() {
+	if (typeof ResizeObserver === "undefined") return;
+	observer = new ResizeObserver(notifyAll);
+}
+function resizeElement(target, handler) {
+	if (!observer) createResizeObserver();
+	const elements = resolveElements(target);
+	elements.forEach((element) => {
+		let elementHandlers = resizeHandlers.get(element);
+		if (!elementHandlers) {
+			elementHandlers = /* @__PURE__ */ new Set();
+			resizeHandlers.set(element, elementHandlers);
+		}
+		elementHandlers.add(handler);
+		observer?.observe(element);
+	});
+	return () => {
+		elements.forEach((element) => {
+			const elementHandlers = resizeHandlers.get(element);
+			elementHandlers?.delete(handler);
+			if (!elementHandlers?.size) observer?.unobserve(element);
+		});
+	};
+}
+// node_modules/motion-dom/dist/es/resize/handle-window.mjs
+var windowCallbacks = /* @__PURE__ */ new Set();
+var windowResizeHandler;
+function createWindowResizeHandler() {
+	windowResizeHandler = () => {
+		const info = {
+			get width() {
+				return window.innerWidth;
+			},
+			get height() {
+				return window.innerHeight;
+			}
+		};
+		windowCallbacks.forEach((callback) => callback(info));
+	};
+	window.addEventListener("resize", windowResizeHandler);
+}
+function resizeWindow(callback) {
+	windowCallbacks.add(callback);
+	if (!windowResizeHandler) createWindowResizeHandler();
+	return () => {
+		windowCallbacks.delete(callback);
+		if (!windowCallbacks.size && typeof windowResizeHandler === "function") {
+			window.removeEventListener("resize", windowResizeHandler);
+			windowResizeHandler = void 0;
+		}
+	};
+}
+// node_modules/motion-dom/dist/es/resize/index.mjs
+function resize(a, b) {
+	return addToScope(typeof a === "function" ? resizeWindow(a) : resizeElement(a, b));
+}
+// node_modules/motion-dom/dist/es/value/utils/follow.mjs
+/**
+* Animate `value` to its latest value with the generator in
+* `options.type`, tracking `source` if it's a `MotionValue`. Takes a
+* generator rather than a type name, so spring-only callers don't
+* bundle every generator.
+*/
+function follow(value, source, options) {
+	const initialValue = value.get();
+	let activeAnimation = null;
+	let set;
+	const unit = typeof initialValue === "string" ? initialValue.replace(/[\d.-]+(?:e[-+]?\d+)?/gi, "") : void 0;
+	const onUpdate = (v) => set(unit ? v + unit : v);
+	const onPlay = () => value["events"]?.animationStart?.notify();
+	const stopAnimation = () => {
+		if (activeAnimation) {
+			activeAnimation.stop();
+			activeAnimation = null;
+		}
+		value.animation = void 0;
+	};
+	value.attach((v, safeSet) => {
+		set = safeSet;
+		const target = asNumber(v);
+		if (activeAnimation?.state === "running") {
+			/**
+			* Steer the running animation rather than replacing it. This
+			* keeps its completion promise and uses its analytical velocity
+			* for accuracy, preventing systematic velocity loss at high
+			* frame rates (240hz+).
+			*/
+			activeAnimation.setTarget(target, options.velocity);
+			return;
+		}
+		const current = asNumber(value.get());
+		const velocity = activeAnimation ? activeAnimation.getGeneratorVelocity() : value.getVelocity();
+		stopAnimation();
+		if (current === target) return;
+		const animation = activeAnimation = new FollowAnimation({
+			keyframes: [current, target],
+			velocity,
+			restDelta: .001,
+			restSpeed: .01,
+			...options,
+			onUpdate,
+			onPlay
+		});
+		value.animation = animation;
+		animation.then(() => {
+			if (activeAnimation !== animation) return;
+			activeAnimation = null;
+			value.animation = void 0;
+			value["events"]?.animationComplete?.notify();
+		});
+	}, stopAnimation);
+	if (isMotionValue(source)) {
+		let skipNextAnimation = options.skipInitialAnimation === true;
+		const onSourceChange = (v) => {
+			if (skipNextAnimation) {
+				skipNextAnimation = false;
+				value.jump(parseValue(v, unit), false);
+			} else value.set(parseValue(v, unit));
+		};
+		const removeSourceOnChange = source.on("change", onSourceChange);
+		/**
+		* Catch up on a change made before we subscribed, for instance
+		* between a React render reading the source and the effect
+		* attaching to it. Subtracting is falsy for equal or non-numeric
+		* (NaN) values.
+		*/
+		const latest = source.get();
+		if (asNumber(latest) - asNumber(value.get())) onSourceChange(latest);
+		const removeValueOnDestroy = value.on("destroy", removeSourceOnChange);
+		/**
+		* Stop our animation on detach, otherwise a re-attach (new
+		* options, Strict Mode) starts a second animation that fights
+		* this orphaned one. The catch-up above resumes from the
+		* current value and velocity.
+		*/
+		return () => {
+			removeSourceOnChange();
+			removeValueOnDestroy();
+			stopAnimation();
+		};
+	}
+	return stopAnimation;
+}
+function parseValue(v, unit) {
+	return unit ? v + unit : v;
+}
+// node_modules/motion-dom/dist/es/value/spring-value.mjs
+/**
+* Attach a spring animation to a MotionValue that will animate whenever the value changes.
+*
+* @param value - The MotionValue to animate
+* @param source - Initial value or MotionValue to track
+* @param options - Spring configuration options
+* @returns Cleanup function
+*
+* @public
+*/
+function attachSpring(value, source, options) {
+	return follow(value, source, {
+		...options,
+		type: spring
+	});
 }
 // node_modules/motion-dom/dist/es/render/feature-definitions.mjs
 /**
@@ -20335,6 +20773,727 @@ var gestureAnimations = {
 	focus: { Feature: FocusGesture },
 	hover: { Feature: HoverGesture }
 };
+// node_modules/framer-motion/dist/es/render/dom/scroll/info.mjs
+/**
+* A time in milliseconds, beyond which we consider the scroll velocity to be 0.
+*/
+var maxElapsed = 50;
+var createAxisInfo = () => ({
+	current: 0,
+	offset: [],
+	progress: 0,
+	scrollLength: 0,
+	targetOffset: 0,
+	targetLength: 0,
+	containerLength: 0,
+	velocity: 0
+});
+var createScrollInfo = () => ({
+	time: 0,
+	x: createAxisInfo(),
+	y: createAxisInfo()
+});
+/**
+* Also iterated with for...in as the list of axes.
+*/
+var axisKeys = {
+	x: {
+		length: "Width",
+		position: "Left"
+	},
+	y: {
+		length: "Height",
+		position: "Top"
+	}
+};
+var styles = /* @__PURE__ */ new WeakMap();
+/**
+* Whether an axis scrolls from its end, which browsers report as a scroll
+* position running from 0 to -scrollLength (#3340). This is read from style
+* rather than the sign of the scroll position, as elastic overscroll pushes
+* the position past 0 in either kind of axis (#3791).
+*/
+function isReversed(element, axisName) {
+	/**
+	* The viewport takes its writing mode and direction from <body>, which
+	* not every browser reflects in the root element's computed style. It
+	* doesn't adopt the root element's flex layout.
+	*/
+	const isRoot = element === document.scrollingElement;
+	const source = isRoot && document.body || element;
+	let style = styles.get(source);
+	if (!style) styles.set(source, style = getComputedStyle(source));
+	const { writingMode, flexDirection } = style;
+	const isInline = axisName === "x" !== /^[vs]/.test(writingMode);
+	return (isInline ? style.direction === "rtl" !== (writingMode === "sideways-lr") : writingMode.endsWith("rl")) !== 
+	/**
+	* A reversed flex axis flips this. The main axis is the inline axis
+	* unless flex-direction is a column.
+	*/
+	(!isRoot && style.display.includes("flex") && (isInline !== (flexDirection[0] === "c") ? flexDirection : style.flexWrap).endsWith("reverse"));
+}
+function updateAxisInfo(element, axisName, info, time) {
+	const axis = info[axisName];
+	const { length, position } = axisKeys[axisName];
+	const prev = axis.current;
+	const prevTime = info.time;
+	const scrollPosition = element[`scroll${position}`];
+	axis.current = isReversed(element, axisName) ? -scrollPosition || 0 : scrollPosition;
+	axis.containerLength = element[`client${length}`];
+	axis.targetLength = element[`scroll${length}`];
+	axis.scrollLength = axis.targetLength - axis.containerLength;
+	axis.offset.length = 0;
+	axis.offset[0] = 0;
+	axis.offset[1] = axis.scrollLength;
+	axis.progress = clamp(0, 1, /* @__PURE__ */ progress(0, axis.scrollLength, axis.current));
+	const elapsed = time - prevTime;
+	axis.velocity = elapsed > maxElapsed ? 0 : /* @__PURE__ */ velocityPerSecond(axis.current - prev, elapsed);
+}
+/**
+* Measures a scroll container. Runs once per container per frame; every
+* handler on that container derives its info from the result.
+*/
+function updateScrollInfo(element, info, time) {
+	for (const axis in axisKeys) updateAxisInfo(element, axis, info, time);
+	info.time = time;
+}
+// node_modules/framer-motion/dist/es/render/dom/scroll/offsets/edge.mjs
+var namedEdges = {
+	start: 0,
+	center: .5,
+	end: 1
+};
+function resolveEdge(edge, length, inset = 0) {
+	let delta = 0;
+	/**
+	* If we have this edge defined as a preset, replace the definition
+	* with the numerical value.
+	*/
+	if (edge in namedEdges) edge = namedEdges[edge];
+	/**
+	* Handle unit values
+	*/
+	if (typeof edge === "string") {
+		const asNumber = parseFloat(edge);
+		if (edge.endsWith("px")) delta = asNumber;
+		else if (edge.endsWith("%")) edge = asNumber / 100;
+		else if (edge.endsWith("vw")) delta = asNumber / 100 * document.documentElement.clientWidth;
+		else if (edge.endsWith("vh")) delta = asNumber / 100 * document.documentElement.clientHeight;
+		else edge = asNumber;
+	}
+	/**
+	* If the edge is defined as a number, handle as a progress value.
+	*/
+	if (typeof edge === "number") delta = length * edge;
+	return inset + delta;
+}
+// node_modules/framer-motion/dist/es/render/dom/scroll/offsets/offset.mjs
+var defaultOffset = [0, 0];
+function resolveOffset(offset, containerLength, targetLength, targetInset) {
+	let offsetDefinition = Array.isArray(offset) ? offset : defaultOffset;
+	let targetPoint = 0;
+	let containerPoint = 0;
+	if (typeof offset === "number")
+ /**
+	* If we're provided offset: [0, 0.5, 1] then each number x should become
+	* [x, x], so we default to the behaviour of mapping 0 => 0 of both target
+	* and container etc.
+	*/
+	offsetDefinition = [offset, offset];
+	else if (typeof offset === "string") {
+		offset = offset.trim();
+		if (offset.includes(" ")) offsetDefinition = offset.split(" ");
+		else
+ /**
+		* If we're provided a definition like "100px" then we want to apply
+		* that only to the top of the target point, leaving the container at 0.
+		* Whereas a named offset like "end" should be applied to both.
+		*/
+		offsetDefinition = [offset, namedEdges[offset] ? offset : `0`];
+	}
+	targetPoint = resolveEdge(offsetDefinition[0], targetLength, targetInset);
+	containerPoint = resolveEdge(offsetDefinition[1], containerLength);
+	return targetPoint - containerPoint;
+}
+// node_modules/framer-motion/dist/es/render/dom/scroll/offsets/presets.mjs
+var ScrollOffset = { All: [[0, 0], [1, 1]] };
+// node_modules/framer-motion/dist/es/render/dom/scroll/offsets/index.mjs
+/**
+* Resolved offsets map to evenly spaced progress values, so progress is
+* derived from the segment index rather than building an interpolator.
+*/
+function offsetsToProgress(offsets, v) {
+	const n = offsets.length - 1;
+	if (n < 1) return 0;
+	const reverse = offsets[0] > offsets[n];
+	const at = (i) => offsets[reverse ? n - i : i];
+	/**
+	* Matches interpolate(), which checks for a zero-length first range
+	* before reversing descending offsets.
+	*/
+	if (offsets[0] === offsets[1] && v < at(0)) return reverse ? 1 : 0;
+	let i = 0;
+	while (i < n - 1 && v >= at(i + 1)) i++;
+	const p = (i + /* @__PURE__ */ progress(at(i), at(i + 1), v)) / n;
+	return reverse ? 1 - p : p;
+}
+/**
+* Resolves offsets on both axes, as useScroll reports the target's progress
+* on each (#2546). `axis` only picks which progress scroll() reports.
+*/
+function resolveOffsets(info, { offset: offsetDefinition = ScrollOffset.All }) {
+	for (const axis in axisKeys) {
+		const axisInfo = info[axis];
+		/**
+		* Reset the length of the resolved offset array rather than creating a new one.
+		*/
+		axisInfo.offset.length = 0;
+		/**
+		* Populate the offset array by resolving the user's offset definition into
+		* a list of pixel scroll offsets.
+		*/
+		for (let i = 0; i < offsetDefinition.length; i++) axisInfo.offset[i] = resolveOffset(offsetDefinition[i], axisInfo.containerLength, axisInfo.targetLength, axisInfo.targetOffset);
+		axisInfo.progress = clamp(0, 1, offsetsToProgress(axisInfo.offset, axisInfo.current));
+	}
+}
+// node_modules/framer-motion/dist/es/render/dom/scroll/offsets/inset.mjs
+function calcInset(element, container) {
+	const inset = {
+		x: 0,
+		y: 0
+	};
+	let current = element;
+	while (current && current !== container) if (isHTMLElement(current)) {
+		inset.x += current.offsetLeft;
+		inset.y += current.offsetTop;
+		current = current.offsetParent;
+	} else if (current.tagName === "svg") {
+		/**
+		* This isn't an ideal approach to measuring the offset of <svg /> tags.
+		* It would be preferable, given they behave like HTMLElements in most ways
+		* to use offsetLeft/Top. But these don't exist on <svg />. Likewise we
+		* can't use .getBBox() like most SVG elements as these provide the offset
+		* relative to the SVG itself, which for <svg /> is usually 0x0.
+		*/
+		const svgBoundingBox = current.getBoundingClientRect();
+		current = current.parentElement;
+		const parentBoundingBox = current.getBoundingClientRect();
+		inset.x += svgBoundingBox.left - parentBoundingBox.left;
+		inset.y += svgBoundingBox.top - parentBoundingBox.top;
+	} else if (current instanceof SVGGraphicsElement) {
+		const { x, y } = current.getBBox();
+		inset.x += x;
+		inset.y += y;
+		let svg = null;
+		let parent = current.parentNode;
+		while (!svg) {
+			if (parent.tagName === "svg") svg = parent;
+			parent = current.parentNode;
+		}
+		current = svg;
+	} else break;
+	return inset;
+}
+// node_modules/framer-motion/dist/es/render/dom/scroll/on-scroll-handler.mjs
+function getTargetSize(target) {
+	return "getBBox" in target && target.tagName !== "svg" ? target.getBBox() : {
+		width: target.clientWidth,
+		height: target.clientHeight
+	};
+}
+function createOnScrollHandler(container, onScroll, info, options = {}) {
+	const { target } = options;
+	/**
+	* Handlers without a target or offset are notified with the container's
+	* shared info object, so they measure nothing themselves.
+	*/
+	const needsOwnInfo = target || options.offset;
+	return {
+		measure: (containerInfo) => {
+			if (!needsOwnInfo) return;
+			info.time = containerInfo.time;
+			for (const key in axisKeys) {
+				const axis = key;
+				const { offset } = info[axis];
+				Object.assign(info[axis], containerInfo[axis]);
+				info[axis].offset = offset;
+			}
+			if (target && target !== container) {
+				const inset = calcInset(target, container);
+				const size = getTargetSize(target);
+				info.x.targetOffset = inset.x;
+				info.y.targetOffset = inset.y;
+				info.x.targetLength = size.width;
+				info.y.targetLength = size.height;
+			}
+			resolveOffsets(info, options);
+		},
+		notify: (containerInfo) => onScroll(needsOwnInfo ? info : containerInfo)
+	};
+}
+// node_modules/framer-motion/dist/es/render/dom/scroll/track.mjs
+var scrollListeners = /* @__PURE__ */ new WeakMap();
+var resizeListeners = /* @__PURE__ */ new WeakMap();
+var onScrollHandlers = /* @__PURE__ */ new WeakMap();
+/**
+* Each container's frame read of its scroll size, with how many of its
+* subscribers asked for it, so it stops when the last of them does.
+*/
+var dimensionCheckProcesses = /* @__PURE__ */ new WeakMap();
+var getEventTarget = (element) => element === document.scrollingElement ? window : element;
+function scrollInfo(onScroll, { container = document.scrollingElement, trackContentSize = false, ...options } = {}) {
+	if (!container) return noop;
+	let containerHandlers = onScrollHandlers.get(container);
+	/**
+	* Get the onScroll handlers for this container.
+	* If one isn't found, create a new one.
+	*/
+	if (!containerHandlers) {
+		containerHandlers = /* @__PURE__ */ new Set();
+		onScrollHandlers.set(container, containerHandlers);
+	}
+	const containerHandler = createOnScrollHandler(container, onScroll, createScrollInfo(), options);
+	containerHandlers.add(containerHandler);
+	/**
+	* Check if there's a scroll event listener for this container.
+	* If not, create one.
+	*/
+	if (!scrollListeners.has(container)) {
+		const containerInfo = createScrollInfo();
+		const measureAll = () => {
+			updateScrollInfo(container, containerInfo, frameData.timestamp);
+			for (const handler of containerHandlers) handler.measure(containerInfo);
+			frame.preUpdate(notifyAll);
+		};
+		const notifyAll = () => {
+			for (const handler of containerHandlers) handler.notify(containerInfo);
+		};
+		const listener = () => frame.read(measureAll);
+		scrollListeners.set(container, listener);
+		const target = getEventTarget(container);
+		window.addEventListener("resize", listener);
+		if (container !== document.documentElement) resizeListeners.set(container, resize(container, listener));
+		target.addEventListener("scroll", listener);
+		listener();
+	}
+	/**
+	* Enable content size tracking if requested and not already enabled.
+	*/
+	const dimensionCheck = trackContentSize && dimensionCheckProcesses.get(container);
+	if (dimensionCheck) dimensionCheck[1]++;
+	if (trackContentSize && !dimensionCheck) {
+		const listener = scrollListeners.get(container);
+		const size = {
+			width: container.scrollWidth,
+			height: container.scrollHeight
+		};
+		const checkScrollDimensions = () => {
+			const newWidth = container.scrollWidth;
+			const newHeight = container.scrollHeight;
+			if (size.width !== newWidth || size.height !== newHeight) {
+				listener();
+				size.width = newWidth;
+				size.height = newHeight;
+			}
+		};
+		dimensionCheckProcesses.set(container, [frame.read(checkScrollDimensions, true), 1]);
+	}
+	const listener = scrollListeners.get(container);
+	frame.read(listener, false, true);
+	return () => {
+		cancelFrame(listener);
+		/**
+		* Check if we even have any handlers for this container.
+		*/
+		const currentHandlers = onScrollHandlers.get(container);
+		if (!currentHandlers) return;
+		currentHandlers.delete(containerHandler);
+		/**
+		* The last subscriber tracking content size stops the frame read,
+		* even while others still listen to scroll.
+		*/
+		const check = trackContentSize && dimensionCheckProcesses.get(container);
+		if (check && !--check[1]) {
+			cancelFrame(check[0]);
+			dimensionCheckProcesses.delete(container);
+		}
+		if (currentHandlers.size) return;
+		/**
+		* If no more handlers, remove the scroll listener too. The handler
+		* set goes with it, as a measure still queued from this listener
+		* would otherwise notify handlers added by a later scrollInfo call.
+		*/
+		onScrollHandlers.delete(container);
+		const scrollListener = scrollListeners.get(container);
+		scrollListeners.delete(container);
+		if (scrollListener) {
+			getEventTarget(container).removeEventListener("scroll", scrollListener);
+			resizeListeners.get(container)?.();
+			window.removeEventListener("resize", scrollListener);
+		}
+	};
+}
+// node_modules/framer-motion/dist/es/render/dom/scroll/utils/can-use-native-timeline.mjs
+function canUseNativeTimeline(target) {
+	if (typeof window === "undefined") return false;
+	return target ? supportsViewTimeline() : supportsScrollTimeline();
+}
+// node_modules/framer-motion/dist/es/render/dom/scroll/utils/get-timeline.mjs
+var timelineCache = /* @__PURE__ */ new Map();
+/**
+* Native timelines are only attached to WAAPI animations. Offsets are
+* applied to each animation as a range, so a timeline is shared by every
+* offset.
+*/
+function getTimeline({ container, target, axis }) {
+	let containerCache = timelineCache.get(container);
+	if (!containerCache) {
+		containerCache = /* @__PURE__ */ new Map();
+		timelineCache.set(container, containerCache);
+	}
+	const targetKey = target ?? "self";
+	let targetCache = containerCache.get(targetKey);
+	if (!targetCache) {
+		targetCache = {};
+		containerCache.set(targetKey, targetCache);
+	}
+	return targetCache[axis] || (targetCache[axis] = target ? new ViewTimeline({
+		subject: target,
+		axis
+	}) : new ScrollTimeline({
+		source: container,
+		axis
+	}));
+}
+// node_modules/framer-motion/dist/es/render/dom/scroll/utils/offset-to-range.mjs
+/**
+* Resolved offsets are linear in the target and container lengths, so
+* probing them gives [target progress, container progress, pixels].
+* vw/vh can resolve to 0px, so they're rejected up front.
+*/
+var toIntersection = (o) => {
+	if (/v/u.test(o)) return [];
+	const px = resolveOffset(o, 0, 0, 0);
+	return [
+		resolveOffset(o, 0, 1, 0) - px,
+		px - resolveOffset(o, 1, 0, 0),
+		px
+	];
+};
+var toRange = ([t, c, px]) => !px && (c === 0 || c === 1) && `${c ? "entry" : "exit"}-crossing ${t * 100}%`;
+/**
+* Maps an offset to an equivalent ViewTimeline range. Returns undefined when
+* there isn't one, which signals the caller to fall back to JS-based scroll
+* tracking.
+*/
+function offsetToViewTimelineRange(offset = ScrollOffset.All) {
+	if (offset.length !== 2) return;
+	const [start, end] = offset.map(toIntersection);
+	const points = [toRange(start), toRange(end)];
+	const a = end[0] - start[0];
+	const b = start[1] - end[1];
+	if (points[0] && points[1] && (a || b)) return {
+		points,
+		a,
+		b,
+		cover: !start[0] && a === 1 && b === 1
+	};
+}
+// node_modules/framer-motion/dist/es/render/dom/scroll/attach-animation.mjs
+function attachToAnimation(animation, options) {
+	const { target, container, axis } = options;
+	const range = target && offsetToViewTimelineRange(options.offset);
+	/**
+	* Use native timeline when:
+	* - No target and no offset: ScrollTimeline
+	* - Target with mappable offset: ViewTimeline with named range
+	* - Otherwise: fall back to JS observe. A ScrollTimeline has no offset,
+	*   so page offsets are applied by the JS timeline.
+	*/
+	const native = canUseNativeTimeline(target) && (target ? !!range : !options.offset);
+	const animations = /* @__PURE__ */ new Map();
+	const observed = /* @__PURE__ */ new Set();
+	let stopObserving;
+	let reverse = false;
+	/**
+	* When an offset's second point comes first, its range is swapped and
+	* the animation played backwards. The range is set after the direction,
+	* as that's what realigns a running animation with its timeline. Chrome
+	* skips that realignment when the range changes in the frame the
+	* animation starts, leaving it offset for good, so it's replayed too.
+	*/
+	const apply = (direction, waapi) => {
+		const [start, end] = range.points;
+		waapi.effect.updateTiming({ direction: reverse ? direction === "normal" ? "reverse" : "alternate-reverse" : direction });
+		Object.assign(waapi, {
+			rangeStart: reverse ? end : start,
+			rangeEnd: reverse ? start : end
+		});
+		waapi.play();
+	};
+	const stops = [animation.attachTimeline({
+		/**
+		* Read only by WAAPI animations, so values driven from JS don't
+		* create a native timeline they won't use.
+		*/
+		get timeline() {
+			return native ? getTimeline(options) : void 0;
+		},
+		onAttach: range && ((waapi) => {
+			const direction = waapi.effect.getTiming().direction;
+			animations.set(waapi, direction);
+			apply(direction, waapi);
+		}),
+		/**
+		* Values driven from JS all track the offset with scrollInfo,
+		* which measures once per frame for all of them.
+		*/
+		observe: (valueAnimation) => {
+			valueAnimation.pause();
+			observed.add(valueAnimation);
+			stopObserving || (stopObserving = scrollInfo((info) => {
+				observed.forEach((observedAnimation) => {
+					observedAnimation.time = observedAnimation.iterationDuration * info[axis].progress;
+				});
+			}, options));
+			return () => observed.delete(valueAnimation);
+		}
+	})];
+	if (native && range) {
+		const { a, b } = range;
+		const length = axis === "y" ? "clientHeight" : "clientWidth";
+		/**
+		* Offsets like All only run forwards when the target is longer than
+		* the container, so their direction is remeasured on resize.
+		*/
+		const update = () => {
+			if (reverse !== (reverse = a * target[length] + b * container[length] < 0)) animations.forEach(apply);
+		};
+		update();
+		if (a * b < 0) stops.push(resize(update), resize([target, container], update));
+	}
+	return () => {
+		stops.forEach((stop) => stop());
+		stopObserving?.();
+	};
+}
+// node_modules/framer-motion/dist/es/render/dom/scroll/index.mjs
+function scroll(onScroll, { axis = "y", source, container = document.scrollingElement, ...options } = {}) {
+	if (!container) return noop;
+	const optionsWithDefaults = {
+		axis,
+		container: source || container,
+		...options
+	};
+	if (typeof onScroll === "function") {
+		const callback = bindToScope(onScroll);
+		return addToScope(scrollInfo((info) => callback(info[axis].progress, info), optionsWithDefaults));
+	}
+	return addToScope(attachToAnimation(onScroll, optionsWithDefaults));
+}
+// node_modules/framer-motion/dist/es/value/use-scroll.mjs
+var createScrollMotionValues = () => ({
+	scrollX: motionValue(0),
+	scrollY: motionValue(0),
+	scrollXProgress: motionValue(0),
+	scrollYProgress: motionValue(0),
+	/**
+	* The maximum scroll offset of each axis, so the distance from the end
+	* of the container is `scrollYLength.get() - scrollY.get()`.
+	*/
+	scrollXLength: motionValue(0),
+	scrollYLength: motionValue(0)
+});
+var isRefPending = (ref) => {
+	if (!ref) return false;
+	return !ref.current;
+};
+function makeAccelerateConfig(axis, options, container, target) {
+	return {
+		bind: bindAccelerate,
+		factory: (animation) => {
+			let cleanup;
+			const start = () => {
+				if (isRefPending(container) || isRefPending(target)) {
+					microtask.read(start);
+					return;
+				}
+				cleanup = scroll(animation, {
+					...options,
+					axis,
+					container: container?.current || void 0,
+					target: target?.current || void 0
+				});
+			};
+			microtask.read(start);
+			return () => {
+				cancelMicrotask(start);
+				cleanup?.();
+			};
+		},
+		times: [0, 1],
+		keyframes: [0, 1],
+		ease: (v) => v,
+		duration: 1
+	};
+}
+function canAccelerateScroll(target, offset) {
+	if (typeof window === "undefined") return false;
+	return target ? supportsViewTimeline() && !!offsetToViewTimelineRange(offset) : supportsScrollTimeline() && !offset;
+}
+function useScroll({ container, target, ...options } = {}) {
+	const values = useConstant(createScrollMotionValues);
+	if (canAccelerateScroll(target, options.offset)) {
+		values.scrollXProgress.accelerate = makeAccelerateConfig("x", options, container, target);
+		values.scrollYProgress.accelerate = makeAccelerateConfig("y", options, container, target);
+	}
+	const scrollAnimation = import_react$1.useRef(null);
+	const needsStart = import_react$1.useRef(false);
+	const start = import_react$1.useCallback(() => {
+		scrollAnimation.current = scroll((_progress, { x, y }) => {
+			values.scrollX.set(x.current);
+			values.scrollXProgress.set(x.progress);
+			values.scrollXLength.set(x.scrollLength);
+			values.scrollY.set(y.current);
+			values.scrollYProgress.set(y.progress);
+			values.scrollYLength.set(y.scrollLength);
+		}, {
+			...options,
+			container: container?.current || void 0,
+			target: target?.current || void 0
+		});
+		return () => {
+			scrollAnimation.current?.();
+		};
+	}, [
+		container,
+		target,
+		JSON.stringify(options.offset)
+	]);
+	useIsomorphicLayoutEffect(() => {
+		needsStart.current = false;
+		if (isRefPending(container) || isRefPending(target)) {
+			needsStart.current = true;
+			return;
+		} else return start();
+	}, [start]);
+	import_react$1.useEffect(() => {
+		if (!needsStart.current) return;
+		let cleanup;
+		const tryStart = () => {
+			const containerPending = isRefPending(container);
+			const targetPending = isRefPending(target);
+			if (!containerPending && !targetPending) cleanup = start();
+		};
+		microtask.read(tryStart);
+		return () => {
+			cancelMicrotask(tryStart);
+			cleanup?.();
+		};
+	}, [start]);
+	return values;
+}
+// node_modules/framer-motion/dist/es/value/use-motion-value.mjs
+/**
+* Creates a `MotionValue` to track the state and velocity of a value.
+*
+* Usually, these are created automatically. For advanced use-cases, like use with `useTransform`, you can create `MotionValue`s externally and pass them into the animated component via the `style` prop.
+*
+* ```jsx
+* export const MyComponent = () => {
+*   const scale = useMotionValue(1)
+*
+*   return <motion.div style={{ scale }} />
+* }
+* ```
+*
+* @param initial - The initial state.
+*
+* @public
+*/
+function useMotionValue(initial) {
+	const value = useConstant(() => motionValue(initial));
+	/**
+	* If this motion value is being used in static mode, like on
+	* the Framer canvas, force components to rerender when the motion
+	* value is updated.
+	*/
+	const { isStatic } = import_react$1.useContext(MotionConfigContext);
+	if (isStatic) {
+		const [, setLatest] = import_react$1.useState(initial);
+		import_react$1.useEffect(() => value.on("change", setLatest), []);
+	}
+	return value;
+}
+// node_modules/framer-motion/dist/es/value/use-combine-values.mjs
+function useCombineMotionValues(values, combineValues) {
+	/**
+	* Initialise the returned motion value. This remains the same between renders.
+	*/
+	const value = useMotionValue(combineValues());
+	/**
+	* Create a function that will update the template motion value with the latest values.
+	* This is pre-bound so whenever a motion value updates it can schedule its
+	* execution in Framesync. If it's already been scheduled it won't be fired twice
+	* in a single frame.
+	*/
+	const updateValue = () => value.set(combineValues());
+	/**
+	* Synchronously update the motion value with the latest values during the render.
+	* This ensures that within a React render, the styles applied to the DOM are up-to-date.
+	*/
+	updateValue();
+	/**
+	* Subscribe to all motion values found within the template. Whenever any of them change,
+	* schedule an update.
+	*/
+	useIsomorphicLayoutEffect(() => {
+		const scheduleUpdate = () => frame.preRender(updateValue, false, true);
+		const subscriptions = values.map((v) => v.on("change", scheduleUpdate));
+		/**
+		* Catch up on changes made while unsubscribed. A source can change
+		* between render and this subscription (e.g. in a child's layout
+		* effect), and Strict Mode or <Activity> can re-run this effect
+		* without a render after the cleanup cancelled a scheduled update.
+		*/
+		updateValue();
+		return () => {
+			subscriptions.forEach((unsubscribe) => unsubscribe());
+			cancelFrame(updateValue);
+		};
+	});
+	return value;
+}
+// node_modules/framer-motion/dist/es/value/use-computed.mjs
+function useComputed(compute) {
+	/**
+	* Open session of collectMotionValues. Any MotionValue that calls get()
+	* will be saved into this array.
+	*/
+	collectMotionValues.current = [];
+	compute();
+	const value = useCombineMotionValues(collectMotionValues.current, compute);
+	/**
+	* Synchronously close session of collectMotionValues.
+	*/
+	collectMotionValues.current = void 0;
+	return value;
+}
+// node_modules/framer-motion/dist/es/value/use-follow-value.mjs
+function useFollow(source, options, attach) {
+	const { isStatic } = import_react$1.useContext(MotionConfigContext);
+	const getFromSource = () => isMotionValue(source) ? source.get() : source;
+	if (isStatic) return useComputed(getFromSource);
+	const value = useMotionValue(getFromSource());
+	import_react$1.useInsertionEffect(() => {
+		return attach(value, source, options);
+	}, [value, JSON.stringify(options)]);
+	return value;
+}
+// node_modules/framer-motion/dist/es/value/use-spring.mjs
+function useSpring(source, options = {}) {
+	return useFollow(source, options, attachSpring);
+}
 // node_modules/framer-motion/dist/es/motion/features/layout/MeasureLayoutShell.mjs
 /**
 * Each mounted component's shell, to attach it to a projection node made
@@ -20709,7 +21868,7 @@ var __vitePreloadThunk = (factory, deps, importerUrl) => __vitePreload(factory, 
 var featureLoaders = {
 	layout: {
 		keys: ["layout"],
-		load: () => __vitePreloadThunk(() => import("./layout-fetched-DYF1bZgw.js").then((m) => () => m.layout), __vite__mapDeps([0,1,2]), import.meta.url)
+		load: () => __vitePreloadThunk(() => import("./layout-fetched-BM79VGgx.js").then((m) => () => m.layout), __vite__mapDeps([0,1]), import.meta.url)
 	},
 	drag: {
 		keys: ["drag", "pan"],
@@ -20717,7 +21876,7 @@ var featureLoaders = {
 		* A press made before the code arrives starts a drag once it does.
 		*/
 		whileLoading: watchEarlyPresses,
-		load: () => __vitePreloadThunk(() => import("./drag-measure-C0M6pTAE.js").then((m) => () => m.dragMeasure), __vite__mapDeps([3,2]), import.meta.url)
+		load: () => __vitePreloadThunk(() => import("./drag-measure-VJfFK_OM.js").then((m) => () => m.dragMeasure), __vite__mapDeps([2,1]), import.meta.url)
 	}
 };
 // node_modules/framer-motion/dist/es/render/components/motion-async/proxy.mjs
@@ -20939,6 +22098,21 @@ var ChevronRight = createLucideIcon("chevron-right", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var CircleCheck = createLucideIcon("circle-check", [["circle", {
+	cx: "12",
+	cy: "12",
+	r: "10",
+	key: "1mglay"
+}], ["path", {
+	d: "m9 12 2 2 4-4",
+	key: "dzmm74"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Download = createLucideIcon("download", [
 	["path", {
 		d: "M12 15V3",
@@ -20973,6 +22147,31 @@ var ExternalLink = createLucideIcon("external-link", [
 		key: "a6xqqp"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Eye = createLucideIcon("eye", [["path", {
+	d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
+	key: "1nclc0"
+}], ["circle", {
+	cx: "12",
+	cy: "12",
+	r: "3",
+	key: "1v7zrd"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Flame = createLucideIcon("flame", [["path", {
+	d: "M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4",
+	key: "1slcih"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -21098,6 +22297,46 @@ var Image = createLucideIcon("image", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var LayoutGrid = createLucideIcon("layout-grid", [
+	["rect", {
+		width: "7",
+		height: "7",
+		x: "3",
+		y: "3",
+		rx: "1",
+		key: "1g98yp"
+	}],
+	["rect", {
+		width: "7",
+		height: "7",
+		x: "14",
+		y: "3",
+		rx: "1",
+		key: "6d4xhi"
+	}],
+	["rect", {
+		width: "7",
+		height: "7",
+		x: "14",
+		y: "14",
+		rx: "1",
+		key: "nxv5o0"
+	}],
+	["rect", {
+		width: "7",
+		height: "7",
+		x: "3",
+		y: "14",
+		rx: "1",
+		key: "1bb6yr"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var LoaderCircle = createLucideIcon("loader-circle", [["path", {
 	d: "M21 12a9 9 0 1 1-6.219-8.56",
 	key: "13zald"
@@ -21185,6 +22424,42 @@ var ShieldCheck = createLucideIcon("shield-check", [["path", {
 var Shirt = createLucideIcon("shirt", [["path", {
 	d: "M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z",
 	key: "1wgbhj"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Sparkles = createLucideIcon("sparkles", [
+	["path", {
+		d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
+		key: "1s2grr"
+	}],
+	["path", {
+		d: "M20 2v4",
+		key: "1rf3ol"
+	}],
+	["path", {
+		d: "M22 4h-4",
+		key: "gwowj6"
+	}],
+	["circle", {
+		cx: "4",
+		cy: "20",
+		r: "2",
+		key: "6kqj1y"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Table2 = createLucideIcon("table-2", [["path", {
+	d: "M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18",
+	key: "gugj83"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -21371,29 +22646,29 @@ var SEED_USFANS_CATALOG = [
 		notes: "Taurus (deateath) · Weidian #7931327127"
 	},
 	{
-		id: "curated-weidian-7875745405",
-		name: "ASICS Gel-Kayano 14 Cream Black",
+		id: "curated-weidian-7806427994",
+		name: "ASICS GEL-KAYANO 14 Cream Black",
 		brand: "ASICS",
 		category: "footwear",
 		platform: "weidian",
-		itemId: "7875745405",
-		usfansUrl: "https://www.usfans.com/product/3/7875745405",
-		referenceUrl: "https://weidian.com/item.html?itemID=7875745405",
-		qcUrl: "https://findqc.com/detail/WD/7875745405",
-		yupooUrl: "https://yolo66.x.yupoo.com/albums/267118246?uid=1",
+		itemId: "7806427994",
+		usfansUrl: "https://www.usfans.com/product/3/7806427994",
+		referenceUrl: "https://weidian.com/item.html?itemID=7806427994",
+		qcUrl: "https://findqc.com/detail/WD/7806427994",
+		yupooUrl: "https://wwfake100.x.yupoo.com/albums/247044580?uid=1",
 		imageUrl: "https://image.goat.com/750/attachments/product_template_pictures/images/090/482/327/original/1176959_00.png.png",
-		sourceSite: "YOLO66",
+		sourceSite: "WWTOP (wwfake100)",
 		price: 39.8,
 		rating: 4.8,
 		reviewsCount: 575,
 		monthlySales: 3161,
 		trendStatus: "rising",
 		trendDeltaPct: 57,
-		notes: "YOLO66 · Weidian #7875745405"
+		notes: "WWTOP (wwfake100) · Weidian #7806427994"
 	},
 	{
 		id: "curated-weidian-7719763369",
-		name: "New Balance 2002R Protection Pack Rain Cloud",
+		name: "New Balance 2002R Protection Pack - Rain Cloud",
 		brand: "New Balance",
 		category: "footwear",
 		platform: "weidian",
@@ -21477,7 +22752,7 @@ var SEED_USFANS_CATALOG = [
 	},
 	{
 		id: "curated-taobao-1049784852926",
-		name: "IKEA x Virgil Abloh Markerad Wet Grass Rug Green",
+		name: "IKEA x Virgil Abloh MARKERAD WET GRASS Rug Green",
 		brand: "IKEA",
 		category: "furniture",
 		platform: "taobao",
@@ -22614,8 +23889,267 @@ function searchCatalogProducts(products, rawQuery, options) {
 		extractedMaxPrice
 	};
 }
-// src/assets/images/hero_cream_atelier_1797683206292.jpg
-var hero_cream_atelier_1797683206292_default = new URL("hero_cream_atelier_1797683206292-DxuIBHnO.jpg", import.meta.url).href;
+// src/components/BrandLogo.tsx
+/**
+* Bespoke luxury editorial wordmark in warm espresso & light caramel brown:
+* Refined high-contrast serif "USHop" stacked delicately above tracked "project".
+*/
+var BrandLogo = ({ size = "md", showMonogram = true, className = "" }) => {
+	const monogramDims = size === "sm" ? "w-8 h-8 rounded-[10px]" : size === "lg" ? "w-11 h-11 rounded-[13px]" : "w-10 h-10 rounded-xl";
+	const titleClasses = size === "sm" ? "text-[23px] leading-[0.88]" : size === "lg" ? "text-[31px] leading-[0.88]" : "text-[27px] leading-[0.88]";
+	const subClasses = size === "sm" ? "text-[8.5px] tracking-[0.34em]" : size === "lg" ? "text-[10.5px] tracking-[0.4em]" : "text-[9.5px] tracking-[0.38em]";
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+		className: `inline-flex items-center gap-2.5 select-none shrink-0 ${className}`,
+		children: [showMonogram && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+			className: `${monogramDims} relative inline-flex items-center justify-center bg-gradient-to-br from-[#5B3F30] via-[#4A3225] to-[#362319] text-[#FAF6F0] shadow-[0_6px_16px_rgba(74,50,37,0.22)] ring-1 ring-[#C49A72]/45 shrink-0 overflow-hidden transition-transform duration-300 group-hover:scale-[1.04]`,
+			"aria-hidden": "true",
+			children: /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+				viewBox: "0 0 40 40",
+				className: "w-full h-full",
+				fill: "none",
+				xmlns: "http://www.w3.org/2000/svg",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+						x: "3",
+						y: "3",
+						width: "34",
+						height: "34",
+						rx: "8",
+						stroke: "#D2AE89",
+						strokeOpacity: "0.48",
+						strokeWidth: "0.9"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+						d: "M12.5 11.5H16.3V12.4C15.4 12.6 15.1 13.1 15.1 14.3V21.7C15.1 25.1 17 27.1 20.1 27.1C23.3 27.1 25.1 25.1 25.1 21.5V14.3C25.1 13.1 24.7 12.6 23.7 12.4V11.5H27.5V12.4C26.5 12.6 26.2 13.1 26.2 14.3V21.6C26.2 26.1 23.7 28.6 19.9 28.6C16.1 28.6 13.7 26.2 13.7 21.8V14.3C13.7 13.1 13.4 12.6 12.5 12.4V11.5Z",
+						fill: "#FAF6F0"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+						d: "M20 30.6L21.5 32.1L20 33.6L18.5 32.1L20 30.6Z",
+						fill: "#CFA67E"
+					})
+				]
+			})
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+			className: "inline-flex flex-col items-center justify-center",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+				className: `font-display font-semibold tracking-[-0.015em] text-[#4E3629] whitespace-nowrap ${titleClasses}`,
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "US" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "italic font-medium text-[#7D573B]",
+					children: "Hop"
+				})]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+				className: "inline-flex items-center gap-1.5 mt-0.5",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "w-3 h-px bg-[#C7A17B]/75",
+						"aria-hidden": "true"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: `font-sans uppercase font-semibold text-[#9C7350] whitespace-nowrap leading-none ${subClasses}`,
+						children: "project"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "w-3 h-px bg-[#C7A17B]/75",
+						"aria-hidden": "true"
+					})
+				]
+			})]
+		})]
+	});
+};
+// src/components/ProductCard.tsx
+var CARD_EASE = [
+	.22,
+	1,
+	.36,
+	1
+];
+var ProductCard = ({ item, index = 0, onQuickView, onOpenQcVault, onSelectCategory, showCategory = false, testId = "product-card" }) => {
+	const imgRef = import_react$1.useRef(null);
+	const [imgFailed, setImgFailed] = import_react$1.useState(false);
+	const [imgLoaded, setImgLoaded] = import_react$1.useState(false);
+	import_react$1.useLayoutEffect(() => {
+		setImgFailed(false);
+		const el = imgRef.current;
+		if (el && el.complete && el.naturalWidth > 0) setImgLoaded(true);
+		else setImgLoaded(false);
+	}, [item.imageUrl]);
+	const staggerDelay = Math.min(index % 12, 8) * .035;
+	const merchTag = item.trendStatus === "top-trending" ? {
+		label: "Best Seller",
+		icon: Flame,
+		classes: "bg-[#4E3629]/95 text-[#FAF6F0]",
+		iconClass: "text-[#DFB990]"
+	} : item.trendStatus === "rising" ? {
+		label: "New",
+		icon: Sparkles,
+		classes: "bg-[#9A714F] text-[#FFFDF9]",
+		iconClass: "text-[#F5E6D3]"
+	} : {
+		label: "QC Verified",
+		icon: ShieldCheck,
+		classes: "bg-[#FFFDF9]/94 text-[#2D5A43] border border-[#D4E4DA]",
+		iconClass: "text-[#2D5A43]"
+	};
+	const TagIcon = merchTag.icon;
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(motion.article, {
+		"data-testid": testId,
+		initial: {
+			opacity: 0,
+			y: 20
+		},
+		whileInView: {
+			opacity: 1,
+			y: 0
+		},
+		viewport: {
+			once: true,
+			amount: .08
+		},
+		transition: {
+			duration: .38,
+			delay: staggerDelay,
+			ease: CARD_EASE
+		},
+		whileHover: {
+			y: -5,
+			transition: {
+				type: "spring",
+				stiffness: 340,
+				damping: 24
+			}
+		},
+		className: "group relative bg-[#FFFDF9] rounded-[26px] border border-[#E8DEC9] hover:border-[#C29B75] shadow-[0_3px_14px_rgba(44,30,22,0.035)] hover:shadow-[0_22px_44px_rgba(44,30,22,0.1)] transition-[border-color,box-shadow] duration-300 flex flex-col overflow-hidden",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+			type: "button",
+			onClick: () => onQuickView(item),
+			"aria-label": `Quick view ${item.name}`,
+			className: "relative aspect-[4/3] w-full bg-[#F4EDE3] overflow-hidden flex items-center justify-center p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8F6341] cursor-pointer",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "absolute inset-0 pointer-events-none opacity-90 transition-opacity duration-300 group-hover:opacity-100",
+					style: { background: "radial-gradient(circle at 50% 42%, rgba(255,253,249,0.96) 0%, rgba(244,237,227,0) 72%)" },
+					"aria-hidden": "true"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+					className: `absolute top-3 left-3 z-20 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-tight backdrop-blur-xs shadow-2xs ${merchTag.classes}`,
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(TagIcon, {
+						className: `w-3 h-3 shrink-0 ${merchTag.iconClass}`,
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: merchTag.label })]
+				}),
+				!imgLoaded && !imgFailed && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "absolute inset-5 rounded-2xl bg-[#EAE0D2]/75 animate-skeleton pointer-events-none",
+					"aria-hidden": "true"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "absolute bottom-4 left-1/2 -translate-x-1/2 w-2/3 h-4 rounded-full bg-[#4E3629]/[0.09] blur-md transition-transform duration-300 ease-out group-hover:scale-115 pointer-events-none",
+					"aria-hidden": "true"
+				}),
+				item.imageUrl && !imgFailed ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+					ref: imgRef,
+					src: item.imageUrl,
+					alt: item.name,
+					loading: "lazy",
+					referrerPolicy: "no-referrer",
+					onLoad: () => setImgLoaded(true),
+					onError: () => setImgFailed(true),
+					className: `relative z-10 max-h-full max-w-full object-contain mix-blend-multiply product-cutout-shadow transition-all duration-300 ease-out will-change-transform group-hover:scale-[1.09] group-hover:-rotate-2 ${imgLoaded ? "opacity-100 scale-100" : "opacity-0 scale-95"}`
+				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "relative z-10 flex flex-col items-center gap-1.5 text-[#A68E7A]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Image, {
+						className: "w-7 h-7",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "text-xs font-medium",
+						children: "No photo"
+					})]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+					className: "hidden sm:inline-flex absolute bottom-3 left-1/2 -translate-x-1/2 z-20 items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#3A271D]/92 text-[#FAF6F0] text-xs font-semibold tracking-tight opacity-0 translate-y-2.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 ease-out whitespace-nowrap shadow-md",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Eye, {
+						className: "w-3.5 h-3.5 text-[#DFB990]",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Quick View" })]
+				})
+			]
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "space-y-1.5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.04em] text-[#8E7666] truncate",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "text-[#8F6341] font-semibold truncate",
+						children: item.brand
+					}), showCategory ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						"aria-hidden": "true",
+						children: "·"
+					}), onSelectCategory ? /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => onSelectCategory(item.category),
+						className: "hover:text-[#2C1E16] transition-colors truncate cursor-pointer",
+						children: getCategoryMeta(item.category).label
+					}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "truncate",
+						children: getCategoryMeta(item.category).label
+					})] }) : item.sourceSite ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						"aria-hidden": "true",
+						children: "·"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "truncate",
+						children: item.sourceSite
+					})] }) : null]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: () => onQuickView(item),
+					className: "text-left w-full focus:outline-none focus-visible:underline group/title cursor-pointer",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+						className: "font-sans text-[15px] font-semibold text-[#2C1E16] group-hover/title:text-[#8F6341] transition-colors leading-snug line-clamp-2 min-h-[2.625rem]",
+						children: item.name
+					})
+				})]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "pt-3.5 border-t border-[#F1E8DC] flex items-center justify-between gap-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "min-w-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "block font-mono text-[17px] font-semibold text-[#2C1E16] tabular-nums leading-none",
+						children: formatCurrency(item.price)
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "block text-[10.5px] font-medium text-[#8E7666] mt-1",
+						children: "Direct USFans"
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-1.5 shrink-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs(motion.button, {
+						type: "button",
+						whileTap: { scale: .94 },
+						onClick: () => onOpenQcVault(item),
+						"data-testid": "open-qc-vault-btn",
+						className: "inline-flex items-center justify-center gap-1 min-h-[40px] sm:min-h-[36px] px-3 text-xs font-semibold text-[#2D5A43] bg-[#EEF5F0] hover:bg-[#DFECE3] border border-[#CFE2D6] rounded-xl transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D5A43]",
+						title: `Inspect QC photos for ${item.name}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
+							className: "w-3.5 h-3.5 shrink-0",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "QC" })]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs(motion.a, {
+						href: item.usfansUrl,
+						target: "_blank",
+						rel: "noopener noreferrer",
+						whileHover: { scale: 1.03 },
+						whileTap: { scale: .95 },
+						className: "btn-shine inline-flex items-center justify-center gap-1 min-h-[40px] sm:min-h-[36px] px-3.5 text-xs font-semibold text-[#FAF6F0] bg-[#4E3629] group-hover:bg-[#8F6341] hover:!bg-[#754F32] rounded-xl shadow-[0_4px_12px_rgba(78,54,41,0.18)] transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341]",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Buy" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
+							className: "w-3.5 h-3.5 shrink-0",
+							"aria-hidden": "true"
+						})]
+					})]
+				})]
+			})]
+		})]
+	});
+};
 // src/components/HomeView.tsx
 var USFANS_COUPON_URL = "https://www.usfans.com/register?ref=USHOP";
 var EASE_OUT = [
@@ -22624,19 +24158,36 @@ var EASE_OUT = [
 	.36,
 	1
 ];
-var HomeView = ({ products, onSelectCategoryTab, onOpenDictionary, onOpenQcVault }) => {
+var HomeView = ({ products, onSelectCategoryTab, onOpenDictionary, onQuickSearch, onQuickView, onOpenQcVault }) => {
+	const heroShowcasePieces = import_react$1.useMemo(() => {
+		const matchers = [
+			(p) => p.category === "footwear" && /Margiela|Jordan\s+4|Dunk/i.test(p.name),
+			(p) => p.category === "outerwear" && /Moncler|Nuptse|Arc'teryx|Puffer/i.test(p.name),
+			(p) => p.category === "furniture" && /Wet Grass|Keep Off|Murakami/i.test(p.name)
+		];
+		const picked = [];
+		for (const m of matchers) {
+			const hit = products.find((p) => m(p) && Boolean(p.imageUrl) && p.imageUrl.includes("image.goat.com") && !picked.some((x) => x.id === p.id));
+			if (hit) picked.push(hit);
+		}
+		for (const p of products) {
+			if (picked.length >= 3) break;
+			if (p.imageUrl?.includes("image.goat.com") && !picked.some((x) => x.id === p.id)) picked.push(p);
+		}
+		return picked;
+	}, [products]);
 	const featuredPieces = import_react$1.useMemo(() => {
 		const picked = [];
 		const seenBrands = /* @__PURE__ */ new Set();
 		const preferredMatches = [
-			(p) => p.brand === "Maison Margiela" && /GAT\s+Wine/i.test(p.name),
-			(p) => p.brand === "Ralph Lauren" && /Quarter-Zip|Sweater|Knit/i.test(p.name),
+			(p) => p.brand === "Maison Margiela" && /Replica|GAT/i.test(p.name),
+			(p) => p.brand === "Ralph Lauren" && /Quarter-Zip|Sweater|Knit|Hoodie/i.test(p.name),
 			(p) => p.brand === "The North Face" && /Nuptse/i.test(p.name),
 			(p) => p.brand === "Chrome Hearts" && p.category === "bottoms-denim",
 			(p) => p.brand === "Jordan" && /Jordan\s+4/i.test(p.name),
-			(p) => p.brand === "ASICS" && /Novablast|Gel/i.test(p.name),
-			(p) => p.brand === "Burberry" && /Scarf/i.test(p.name),
-			(p) => p.brand === "Arc'teryx" && /Beanie|Jacket/i.test(p.name)
+			(p) => p.brand === "ASICS" && /Gel|Kayano|1130/i.test(p.name),
+			(p) => p.brand === "Burberry" && /Scarf|Puffer/i.test(p.name),
+			(p) => p.brand === "Arc'teryx" && /Beanie|Jacket|Hoody/i.test(p.name)
 		];
 		const isCleanCandidate = (p) => Boolean(p.imageUrl) && p.imageUrl.includes("image.goat.com") && !seenBrands.has(p.brand.toLowerCase()) && p.brand !== "Designer" && p.brand !== "Football Jerseys";
 		for (const matcher of preferredMatches) {
@@ -22655,8 +24206,8 @@ var HomeView = ({ products, onSelectCategoryTab, onOpenDictionary, onOpenQcVault
 		}
 		return picked;
 	}, [products]);
-	const categoryCounts = import_react$1.useMemo(() => {
-		const map = {
+	const categoryShowcase = import_react$1.useMemo(() => {
+		const counts = {
 			"tops-hoodies": 0,
 			"bottoms-denim": 0,
 			outerwear: 0,
@@ -22664,250 +24215,477 @@ var HomeView = ({ products, onSelectCategoryTab, onOpenDictionary, onOpenQcVault
 			accessories: 0,
 			furniture: 0
 		};
-		for (const p of products) map[p.category] += 1;
-		return map;
+		for (const p of products) counts[p.category] += 1;
+		const preferredByCat = {
+			"tops-hoodies": (p) => /Supreme|Balenciaga|Stüssy|Hoodie/i.test(p.name),
+			"bottoms-denim": (p) => /Chrome Hearts|Acne|Denim|Jean/i.test(p.name),
+			outerwear: (p) => /Nuptse|Moncler|Arc'teryx|Puffer/i.test(p.name),
+			footwear: (p) => /Margiela|Jordan 4|Dunk/i.test(p.name),
+			accessories: (p) => /Dior|LV|Louis Vuitton|Chrome Hearts|Bag|Cap/i.test(p.name),
+			furniture: (p) => /WET GRASS|KEEP OFF|Takashi Murakami/i.test(p.name)
+		};
+		return CATEGORY_TABS.map((tab) => {
+			const inCat = products.filter((p) => p.category === tab.id && p.imageUrl?.includes("image.goat.com"));
+			const cover = inCat.find(preferredByCat[tab.id]) ?? inCat[0] ?? null;
+			return {
+				...tab,
+				count: counts[tab.id],
+				coverImage: cover?.imageUrl ?? "",
+				coverAlt: cover?.name ?? tab.label
+			};
+		});
+	}, [products]);
+	const marqueeBrands = import_react$1.useMemo(() => {
+		const top = getTopBrands(products, 18).map((b) => b.brand);
+		return top.length > 0 ? top : [
+			"Jordan",
+			"Nike",
+			"Maison Margiela",
+			"Balenciaga",
+			"Supreme",
+			"Ralph Lauren",
+			"Chrome Hearts",
+			"Stone Island",
+			"The North Face",
+			"Moncler",
+			"ASICS",
+			"New Balance"
+		];
 	}, [products]);
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "space-y-10 pb-12",
+		className: "space-y-10 sm:space-y-14 pb-6",
 		children: [
-			/* @__PURE__ */ import_jsx_runtime.jsxs(motion.section, {
-				"data-testid": "coupon-banner",
-				initial: {
-					opacity: 0,
-					y: 12
-				},
-				animate: {
-					opacity: 1,
-					y: 0
-				},
-				transition: {
-					duration: .3,
-					ease: EASE_OUT
-				},
-				className: "relative rounded-3xl bg-[#1C1917] text-[#FAF7F2] border-2 border-[#B88446] overflow-hidden shadow-[0_20px_55px_rgba(28,25,23,0.18)]",
+			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "relative rounded-[28px] sm:rounded-[34px] bg-[#FFFDF9] border border-[#E8DEC9] overflow-hidden shadow-[0_18px_50px_rgba(44,30,22,0.055)]",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "absolute inset-0 pointer-events-none opacity-90",
-					style: { background: "radial-gradient(circle at 88% 20%, rgba(233, 185, 110, 0.28), transparent 46%), radial-gradient(circle at 10% 90%, rgba(184, 132, 70, 0.2), transparent 42%)" },
+					className: "absolute inset-0 pointer-events-none",
+					style: { background: "radial-gradient(circle at 86% 18%, rgba(198,158,118,0.16), transparent 48%), radial-gradient(circle at 10% 90%, rgba(182,139,100,0.1), transparent 44%)" },
 					"aria-hidden": "true"
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "relative z-10 p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "space-y-4 max-w-2xl",
+					className: "relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-5 lg:gap-10 p-4 sm:p-9 lg:p-12",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
+						initial: {
+							opacity: 0,
+							y: 14
+						},
+						animate: {
+							opacity: 1,
+							y: 0
+						},
+						transition: {
+							duration: .36,
+							ease: EASE_OUT
+						},
+						className: "lg:col-span-6 space-y-3.5 sm:space-y-6",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-semibold uppercase tracking-[0.16em] text-[#E9B96E]",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Gift, {
-									className: "w-4 h-4 shrink-0",
+								className: "flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs font-medium tracking-[0.13em] uppercase text-[#8F6341]",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "w-6 sm:w-7 h-px bg-[#C7A17B]",
 									"aria-hidden": "true"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Exclusive USFans Welcome Offer" })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Curated Catalog · 14 Verified Sellers" })]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-wrap items-baseline gap-x-4 gap-y-2",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("del", {
-										className: "font-mono text-3xl sm:text-4xl lg:text-5xl font-bold text-[#A89F91] decoration-[#EF4444] decoration-4",
-										children: "350"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#F6CE86] leading-none",
-										children: "500€"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight",
-										children: "in Shipping Coupons"
-									})
-								]
+								className: "space-y-2.5 sm:space-y-3.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h1", {
+									className: "font-display text-[34px] sm:text-[54px] lg:text-[62px] font-semibold text-[#2C1E16] leading-[1.04] sm:leading-[1.01] tracking-[-0.02em]",
+									children: [
+										products.length.toLocaleString(),
+										" curated pieces",
+										" ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "italic font-medium text-[#8F6341]",
+											children: "with studio photos & real QC."
+										})
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[14px] sm:text-base text-[#6B5344] leading-relaxed max-w-xl",
+									children: "Curated streetwear, sneakers, and design objects with instant quick view, transparent pricing, and direct access to USFans and FindQC."
+								})]
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-lg sm:text-xl lg:text-2xl text-[#FAF7F2] font-medium leading-snug",
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5",
 								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("a", {
-										href: USFANS_COUPON_URL,
-										target: "_blank",
-										rel: "noopener noreferrer",
-										className: "font-extrabold text-[#F6CE86] underline decoration-[#F6CE86] decoration-2 underline-offset-4 hover:text-white transition-colors",
-										children: "click here"
-									}),
-									" ",
-									"for cupons of",
-									" ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("del", {
-										className: "font-mono text-[#A89F91] decoration-[#EF4444] decoration-2 mx-1",
-										children: "350"
-									}),
-									" ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-										className: "font-mono text-[#F6CE86] font-extrabold",
-										children: "500€"
-									})
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-sm sm:text-base text-[#D6CEC2] max-w-xl",
-								children: "Register through our invite link to unlock the full 500€ USFans coupon bundle for your next haul."
-							})
-						]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-col items-stretch sm:items-start lg:items-end gap-3 shrink-0",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-							href: USFANS_COUPON_URL,
-							target: "_blank",
-							rel: "noopener noreferrer",
-							className: "inline-flex items-center justify-center gap-2.5 px-8 py-4 text-base sm:text-lg font-bold text-[#1C1917] bg-[#F0C173] hover:bg-[#FAD696] rounded-2xl shadow-[0_10px_30px_rgba(240,193,115,0.3)] transition-all hover:-translate-y-0.5 whitespace-nowrap",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Join USFans & Claim 500€" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
-								className: "w-5 h-5 shrink-0",
-								"aria-hidden": "true"
-							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "text-xs font-mono text-[#BFB5A7] lg:text-right",
-							children: "Free registration · Instant coupon bundle"
-						})]
-					})]
-				})]
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("section", {
-				className: "rounded-3xl bg-white border border-[#E7DFD2] overflow-hidden shadow-[0_8px_30px_rgba(28,25,23,0.03)]",
-				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "grid grid-cols-1 lg:grid-cols-12 items-stretch",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "lg:col-span-7 p-6 sm:p-9 lg:p-10 flex flex-col justify-between gap-7",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "space-y-3.5",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs font-mono uppercase tracking-[0.16em] text-[#8B5E34]",
-									children: "USHop project"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-									className: "font-display text-3xl sm:text-4xl font-bold text-[#1C1917] leading-[1.12] tracking-[-0.02em]",
-									children: [products.length.toLocaleString(), " products with matching photos and real QC."]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-sm sm:text-base text-[#57534E] leading-relaxed max-w-xl",
-									children: "Browse curated finds with direct USFANS links, clean category sheets, and real warehouse QC photos."
-								})
-							]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "space-y-4",
-							children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-wrap items-center gap-2.5",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs(motion.button, {
 										type: "button",
+										whileHover: { y: -2 },
+										whileTap: { scale: .96 },
 										onClick: () => onSelectCategoryTab("footwear"),
-										className: "inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#FAF7F2] bg-[#1C1917] hover:bg-[#3A342E] rounded-xl transition-colors whitespace-nowrap cursor-pointer",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Browse Footwear" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, {
+										className: "btn-shine min-h-[44px] sm:min-h-[48px] inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 text-[13px] sm:text-sm font-semibold text-[#FAF6F0] bg-[#4E3629] hover:bg-[#8F6341] rounded-2xl shadow-[0_12px_26px_rgba(78,54,41,0.22)] transition-colors whitespace-nowrap cursor-pointer",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Explore Footwear" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, {
 											className: "w-4 h-4",
 											"aria-hidden": "true"
 										})]
 									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									/* @__PURE__ */ import_jsx_runtime.jsx(motion.button, {
 										type: "button",
+										whileHover: { y: -2 },
+										whileTap: { scale: .96 },
 										onClick: () => onSelectCategoryTab("tops-hoodies"),
-										className: "inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#1C1917] bg-[#FAF7F2] hover:bg-[#F3ECE1] border border-[#E7DFD2] rounded-xl transition-colors whitespace-nowrap cursor-pointer",
+										className: "min-h-[44px] sm:min-h-[48px] inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 text-[13px] sm:text-sm font-semibold text-[#4E3629] bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E5D7C3] rounded-2xl transition-colors whitespace-nowrap cursor-pointer",
 										children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Tops & Hoodies" })
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
 										onClick: onOpenDictionary,
-										className: "inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-[#57534E] hover:text-[#1C1917] transition-colors whitespace-nowrap cursor-pointer",
+										className: "hidden sm:inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[#7A5942] hover:text-[#2C1E16] transition-colors whitespace-nowrap cursor-pointer",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, {
-											className: "w-4 h-4",
+											className: "w-4 h-4 text-[#B68B64]",
 											"aria-hidden": "true"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "A–Z Dictionary" })]
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "A–Z Index" })]
 									})
 								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "pt-3 sm:pt-4 border-t border-[#EFE6DA] flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 text-[11.5px] sm:text-xs font-medium text-[#6B5344]",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "inline-flex items-center gap-1.5",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
+											className: "w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#2D5A43]",
+											"aria-hidden": "true"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "QC Verified" })]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[#D6C5B3]",
+										"aria-hidden": "true",
+										children: "·"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "inline-flex items-center gap-1.5",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, {
+											className: "w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8F6341]",
+											"aria-hidden": "true"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Direct USFans" })]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[#D6C5B3]",
+										"aria-hidden": "true",
+										children: "·"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "100% Studio Photos" })
+								]
 							})
-						})]
+						]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "lg:col-span-5 relative min-h-[240px] lg:min-h-[320px] bg-[#EFE8DC]",
-						children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-							src: hero_cream_atelier_1797683206292_default,
-							alt: "Warm cream wardrobe showcase",
-							className: "w-full h-full object-cover"
+						className: "lg:col-span-6 grid grid-cols-2 gap-3.5 sm:gap-4",
+						children: heroShowcasePieces.map((piece, idx) => {
+							const isPrimary = idx === 0;
+							return /* @__PURE__ */ import_jsx_runtime.jsxs(motion.button, {
+								type: "button",
+								onClick: () => onQuickView(piece),
+								initial: {
+									opacity: 0,
+									y: 18,
+									scale: .97
+								},
+								animate: {
+									opacity: 1,
+									y: 0,
+									scale: 1
+								},
+								transition: {
+									duration: .42,
+									delay: .08 + idx * .08,
+									ease: EASE_OUT
+								},
+								whileHover: {
+									y: -5,
+									transition: {
+										type: "spring",
+										stiffness: 340,
+										damping: 24
+									}
+								},
+								whileTap: { scale: .98 },
+								className: `group relative text-left rounded-[24px] bg-[#F4EDE3] border border-[#E6DAC7] hover:border-[#C29B75] overflow-hidden p-4 sm:p-5 flex flex-col justify-between transition-[border-color,box-shadow] duration-300 hover:shadow-[0_18px_36px_rgba(44,30,22,0.1)] cursor-pointer ${isPrimary ? "col-span-2 min-h-[205px] sm:min-h-[235px]" : "min-h-[175px] sm:min-h-[205px]"}`,
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "absolute inset-0 pointer-events-none",
+										style: { background: "radial-gradient(circle at 50% 44%, rgba(255,253,249,0.95) 0%, rgba(244,237,227,0) 72%)" },
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "relative z-10 flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[11px] font-semibold uppercase tracking-[0.09em] text-[#8F6341] truncate",
+											children: piece.brand
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-mono text-xs font-semibold text-[#2C1E16] bg-[#FFFDF9]/92 px-2.5 py-1 rounded-full border border-[#E6DAC7] tabular-nums",
+											children: formatCurrency(piece.price)
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: `relative z-10 flex items-center justify-center my-2 ${isPrimary ? "h-28 sm:h-36" : "h-22 sm:h-28"}`,
+										children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+											src: piece.imageUrl,
+											alt: piece.name,
+											referrerPolicy: "no-referrer",
+											className: "max-h-full max-w-full object-contain mix-blend-multiply product-cutout-shadow transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-2"
+										})
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "relative z-10 flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-xs sm:text-sm font-semibold text-[#2C1E16] truncate group-hover:text-[#8F6341] transition-colors",
+											children: piece.name
+										}), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
+											className: "w-4 h-4 text-[#8E7666] group-hover:text-[#8F6341] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
+											"aria-hidden": "true"
+										})]
+									})
+								]
+							}, piece.id);
 						})
 					})]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs(motion.section, {
+				"data-testid": "coupon-banner",
+				initial: {
+					opacity: 0,
+					y: 16
+				},
+				whileInView: {
+					opacity: 1,
+					y: 0
+				},
+				viewport: {
+					once: true,
+					amount: .15
+				},
+				transition: {
+					duration: .36,
+					ease: EASE_OUT
+				},
+				className: "relative rounded-[28px] sm:rounded-[32px] bg-[#2A1C15] text-[#FAF6F0] border border-[#5B4030] overflow-hidden shadow-[0_24px_56px_rgba(42,28,21,0.22)]",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "absolute inset-0 pointer-events-none",
+						style: { background: "radial-gradient(circle at 86% 20%, rgba(198,158,118,0.34), transparent 46%), radial-gradient(circle at 14% 88%, rgba(143,99,65,0.24), transparent 44%)" },
+						"aria-hidden": "true"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#FFF6E8]/[0.09] to-transparent animate-sheen pointer-events-none",
+						"aria-hidden": "true"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "relative z-10 p-6 sm:p-9 lg:p-11 flex flex-col lg:flex-row lg:items-center justify-between gap-7",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-3.5 max-w-2xl",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-[0.16em] text-[#DFB990]",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Gift, {
+										className: "w-4 h-4 shrink-0 text-[#DFB990]",
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Exclusive USFans Welcome Offer" })]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-wrap items-baseline gap-x-4 gap-y-1.5",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("del", {
+											className: "font-mono text-2xl sm:text-4xl lg:text-5xl font-semibold text-[#A68E7A] decoration-[#D96B52] decoration-4",
+											children: "350"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#F3D7B2] leading-none",
+											children: "500€"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-display italic text-2xl sm:text-3xl lg:text-4xl font-medium text-[#FAF6F0] leading-tight",
+											children: "in Shipping Coupons"
+										})
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-base sm:text-xl text-[#F5ECE1] font-medium leading-snug",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("a", {
+											href: USFANS_COUPON_URL,
+											target: "_blank",
+											rel: "noopener noreferrer",
+											className: "font-bold text-[#F3D7B2] underline decoration-[#DFB990] decoration-2 underline-offset-4 hover:text-white transition-colors",
+											children: "click here"
+										}),
+										" ",
+										"for coupons of",
+										" ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("del", {
+											className: "font-mono text-[#A68E7A] decoration-[#D96B52] decoration-2 mx-1",
+											children: "350"
+										}),
+										" ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+											className: "font-mono text-[#F3D7B2] font-bold",
+											children: "500€"
+										})
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-sm text-[#D6C5B3] max-w-xl",
+									children: "Register through our invite link to unlock the full 500€ USFans coupon bundle for your next haul."
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-col items-stretch sm:items-start lg:items-end gap-2.5 shrink-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs(motion.a, {
+								href: USFANS_COUPON_URL,
+								target: "_blank",
+								rel: "noopener noreferrer",
+								whileHover: {
+									y: -2,
+									scale: 1.02
+								},
+								whileTap: { scale: .96 },
+								className: "btn-shine min-h-[52px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-bold text-[#2A1C15] bg-[#EFE0CA] hover:bg-[#FAF1E4] rounded-2xl shadow-[0_12px_28px_rgba(0,0,0,0.22)] transition-colors whitespace-nowrap",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Join USFans & Claim 500€" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
+									className: "w-5 h-5 shrink-0",
+									"aria-hidden": "true"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-xs font-mono text-[#BCA58E] lg:text-right",
+								children: "Free registration · Instant coupon bundle"
+							})]
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("section", {
+				"aria-label": "Popular brands",
+				className: "overflow-hidden",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "relative rounded-2xl bg-[#FFFDF9] border border-[#E8DEC9] py-3 overflow-hidden",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-16 bg-gradient-to-r from-[#FFFDF9] to-transparent z-10" }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-16 bg-gradient-to-l from-[#FFFDF9] to-transparent z-10" }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "animate-marquee flex items-center gap-2.5",
+							children: [...marqueeBrands, ...marqueeBrands].map((brand, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => onQuickSearch(brand),
+								className: "min-h-[38px] px-4 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-[#4E3629] text-xs font-semibold text-[#5C4334] hover:text-[#FAF6F0] border border-[#EAE0D2] hover:border-[#4E3629] transition-colors whitespace-nowrap cursor-pointer",
+								children: brand
+							}, `${brand}-${idx}`))
+						})
+					]
 				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				"aria-labelledby": "categories-heading",
+				className: "space-y-5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex flex-col sm:flex-row sm:items-end justify-between gap-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-xs font-mono uppercase tracking-[0.14em] text-[#9C7350]",
+						children: "Collections"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+						id: "categories-heading",
+						className: "font-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] tracking-tight mt-0.5",
+						children: "6 Curated Categories"
+					})] }), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-xs sm:text-sm text-[#6B5344]",
+						children: "Fast filtering by brand, seller, and Gallery or Spreadsheet view."
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5",
+					children: categoryShowcase.map((cat, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs(motion.button, {
+						type: "button",
+						onClick: () => onSelectCategoryTab(cat.id),
+						initial: {
+							opacity: 0,
+							y: 18
+						},
+						whileInView: {
+							opacity: 1,
+							y: 0
+						},
+						viewport: {
+							once: true,
+							amount: .1
+						},
+						transition: {
+							duration: .34,
+							delay: idx * .045,
+							ease: EASE_OUT
+						},
+						whileHover: {
+							y: -4,
+							transition: {
+								type: "spring",
+								stiffness: 340,
+								damping: 25
+							}
+						},
+						whileTap: { scale: .985 },
+						className: "group relative text-left bg-[#FFFDF9] rounded-[26px] border border-[#E8DEC9] hover:border-[#C29B75] p-5 flex items-center justify-between gap-4 overflow-hidden shadow-[0_3px_14px_rgba(44,30,22,0.03)] hover:shadow-[0_18px_36px_rgba(44,30,22,0.09)] transition-[border-color,box-shadow] duration-300 cursor-pointer",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-1.5 min-w-0 flex-1",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "font-mono text-[11px] font-medium text-[#9C7350] tabular-nums",
+									children: [cat.count.toLocaleString(), " items"]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+									className: "font-display text-2xl font-semibold text-[#2C1E16] group-hover:text-[#8F6341] transition-colors truncate leading-tight",
+									children: cat.label
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-[#6B5344] line-clamp-2 leading-relaxed",
+									children: cat.description
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "inline-flex items-center gap-1 text-xs font-semibold text-[#4E3629] pt-1",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Browse collection" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, {
+										className: "w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1 text-[#B68B64]",
+										"aria-hidden": "true"
+									})]
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#F4EDE3] border border-[#EAE0D2] p-3 flex items-center justify-center shrink-0 overflow-hidden",
+							children: cat.coverImage && /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+								src: cat.coverImage,
+								alt: cat.coverAlt,
+								loading: "lazy",
+								referrerPolicy: "no-referrer",
+								className: "max-h-full max-w-full object-contain mix-blend-multiply product-cutout-shadow transition-transform duration-300 ease-out group-hover:scale-112 group-hover:-rotate-3"
+							})
+						})]
+					}, cat.id))
+				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 				"aria-labelledby": "featured-pieces-heading",
 				className: "space-y-6",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#E7DFD2] pb-4",
+					className: "flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-1",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs font-mono uppercase tracking-[0.16em] text-[#8B5E34]",
-						children: "Catalog Highlights"
+						className: "text-xs font-mono uppercase tracking-[0.14em] text-[#9C7350]",
+						children: "Featured Selection"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 						id: "featured-pieces-heading",
-						className: "font-display text-2xl sm:text-3xl font-bold text-[#1C1917] mt-1",
-						children: "Featured Products"
-					})] }), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "flex flex-wrap items-center gap-1.5",
-						children: CATEGORY_TABS.map((tab) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: () => onSelectCategoryTab(tab.id),
-							className: "px-3 py-1.5 text-xs font-medium text-[#57534E] hover:text-[#1C1917] bg-white hover:bg-[#F3ECE1] border border-[#E7DFD2] rounded-lg transition-colors whitespace-nowrap cursor-pointer",
-							children: [
-								tab.label,
-								" · ",
-								categoryCounts[tab.id].toLocaleString()
-							]
-						}, tab.id))
+						className: "font-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] tracking-tight mt-0.5",
+						children: "Featured Drops"
+					})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => onSelectCategoryTab("footwear"),
+						className: "min-h-[40px] inline-flex items-center gap-1.5 text-sm font-semibold text-[#8F6341] hover:text-[#4E3629] transition-colors self-start sm:self-auto cursor-pointer",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Browse full catalog" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, {
+							className: "w-4 h-4",
+							"aria-hidden": "true"
+						})]
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5",
-					children: featuredPieces.map((item) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-						"data-testid": "featured-product-card",
-						className: "group bg-white border border-[#E7DFD2] hover:border-[#C9B9A3] rounded-2xl overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(28,25,23,0.06)] flex flex-col",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "aspect-[4/3] bg-white border-b border-[#F2EAE0] p-5 flex items-center justify-center overflow-hidden",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-								src: item.imageUrl,
-								alt: item.name,
-								loading: "lazy",
-								referrerPolicy: "no-referrer",
-								className: "max-h-full max-w-full object-contain transition-transform duration-300 ease-out group-hover:scale-105"
-							})
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "p-4 flex-1 flex flex-col justify-between gap-4",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-								className: "font-sans text-[15px] font-semibold text-[#1C1917] leading-snug line-clamp-2",
-								children: item.name
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "pt-3 border-t border-[#F2EAE0] flex items-center justify-between gap-2",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "font-mono text-[15px] font-semibold text-[#1C1917] tabular-nums",
-									children: formatCurrency(item.price)
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => onOpenQcVault(item),
-										className: "inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#2F5D46] bg-[#F1F6F3] hover:bg-[#E2EFE8] rounded-lg transition-colors whitespace-nowrap cursor-pointer",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
-												className: "w-3.5 h-3.5",
-												"aria-hidden": "true"
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "QC" }),
-											/* @__PURE__ */ import_jsx_runtime.jsx(FolderOpen, {
-												className: "w-3 h-3 opacity-75",
-												"aria-hidden": "true"
-											})
-										]
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-										href: item.usfansUrl,
-										target: "_blank",
-										rel: "noopener noreferrer",
-										className: "inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#FAF7F2] bg-[#1C1917] hover:bg-[#3A342E] rounded-lg transition-colors whitespace-nowrap",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Buy" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
-											className: "w-3 h-3",
-											"aria-hidden": "true"
-										})]
-									})]
-								})]
-							})]
-						})]
+					children: featuredPieces.map((item, idx) => /* @__PURE__ */ import_jsx_runtime.jsx(ProductCard, {
+						item,
+						index: idx,
+						showCategory: true,
+						testId: "featured-product-card",
+						onQuickView,
+						onOpenQcVault,
+						onSelectCategory: onSelectCategoryTab
 					}, item.id))
 				})]
 			})
@@ -22916,20 +24694,30 @@ var HomeView = ({ products, onSelectCategoryTab, onOpenDictionary, onOpenQcVault
 };
 // src/components/ProductThumbnail.tsx
 var ProductThumbnail = ({ src, alt, size = "sm", onClick }) => {
+	const imgRef = import_react$1.useRef(null);
 	const [failed, setFailed] = import_react$1.useState(false);
-	import_react$1.useEffect(() => {
+	const [loaded, setLoaded] = import_react$1.useState(false);
+	import_react$1.useLayoutEffect(() => {
 		setFailed(false);
+		const el = imgRef.current;
+		if (el && el.complete && el.naturalWidth > 0) setLoaded(true);
+		else setLoaded(false);
 	}, [src]);
 	const dims = size === "lg" ? "w-20 h-20" : size === "md" ? "w-14 h-14" : "w-12 h-12";
-	const inner = Boolean(src && (src.startsWith("http") || src.startsWith("/") || src.startsWith("./") || src.startsWith("data:image/")) && !failed) ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-		src,
-		alt,
-		loading: "lazy",
-		referrerPolicy: "no-referrer",
-		onError: () => setFailed(true),
-		className: "w-full h-full object-contain p-1 bg-white"
+	const inner = Boolean(src && (src.startsWith("http") || src.startsWith("/") || src.startsWith("./") || src.startsWith("data:image/")) && !failed) ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "relative w-full h-full",
+		children: [!loaded && /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-0 bg-[#EFE6DA] animate-skeleton" }), /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+			ref: imgRef,
+			src,
+			alt,
+			loading: "lazy",
+			referrerPolicy: "no-referrer",
+			onLoad: () => setLoaded(true),
+			onError: () => setFailed(true),
+			className: `w-full h-full object-contain mix-blend-multiply p-1.5 transition-all duration-300 group-hover:scale-110 ${loaded ? "opacity-100" : "opacity-0"}`
+		})]
 	}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		className: "w-full h-full flex items-center justify-center bg-[#F6F1E9] text-[#A89F91]",
+		className: "w-full h-full flex items-center justify-center bg-[#F4EDE3] text-[#A68E7A]",
 		children: /* @__PURE__ */ import_jsx_runtime.jsx(Image, {
 			className: "w-4 h-4",
 			"aria-hidden": "true"
@@ -22938,26 +24726,34 @@ var ProductThumbnail = ({ src, alt, size = "sm", onClick }) => {
 	if (onClick) return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 		type: "button",
 		onClick,
-		"aria-label": `Preview image for ${alt}`,
-		className: `${dims} shrink-0 rounded-lg border border-[#E7DFD2] bg-white overflow-hidden hover:border-[#8B5E34] focus:outline-none focus:ring-2 focus:ring-[#8B5E34] transition-colors cursor-pointer`,
+		"aria-label": `Quick view ${alt}`,
+		className: `${dims} group shrink-0 rounded-xl border border-[#E8DEC9] bg-[#F4EDE3] overflow-hidden hover:border-[#B68B64] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] transition-colors cursor-pointer`,
 		children: inner
 	});
 	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		className: `${dims} shrink-0 rounded-lg border border-[#E7DFD2] bg-white overflow-hidden`,
+		className: `${dims} shrink-0 rounded-xl border border-[#E8DEC9] bg-[#F4EDE3] overflow-hidden`,
 		children: inner
 	});
 };
 // src/components/SpreadsheetView.tsx
-var PAGE_SIZE$2 = 50;
-var SpreadsheetView = ({ activeCategory, products, onSelectCategory, onOpenQcVault }) => {
+var PAGE_SIZE_GALLERY$2 = 36;
+var PAGE_SIZE_SHEET$2 = 50;
+var VIEW_EASE$1 = [
+	.22,
+	1,
+	.36,
+	1
+];
+var SpreadsheetView = ({ activeCategory, products, onSelectCategory, onQuickView, onOpenQcVault }) => {
+	const [viewMode, setViewMode] = import_react$1.useState("gallery");
 	const [searchQuery, setSearchQuery] = import_react$1.useState("");
 	const [platformFilter, setPlatformFilter] = import_react$1.useState("all");
 	const [brandFilter, setBrandFilter] = import_react$1.useState("all");
 	const [sellerFilter, setSellerFilter] = import_react$1.useState("all");
-	const [sortField, setSortField] = import_react$1.useState("name");
-	const [sortDirection, setSortDirection] = import_react$1.useState("asc");
+	const [sortPreset, setSortPreset] = import_react$1.useState("trending");
+	const [sortField, setSortField] = import_react$1.useState("monthlySales");
+	const [sortDirection, setSortDirection] = import_react$1.useState("desc");
 	const [page, setPage] = import_react$1.useState(1);
-	const [previewItem, setPreviewItem] = import_react$1.useState(null);
 	const categoryMeta = getCategoryMeta(activeCategory);
 	import_react$1.useEffect(() => {
 		setPage(1);
@@ -22971,8 +24767,25 @@ var SpreadsheetView = ({ activeCategory, products, onSelectCategory, onOpenQcVau
 		brandFilter,
 		sellerFilter,
 		sortField,
-		sortDirection
+		sortDirection,
+		viewMode
 	]);
+	const applySortPreset = (preset) => {
+		setSortPreset(preset);
+		if (preset === "trending") {
+			setSortField("monthlySales");
+			setSortDirection("desc");
+		} else if (preset === "price-asc") {
+			setSortField("price");
+			setSortDirection("asc");
+		} else if (preset === "price-desc") {
+			setSortField("price");
+			setSortDirection("desc");
+		} else {
+			setSortField("name");
+			setSortDirection("asc");
+		}
+	};
 	const tabCounts = import_react$1.useMemo(() => {
 		const map = {
 			"tops-hoodies": 0,
@@ -22986,7 +24799,7 @@ var SpreadsheetView = ({ activeCategory, products, onSelectCategory, onOpenQcVau
 		return map;
 	}, [products]);
 	const tabProducts = import_react$1.useMemo(() => products.filter((p) => p.category === activeCategory), [products, activeCategory]);
-	const topBrandsInTab = import_react$1.useMemo(() => getTopBrands(tabProducts, 50), [tabProducts]);
+	const topBrandsInTab = import_react$1.useMemo(() => getTopBrands(tabProducts, 60), [tabProducts]);
 	const rows = import_react$1.useMemo(() => filterAndSortProducts(tabProducts, {
 		searchQuery,
 		platform: platformFilter,
@@ -23003,14 +24816,30 @@ var SpreadsheetView = ({ activeCategory, products, onSelectCategory, onOpenQcVau
 		sortField,
 		sortDirection
 	]);
-	const paginated = import_react$1.useMemo(() => paginateItems(rows, page, PAGE_SIZE$2), [rows, page]);
+	const pageSize = viewMode === "gallery" ? PAGE_SIZE_GALLERY$2 : PAGE_SIZE_SHEET$2;
+	const paginated = import_react$1.useMemo(() => paginateItems(rows, page, pageSize), [
+		rows,
+		page,
+		pageSize
+	]);
 	const tabAvgPrice = rows.length > 0 ? rows.reduce((acc, r) => acc + r.price, 0) / rows.length : 0;
-	const toggleSort = (field) => {
-		if (sortField === field) setSortDirection((d) => d === "asc" ? "desc" : "asc");
-		else {
+	const toggleTableSort = (field) => {
+		if (sortField === field) {
+			const nextDir = sortDirection === "asc" ? "desc" : "asc";
+			setSortDirection(nextDir);
+			if (field === "price") setSortPreset(nextDir === "asc" ? "price-asc" : "price-desc");
+		} else {
 			setSortField(field);
 			setSortDirection("asc");
+			setSortPreset(field === "price" ? "price-asc" : "name-asc");
 		}
+	};
+	const handlePageChange = (nextPage) => {
+		setPage(nextPage);
+		if (typeof window !== "undefined") window.scrollTo({
+			top: 0,
+			behavior: "smooth"
+		});
 	};
 	const handleExportCsv = () => {
 		const csv = buildCsvContent(rows);
@@ -23022,14 +24851,20 @@ var SpreadsheetView = ({ activeCategory, products, onSelectCategory, onOpenQcVau
 		a.click();
 		URL.revokeObjectURL(url);
 	};
+	const clearAllFilters = () => {
+		setSearchQuery("");
+		setPlatformFilter("all");
+		setBrandFilter("all");
+		setSellerFilter("all");
+	};
 	const hasActiveFilters = Boolean(searchQuery) || platformFilter !== "all" || brandFilter !== "all" || sellerFilter !== "all";
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "space-y-5",
+		className: "space-y-5 sm:space-y-6",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				role: "tablist",
 				"aria-label": "Product category tabs",
-				className: "flex items-center gap-1 overflow-x-auto border-b border-[#E7DFD2] pb-px",
+				className: "flex lg:hidden items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1",
 				children: CATEGORY_TABS.map((tab) => {
 					const isActive = tab.id === activeCategory;
 					return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -23037,89 +24872,132 @@ var SpreadsheetView = ({ activeCategory, products, onSelectCategory, onOpenQcVau
 						role: "tab",
 						"aria-selected": isActive,
 						onClick: () => onSelectCategory(tab.id),
-						className: `relative px-3.5 py-2.5 text-sm whitespace-nowrap shrink-0 transition-colors flex items-center gap-2 rounded-t-xl cursor-pointer ${isActive ? "text-[#1C1917] font-semibold bg-white" : "text-[#6B6258] hover:text-[#1C1917] hover:bg-[#F3ECE1]/70 font-medium"}`,
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: tab.label }),
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "font-mono text-xs text-[#8C8277] tabular-nums",
-								children: tabCounts[tab.id].toLocaleString()
-							}),
-							isActive && /* @__PURE__ */ import_jsx_runtime.jsx(motion.span, {
-								layoutId: "sheetActiveTabUnderline",
-								transition: {
-									type: "spring",
-									stiffness: 480,
-									damping: 36
-								},
-								className: "absolute inset-x-0 bottom-0 h-0.5 bg-[#1C1917]",
-								"aria-hidden": "true"
-							})
-						]
+						className: `min-h-[40px] px-3.5 py-2 text-xs whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 rounded-xl border cursor-pointer ${isActive ? "text-[#FAF6F0] bg-[#4E3629] border-[#4E3629] font-semibold shadow-xs" : "text-[#6B5344] bg-[#FFFDF9] border-[#E8DEC9] hover:border-[#C29B75] font-medium"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: tab.label }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: `font-mono text-[11px] tabular-nums ${isActive ? "text-[#DFB990]" : "text-[#A68E7A]"}`,
+							children: tabCounts[tab.id].toLocaleString()
+						})]
 					}, tab.id);
 				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "space-y-3",
+				className: "bg-[#FFFDF9] border border-[#E8DEC9] rounded-[26px] p-5 sm:p-6 shadow-[0_4px_20px_rgba(44,30,22,0.03)] space-y-4",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex flex-wrap items-center justify-between gap-3",
+					className: "flex flex-wrap items-start sm:items-center justify-between gap-4",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "min-w-0",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-							className: "font-display text-3xl font-semibold text-[#1C1917] tracking-tight",
+							className: "font-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] tracking-tight",
 							children: categoryMeta.label
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "text-xs text-[#57534E] mt-0.5",
+							className: "text-xs sm:text-sm text-[#6B5344] mt-1",
 							children: [
 								categoryMeta.description,
 								" ·",
 								" ",
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "font-mono tabular-nums text-[#1C1917]",
+									className: "font-mono font-semibold tabular-nums text-[#2C1E16]",
 									children: rows.length.toLocaleString()
 								}),
 								" ",
 								"items · Avg",
 								" ",
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "font-mono tabular-nums text-[#1C1917]",
+									className: "font-mono font-semibold tabular-nums text-[#8F6341]",
 									children: formatCurrency(tabAvgPrice)
 								})
 							]
 						})]
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "flex items-center gap-2 shrink-0",
-						children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-wrap items-center gap-2.5 shrink-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							role: "group",
+							"aria-label": "View mode",
+							className: "inline-flex items-center p-1 rounded-2xl bg-[#F4EDE3] border border-[#E6DAC7]",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								"data-testid": "view-mode-gallery",
+								onClick: () => setViewMode("gallery"),
+								className: `relative min-h-[38px] px-3.5 py-1.5 text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer ${viewMode === "gallery" ? "text-[#FAF6F0]" : "text-[#6B5344] hover:text-[#2C1E16]"}`,
+								children: [
+									viewMode === "gallery" && /* @__PURE__ */ import_jsx_runtime.jsx(motion.span, {
+										layoutId: "viewModeToggle",
+										transition: {
+											type: "spring",
+											stiffness: 460,
+											damping: 34
+										},
+										className: "absolute inset-0 rounded-xl bg-[#4E3629] shadow-xs",
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx(LayoutGrid, {
+										className: "w-3.5 h-3.5 relative z-10",
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "relative z-10",
+										children: "Gallery"
+									})
+								]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								"data-testid": "view-mode-sheet",
+								onClick: () => setViewMode("sheet"),
+								className: `relative min-h-[38px] px-3.5 py-1.5 text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer ${viewMode === "sheet" ? "text-[#FAF6F0]" : "text-[#6B5344] hover:text-[#2C1E16]"}`,
+								children: [
+									viewMode === "sheet" && /* @__PURE__ */ import_jsx_runtime.jsx(motion.span, {
+										layoutId: "viewModeToggle",
+										transition: {
+											type: "spring",
+											stiffness: 460,
+											damping: 34
+										},
+										className: "absolute inset-0 rounded-xl bg-[#4E3629] shadow-xs",
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx(Table2, {
+										className: "w-3.5 h-3.5 relative z-10",
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "relative z-10",
+										children: "Sheet"
+									})
+								]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs(motion.button, {
 							type: "button",
+							whileTap: { scale: .96 },
 							onClick: handleExportCsv,
-							className: "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1C1917] bg-white border border-[#E7DFD2] hover:bg-[#F3ECE1] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+							className: "min-h-[42px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#4E3629] bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E5D7C3] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, {
-								className: "w-3.5 h-3.5",
+								className: "w-3.5 h-3.5 text-[#8F6341]",
 								"aria-hidden": "true"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Export CSV" })]
-						})
+						})]
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex flex-wrap items-center gap-2",
+					className: "grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 pt-2.5 border-t border-[#F1E8DC]",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "relative flex-1 min-w-[180px] max-w-xs",
+							className: "col-span-2 sm:flex-1 sm:min-w-[200px] sm:max-w-xs relative",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, {
-								className: "w-4 h-4 text-[#8C8277] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none",
+								className: "w-4 h-4 text-[#9C7350] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none",
 								"aria-hidden": "true"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								type: "search",
 								value: searchQuery,
 								onChange: (e) => setSearchQuery(e.target.value),
-								placeholder: "Search brand, item, ID...",
+								placeholder: "Search brand, model, or ID...",
 								"aria-label": `Filter ${categoryMeta.label}`,
-								className: "w-full pl-9 pr-3 py-2 text-sm bg-white border border-[#E7DFD2] rounded-xl text-[#1C1917] placeholder:text-[#A89F91] focus:outline-none focus:border-[#8B5E34]"
+								className: "w-full min-h-[42px] pl-9 pr-3 py-2 text-sm bg-[#FAF6F0] focus:bg-[#FFFDF9] border border-[#E6DAC7] focus:border-[#B68B64] focus:ring-2 focus:ring-[#B68B64]/20 rounded-xl text-[#2C1E16] placeholder:text-[#A68E7A] focus:outline-none transition-all"
 							})]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("select", {
 							"aria-label": "Filter by brand",
 							value: brandFilter,
 							onChange: (e) => setBrandFilter(e.target.value),
-							className: "px-3 py-2 text-xs font-medium bg-white border border-[#E7DFD2] rounded-xl text-[#44403C] focus:outline-none focus:border-[#8B5E34] max-w-[175px]",
+							className: "min-h-[42px] px-3 py-2 text-xs font-semibold bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E6DAC7] rounded-xl text-[#4E3629] focus:outline-none focus:border-[#B68B64] w-full sm:w-auto sm:max-w-[185px]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("option", {
 								value: "all",
 								children: [
@@ -23141,7 +25019,7 @@ var SpreadsheetView = ({ activeCategory, products, onSelectCategory, onOpenQcVau
 							"aria-label": "Filter by seller",
 							value: sellerFilter,
 							onChange: (e) => setSellerFilter(e.target.value),
-							className: "px-3 py-2 text-xs font-medium bg-white border border-[#E7DFD2] rounded-xl text-[#44403C] focus:outline-none focus:border-[#8B5E34] max-w-[175px]",
+							className: "min-h-[42px] px-3 py-2 text-xs font-semibold bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E6DAC7] rounded-xl text-[#4E3629] focus:outline-none focus:border-[#B68B64] w-full sm:w-auto sm:max-w-[185px]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("option", {
 								value: "all",
 								children: "All Sellers"
@@ -23154,7 +25032,7 @@ var SpreadsheetView = ({ activeCategory, products, onSelectCategory, onOpenQcVau
 							"aria-label": "Filter by marketplace",
 							value: platformFilter,
 							onChange: (e) => setPlatformFilter(e.target.value),
-							className: "px-3 py-2 text-xs font-medium bg-white border border-[#E7DFD2] rounded-xl text-[#44403C] focus:outline-none focus:border-[#8B5E34]",
+							className: "min-h-[42px] px-3 py-2 text-xs font-semibold bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E6DAC7] rounded-xl text-[#4E3629] focus:outline-none focus:border-[#B68B64] w-full sm:w-auto",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
 									value: "all",
@@ -23173,387 +25051,402 @@ var SpreadsheetView = ({ activeCategory, products, onSelectCategory, onOpenQcVau
 									children: "1688"
 								})
 							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("select", {
+							"aria-label": "Sort products",
+							value: sortPreset,
+							onChange: (e) => applySortPreset(e.target.value),
+							className: "min-h-[42px] px-3 py-2 text-xs font-semibold bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E6DAC7] rounded-xl text-[#2C1E16] focus:outline-none focus:border-[#B68B64] w-full sm:w-auto",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: "trending",
+									children: "Sort: Best Sellers"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: "price-asc",
+									children: "Price: Low → High"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: "price-desc",
+									children: "Price: High → Low"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: "name-asc",
+									children: "Name: A → Z"
+								})
+							]
+						}),
+						hasActiveFilters && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: clearAllFilters,
+							className: "col-span-2 sm:col-span-1 min-h-[42px] inline-flex items-center justify-center gap-1 px-3 py-2 text-xs font-semibold text-[#9E3D2A] bg-[#FDF1EE] hover:bg-[#F9E2DC] rounded-xl transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(X, {
+								className: "w-3.5 h-3.5",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Reset" })]
 						})
 					]
 				})]
 			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "bg-white border border-[#E7DFD2] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(28,25,23,0.03)]",
-				children: rows.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "py-16 px-6 text-center",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "font-display text-xl font-semibold text-[#1C1917]",
-							children: ["No matching products in ", categoryMeta.label]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-sm text-[#57534E] mt-1",
-							children: hasActiveFilters ? "Try clearing your search, brand, or marketplace filter." : "Try switching to another category tab to browse more finds."
-						}),
-						hasActiveFilters && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "mt-5 flex items-center justify-center",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-								type: "button",
-								onClick: () => {
-									setSearchQuery("");
-									setPlatformFilter("all");
-									setBrandFilter("all");
-									setSellerFilter("all");
-								},
-								className: "px-4 py-2 text-xs font-semibold text-[#FAF7F2] bg-[#1C1917] hover:bg-[#3A342E] rounded-xl cursor-pointer",
-								children: "Clear Filters"
-							})
+			rows.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "bg-[#FFFDF9] border border-[#E8DEC9] rounded-[26px] py-16 px-6 text-center space-y-3",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+						className: "font-display text-3xl font-semibold text-[#2C1E16]",
+						children: ["No items found in ", categoryMeta.label]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-sm text-[#6B5344]",
+						children: hasActiveFilters ? "Try clearing your search, brand, or seller filter." : "Try switching categories to browse more pieces."
+					}),
+					hasActiveFilters && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "pt-2",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: clearAllFilters,
+							className: "min-h-[44px] px-5 py-2.5 text-xs font-semibold text-[#FAF6F0] bg-[#4E3629] hover:bg-[#8F6341] rounded-xl transition-colors cursor-pointer",
+							children: "Clear filters"
 						})
-					]
-				}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "overflow-x-auto",
-					children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
-						"data-testid": "spreadsheet-table",
-						className: "w-full text-left border-collapse min-w-[920px]",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
-							className: "bg-[#F8F4EC] border-b border-[#E7DFD2] text-xs font-semibold text-[#57534E]",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-									scope: "col",
-									className: "py-3 pl-4 pr-2 w-10 font-mono border-r border-[#EFE8DC]",
-									children: "#"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-									scope: "col",
-									className: "py-3 px-3 border-r border-[#EFE8DC] min-w-[220px]",
-									children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => toggleSort("name"),
-										className: "inline-flex items-center gap-1 hover:text-[#1C1917] cursor-pointer",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Product" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpDown, {
-											className: "w-3 h-3 text-[#8C8277]",
-											"aria-hidden": "true"
-										})]
-									})
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-									scope: "col",
-									className: "py-3 px-2.5 border-r border-[#EFE8DC] w-20 text-center",
-									children: "Photo"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-									scope: "col",
-									className: "py-3 px-3 border-r border-[#EFE8DC] w-[170px]",
-									children: "USFANS Link"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-									scope: "col",
-									className: "py-3 px-3 border-r border-[#EFE8DC] w-[155px]",
-									children: "Weidian / Taobao"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-									scope: "col",
-									className: "py-3 px-3 border-r border-[#EFE8DC] w-[150px]",
-									children: "QC Photos"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-									scope: "col",
-									className: "py-3 pl-3 pr-4 text-right w-28",
-									children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => toggleSort("price"),
-										className: "inline-flex items-center gap-1 hover:text-[#1C1917] ml-auto cursor-pointer",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Price" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpDown, {
-											className: "w-3 h-3 text-[#8C8277]",
-											"aria-hidden": "true"
-										})]
-									})
-								})
-							]
-						}) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
-							className: "divide-y divide-[#F0E9DD] text-sm",
-							children: paginated.slice.map((item, idx) => {
-								const rowNumber = paginated.startIndex + idx + 1;
-								return /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
-									"data-testid": "spreadsheet-row",
-									className: "bg-white transition-colors hover:bg-[#FCF9F4]",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-											className: "py-2.5 pl-4 pr-2 font-mono text-xs text-[#8C8277] tabular-nums border-r border-[#F2EAE0]",
-											children: rowNumber
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-											className: "py-2.5 px-3 border-r border-[#F2EAE0]",
-											children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "font-medium text-[#1C1917] leading-snug",
-												children: item.name
-											})
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-											className: "py-2 px-2.5 border-r border-[#F2EAE0] text-center",
-											children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "flex justify-center",
-												children: /* @__PURE__ */ import_jsx_runtime.jsx(ProductThumbnail, {
-													src: item.imageUrl,
-													alt: item.name,
-													size: "sm",
-													onClick: () => setPreviewItem(item)
-												})
-											})
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-											className: "py-2.5 px-3 border-r border-[#F2EAE0] font-mono text-xs",
-											children: /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-												href: item.usfansUrl,
-												target: "_blank",
-												rel: "noopener noreferrer",
-												className: "inline-flex items-center gap-1 text-[#1C1917] hover:text-[#8B5E34] hover:underline truncate max-w-[165px]",
-												title: item.usfansUrl,
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "truncate",
-													children: formatShortUrl(item.usfansUrl)
-												}), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
-													className: "w-3 h-3 shrink-0 text-[#A89F91]",
-													"aria-hidden": "true"
-												})]
-											})
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-											className: "py-2.5 px-3 border-r border-[#F2EAE0] font-mono text-xs",
-											children: item.referenceUrl ? /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-												href: item.referenceUrl,
-												target: "_blank",
-												rel: "noopener noreferrer",
-												className: "inline-flex items-center gap-1 text-[#57534E] hover:text-[#1C1917] hover:underline truncate max-w-[150px]",
-												title: item.referenceUrl,
-												children: [
-													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "font-sans font-semibold text-[#6B6258]",
-														children: formatPlatformLabel(item.platform)
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "truncate text-[#78716C]",
-														children: item.itemId ? `#${item.itemId.slice(-6)}` : formatShortUrl(item.referenceUrl)
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
-														className: "w-3 h-3 shrink-0 text-[#A89F91]",
-														"aria-hidden": "true"
-													})
-												]
-											}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "text-[#A89F91]",
-												children: "—"
-											})
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-											className: "py-2.5 px-3 border-r border-[#F2EAE0] text-xs whitespace-nowrap",
-											children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex flex-col items-start gap-1",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-													type: "button",
-													onClick: () => onOpenQcVault(item),
-													"data-testid": "open-qc-vault-btn",
-													className: "inline-flex items-center gap-1.5 font-semibold text-[#2F5D46] hover:text-[#1D3E2E] hover:underline cursor-pointer",
-													title: `Open QC photos for ${item.name}`,
-													children: [
-														/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
-															className: "w-3.5 h-3.5 shrink-0",
-															"aria-hidden": "true"
-														}),
-														/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Open QC" }),
-														/* @__PURE__ */ import_jsx_runtime.jsx(FolderOpen, {
-															className: "w-3 h-3 shrink-0 opacity-75",
-															"aria-hidden": "true"
-														})
-													]
-												}), item.yupooUrl && /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-													href: item.yupooUrl,
-													target: "_blank",
-													rel: "noopener noreferrer",
-													className: "inline-flex items-center gap-1 text-[11px] font-medium text-[#78716C] hover:text-[#1C1917] hover:underline",
-													children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item.sourceSite === "AAAAJersey" ? "Yupoo (pw: aaaajersey)" : "Yupoo Album" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
-														className: "w-2.5 h-2.5 shrink-0",
-														"aria-hidden": "true"
-													})]
-												})]
-											})
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-											className: "py-2.5 pl-3 pr-4 text-right font-mono text-sm font-medium text-[#1C1917] tabular-nums",
-											children: formatCurrency(item.price)
-										})
-									]
-								}, item.id);
-							})
-						})]
 					})
-				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "px-4 py-3 border-t border-[#E7DFD2] bg-[#F8F4EC]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#57534E]",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-						className: "font-mono tabular-nums",
-						children: [
-							"Showing ",
-							(paginated.startIndex + 1).toLocaleString(),
-							"–",
-							paginated.endIndex.toLocaleString(),
-							" of ",
-							rows.length.toLocaleString(),
-							" products"
-						]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-2",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								disabled: paginated.page <= 1,
-								onClick: () => setPage((p) => Math.max(1, p - 1)),
-								className: "inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-[#E7DFD2] rounded-lg text-[#1C1917] hover:bg-[#F3ECE1] disabled:opacity-40 cursor-pointer",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ChevronLeft, {
-									className: "w-3.5 h-3.5",
-									"aria-hidden": "true"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Previous" })]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "font-mono tabular-nums px-2 text-[#1C1917]",
-								children: [
-									"Page ",
-									paginated.page,
-									" / ",
-									paginated.totalPages
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								disabled: paginated.page >= paginated.totalPages,
-								onClick: () => setPage((p) => Math.min(paginated.totalPages, p + 1)),
-								className: "inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-[#E7DFD2] rounded-lg text-[#1C1917] hover:bg-[#F3ECE1] disabled:opacity-40 cursor-pointer",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Next" }), /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, {
-									className: "w-3.5 h-3.5",
-									"aria-hidden": "true"
-								})]
-							})
-						]
-					})]
-				})] })
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx(AnimatePresence, { children: previewItem && /* @__PURE__ */ import_jsx_runtime.jsx(motion.div, {
-				initial: { opacity: 0 },
-				animate: { opacity: 1 },
-				exit: { opacity: 0 },
-				transition: { duration: .18 },
-				className: "fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/55 backdrop-blur-xs p-4",
-				role: "dialog",
-				"aria-modal": "true",
-				"aria-labelledby": "preview-photo-title",
-				onClick: () => setPreviewItem(null),
-				children: /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
+				]
+			}) : /* @__PURE__ */ import_jsx_runtime.jsx(AnimatePresence, {
+				mode: "wait",
+				initial: false,
+				children: viewMode === "gallery" ? /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
 					initial: {
 						opacity: 0,
-						scale: .94,
-						y: 12
+						y: 8
 					},
 					animate: {
 						opacity: 1,
-						scale: 1,
 						y: 0
 					},
 					exit: {
 						opacity: 0,
-						scale: .95,
-						y: 8
+						y: -6
 					},
 					transition: {
-						type: "spring",
-						stiffness: 400,
-						damping: 32
+						duration: .2,
+						ease: VIEW_EASE$1
 					},
-					className: "bg-white border border-[#E7DFD2] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl",
-					onClick: (e) => e.stopPropagation(),
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "px-5 py-3.5 border-b border-[#E7DFD2] bg-[#FAF7F2] flex items-center justify-between gap-3",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "min-w-0",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-									id: "preview-photo-title",
-									className: "font-display text-base font-bold text-[#1C1917] truncate",
-									children: previewItem.name
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs font-mono text-[#6B6258] mt-0.5",
-									children: formatCurrency(previewItem.price)
-								})]
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-								type: "button",
-								onClick: () => setPreviewItem(null),
-								"aria-label": "Close photo preview",
-								className: "p-1.5 text-[#78716C] hover:text-[#1C1917] rounded-md cursor-pointer",
-								children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-4 h-4" })
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "bg-white p-6 flex items-center justify-center max-h-[60vh]",
-							children: previewItem.imageUrl ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-								src: previewItem.imageUrl,
-								alt: previewItem.name,
-								referrerPolicy: "no-referrer",
-								className: "max-h-[50vh] w-auto object-contain rounded-lg"
-							}) : /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-sm text-[#6B6258] py-10",
-								children: "No product image attached yet."
-							})
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "px-5 py-3.5 bg-[#FAF7F2] border-t border-[#E7DFD2] flex flex-wrap items-center justify-between gap-3 text-xs",
-							children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-wrap items-center gap-3",
+					className: "space-y-6",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						"data-testid": "gallery-grid",
+						className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5",
+						children: paginated.slice.map((item, idx) => /* @__PURE__ */ import_jsx_runtime.jsx(ProductCard, {
+							item,
+							index: idx,
+							onQuickView,
+							onOpenQcVault,
+							onSelectCategory
+						}, item.id))
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "bg-[#FFFDF9] border border-[#E8DEC9] rounded-2xl px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#6B5344]",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "font-mono tabular-nums",
+							children: [
+								"Showing ",
+								(paginated.startIndex + 1).toLocaleString(),
+								"–",
+								paginated.endIndex.toLocaleString(),
+								" of ",
+								rows.length.toLocaleString(),
+								" items"
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between sm:justify-end gap-2",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									disabled: paginated.page <= 1,
+									onClick: () => handlePageChange(Math.max(1, paginated.page - 1)),
+									className: "min-h-[42px] inline-flex items-center gap-1 px-3.5 py-2 bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E5D7C3] rounded-xl font-semibold text-[#2C1E16] disabled:opacity-40 cursor-pointer",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(ChevronLeft, {
+										className: "w-3.5 h-3.5",
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Previous" })]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "font-mono font-semibold tabular-nums px-2.5 text-[#2C1E16]",
+									children: [
+										paginated.page,
+										" / ",
+										paginated.totalPages
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									disabled: paginated.page >= paginated.totalPages,
+									onClick: () => handlePageChange(Math.min(paginated.totalPages, paginated.page + 1)),
+									className: "min-h-[42px] inline-flex items-center gap-1 px-3.5 py-2 bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E5D7C3] rounded-xl font-semibold text-[#2C1E16] disabled:opacity-40 cursor-pointer",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Next" }), /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, {
+										className: "w-3.5 h-3.5",
+										"aria-hidden": "true"
+									})]
+								})
+							]
+						})]
+					})]
+				}, `gallery-${activeCategory}-${paginated.page}-${sortPreset}`) : /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
+					initial: {
+						opacity: 0,
+						y: 8
+					},
+					animate: {
+						opacity: 1,
+						y: 0
+					},
+					exit: {
+						opacity: 0,
+						y: -6
+					},
+					transition: {
+						duration: .2,
+						ease: VIEW_EASE$1
+					},
+					className: "bg-[#FFFDF9] border border-[#E8DEC9] rounded-[26px] overflow-hidden shadow-[0_6px_24px_rgba(44,30,22,0.03)]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "overflow-x-auto",
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
+							"data-testid": "spreadsheet-table",
+							className: "w-full text-left border-collapse min-w-[920px]",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+								className: "bg-[#F6EFE6] border-b border-[#E8DEC9] text-xs font-semibold text-[#6B5344]",
 								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-										href: previewItem.usfansUrl,
-										target: "_blank",
-										rel: "noopener noreferrer",
-										className: "inline-flex items-center gap-1 font-semibold text-[#1C1917] hover:text-[#8B5E34] hover:underline",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Open on USFANS" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
-											className: "w-3.5 h-3.5",
-											"aria-hidden": "true"
-										})]
+									/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+										scope: "col",
+										className: "py-3.5 pl-4 pr-2 w-10 font-mono border-r border-[#EAE0D2]",
+										children: "#"
 									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => {
-											const target = previewItem;
-											setPreviewItem(null);
-											onOpenQcVault(target);
-										},
-										className: "inline-flex items-center gap-1.5 font-semibold text-[#2F5D46] hover:text-[#1D3E2E] hover:underline cursor-pointer",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
-												className: "w-3.5 h-3.5",
+									/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+										scope: "col",
+										className: "py-3.5 px-3 border-r border-[#EAE0D2] min-w-[230px]",
+										children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => toggleTableSort("name"),
+											className: "inline-flex items-center gap-1 hover:text-[#2C1E16] cursor-pointer",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Product" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpDown, {
+												className: "w-3 h-3 text-[#A68E7A]",
 												"aria-hidden": "true"
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Open QC Photos" }),
-											/* @__PURE__ */ import_jsx_runtime.jsx(FolderOpen, {
-												className: "w-3.5 h-3.5",
-												"aria-hidden": "true"
-											})
-										]
+											})]
+										})
 									}),
-									previewItem.yupooUrl && /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-										href: previewItem.yupooUrl,
-										target: "_blank",
-										rel: "noopener noreferrer",
-										className: "inline-flex items-center gap-1 font-medium text-[#57534E] hover:text-[#1C1917] hover:underline",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: previewItem.sourceSite === "AAAAJersey" ? "Yupoo (pw: aaaajersey)" : "Yupoo Album" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
-											className: "w-3.5 h-3.5",
-											"aria-hidden": "true"
-										})]
+									/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+										scope: "col",
+										className: "py-3.5 px-2.5 border-r border-[#EAE0D2] w-20 text-center",
+										children: "Photo"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+										scope: "col",
+										className: "py-3.5 px-3 border-r border-[#EAE0D2] w-[170px]",
+										children: "USFANS Link"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+										scope: "col",
+										className: "py-3.5 px-3 border-r border-[#EAE0D2] w-[155px]",
+										children: "Weidian / Taobao"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+										scope: "col",
+										className: "py-3.5 px-3 border-r border-[#EAE0D2] w-[150px]",
+										children: "QC Photos"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+										scope: "col",
+										className: "py-3.5 pl-3 pr-4 text-right w-28",
+										children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => toggleTableSort("price"),
+											className: "inline-flex items-center gap-1 hover:text-[#2C1E16] ml-auto cursor-pointer",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Price" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpDown, {
+												className: "w-3 h-3 text-[#A68E7A]",
+												"aria-hidden": "true"
+											})]
+										})
 									})
 								]
-							})
+							}) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
+								className: "divide-y divide-[#F1E8DC] text-sm",
+								children: paginated.slice.map((item, idx) => {
+									const rowNumber = paginated.startIndex + idx + 1;
+									return /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+										"data-testid": "spreadsheet-row",
+										className: "bg-[#FFFDF9] transition-colors hover:bg-[#FAF4EC]",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2.5 pl-4 pr-2 font-mono text-xs text-[#A68E7A] tabular-nums border-r border-[#F1E8DC]",
+												children: rowNumber
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2.5 px-3 border-r border-[#F1E8DC]",
+												children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+													type: "button",
+													onClick: () => onQuickView(item),
+													className: "text-left group/row cursor-pointer",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+														className: "text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#8F6341]",
+														children: item.brand
+													}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+														className: "font-semibold text-[#2C1E16] group-hover/row:text-[#8F6341] transition-colors leading-snug",
+														children: item.name
+													})]
+												})
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-2.5 border-r border-[#F1E8DC] text-center",
+												children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+													className: "flex justify-center",
+													children: /* @__PURE__ */ import_jsx_runtime.jsx(ProductThumbnail, {
+														src: item.imageUrl,
+														alt: item.name,
+														size: "sm",
+														onClick: () => onQuickView(item)
+													})
+												})
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2.5 px-3 border-r border-[#F1E8DC] font-mono text-xs",
+												children: /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+													href: item.usfansUrl,
+													target: "_blank",
+													rel: "noopener noreferrer",
+													className: "inline-flex items-center gap-1 font-semibold text-[#4E3629] hover:text-[#8F6341] hover:underline truncate max-w-[165px]",
+													title: item.usfansUrl,
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														className: "truncate",
+														children: formatShortUrl(item.usfansUrl)
+													}), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
+														className: "w-3 h-3 shrink-0 text-[#B68B64]",
+														"aria-hidden": "true"
+													})]
+												})
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2.5 px-3 border-r border-[#F1E8DC] font-mono text-xs",
+												children: item.referenceUrl ? /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+													href: item.referenceUrl,
+													target: "_blank",
+													rel: "noopener noreferrer",
+													className: "inline-flex items-center gap-1 text-[#6B5344] hover:text-[#2C1E16] hover:underline truncate max-w-[150px]",
+													title: item.referenceUrl,
+													children: [
+														/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+															className: "font-sans font-semibold text-[#4E3629]",
+															children: formatPlatformLabel(item.platform)
+														}),
+														/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+															className: "truncate text-[#8E7666]",
+															children: item.itemId ? `#${item.itemId.slice(-6)}` : formatShortUrl(item.referenceUrl)
+														}),
+														/* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
+															className: "w-3 h-3 shrink-0 text-[#B68B64]",
+															"aria-hidden": "true"
+														})
+													]
+												}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "text-[#A68E7A]",
+													children: "—"
+												})
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2.5 px-3 border-r border-[#F1E8DC] text-xs whitespace-nowrap",
+												children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+													className: "flex flex-col items-start gap-1",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+														type: "button",
+														onClick: () => onOpenQcVault(item),
+														"data-testid": "open-qc-vault-btn",
+														className: "inline-flex items-center gap-1.5 font-semibold text-[#2D5A43] hover:text-[#234835] hover:underline cursor-pointer",
+														title: `Open QC photos for ${item.name}`,
+														children: [
+															/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
+																className: "w-3.5 h-3.5 shrink-0",
+																"aria-hidden": "true"
+															}),
+															/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Open QC" }),
+															/* @__PURE__ */ import_jsx_runtime.jsx(FolderOpen, {
+																className: "w-3 h-3 shrink-0 opacity-75",
+																"aria-hidden": "true"
+															})
+														]
+													}), item.yupooUrl && /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+														href: item.yupooUrl,
+														target: "_blank",
+														rel: "noopener noreferrer",
+														className: "inline-flex items-center gap-1 text-[11px] font-medium text-[#8E7666] hover:text-[#2C1E16] hover:underline",
+														children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item.sourceSite === "AAAAJersey" ? "Yupoo (pw: aaaajersey)" : "Yupoo Album" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
+															className: "w-2.5 h-2.5 shrink-0",
+															"aria-hidden": "true"
+														})]
+													})]
+												})
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2.5 pl-3 pr-4 text-right font-mono text-sm font-semibold text-[#2C1E16] tabular-nums",
+												children: formatCurrency(item.price)
+											})
+										]
+									}, item.id);
+								})
+							})]
 						})
-					]
-				})
-			}) })
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "px-5 py-3.5 border-t border-[#E8DEC9] bg-[#FAF6F0] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6B5344]",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "font-mono tabular-nums",
+							children: [
+								"Showing ",
+								(paginated.startIndex + 1).toLocaleString(),
+								"–",
+								paginated.endIndex.toLocaleString(),
+								" of ",
+								rows.length.toLocaleString(),
+								" items"
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									disabled: paginated.page <= 1,
+									onClick: () => handlePageChange(Math.max(1, paginated.page - 1)),
+									className: "min-h-[40px] inline-flex items-center gap-1 px-3 py-1.5 bg-[#FFFDF9] border border-[#E5D7C3] rounded-xl font-semibold text-[#2C1E16] hover:bg-[#F2E9DD] disabled:opacity-40 cursor-pointer",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(ChevronLeft, {
+										className: "w-3.5 h-3.5",
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Previous" })]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "font-mono font-semibold tabular-nums px-2 text-[#2C1E16]",
+									children: [
+										paginated.page,
+										" / ",
+										paginated.totalPages
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									disabled: paginated.page >= paginated.totalPages,
+									onClick: () => handlePageChange(Math.min(paginated.totalPages, paginated.page + 1)),
+									className: "min-h-[40px] inline-flex items-center gap-1 px-3 py-1.5 bg-[#FFFDF9] border border-[#E5D7C3] rounded-xl font-semibold text-[#2C1E16] hover:bg-[#F2E9DD] disabled:opacity-40 cursor-pointer",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Next" }), /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, {
+										className: "w-3.5 h-3.5",
+										"aria-hidden": "true"
+									})]
+								})
+							]
+						})]
+					})]
+				}, `sheet-${activeCategory}-${paginated.page}-${sortPreset}`)
+			})
 		]
 	});
 };
 // src/components/DictionaryView.tsx
-var PAGE_SIZE$1 = 60;
-var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
+var PAGE_SIZE_SHEET$1 = 60;
+var PAGE_SIZE_GALLERY$1 = 36;
+var DictionaryView = ({ products, onSelectCategoryTab, onQuickView, onOpenQcVault }) => {
+	const [viewMode, setViewMode] = import_react$1.useState("gallery");
 	const [mode, setMode] = import_react$1.useState("brand");
 	const [selectedLetter, setSelectedLetter] = import_react$1.useState("ALL");
 	const [categoryFilter, setCategoryFilter] = import_react$1.useState("all");
@@ -23567,7 +25460,8 @@ var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
 		selectedLetter,
 		categoryFilter,
 		searchQuery,
-		direction
+		direction,
+		viewMode
 	]);
 	const dictionary = import_react$1.useMemo(() => buildAlphabeticalDictionary(products, {
 		mode,
@@ -23583,57 +25477,96 @@ var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
 		searchQuery,
 		direction
 	]);
-	const paginated = import_react$1.useMemo(() => paginateItems(dictionary.items, page, PAGE_SIZE$1), [dictionary.items, page]);
+	const pageSize = viewMode === "gallery" ? PAGE_SIZE_GALLERY$1 : PAGE_SIZE_SHEET$1;
+	const paginated = import_react$1.useMemo(() => paginateItems(dictionary.items, page, pageSize), [
+		dictionary.items,
+		page,
+		pageSize
+	]);
+	const handlePageChange = (nextPage) => {
+		setPage(nextPage);
+		if (typeof window !== "undefined") window.scrollTo({
+			top: 0,
+			behavior: "smooth"
+		});
+	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "space-y-5",
+		className: "space-y-6",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "bg-white border border-[#E7DFD2] rounded-2xl p-5 sm:p-6 space-y-4",
+			className: "bg-[#FFFDF9] border border-[#E8DEC9] rounded-[26px] p-5 sm:p-6 shadow-[0_4px_20px_rgba(44,30,22,0.03)] space-y-4",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs font-mono uppercase tracking-[0.16em] text-[#8B5E34]",
+							className: "text-xs font-mono uppercase tracking-[0.14em] text-[#9C7350]",
 							children: "Alphabetical Catalog"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-							className: "font-display text-3xl font-semibold text-[#1C1917] tracking-tight mt-0.5",
-							children: "A–Z Brand & Product Dictionary"
+							className: "font-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] tracking-tight mt-0.5",
+							children: "A–Z Brand & Product Index"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "text-xs text-[#57534E] mt-1",
+							className: "text-xs sm:text-sm text-[#6B5344] mt-1",
 							children: [
-								dictionary.items.length.toLocaleString(),
-								" entries sorted alphabetically by",
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "font-mono font-semibold text-[#2C1E16]",
+									children: dictionary.items.length.toLocaleString()
+								}),
 								" ",
-								mode === "brand" ? "brand name" : "product title",
+								"entries sorted by ",
+								mode === "brand" ? "brand" : "product name",
 								"."
 							]
 						})
 					] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex flex-wrap items-center gap-2 shrink-0",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "inline-flex rounded-xl border border-[#E7DFD2] bg-[#FAF7F2] p-0.5 text-xs",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "inline-flex rounded-xl border border-[#E6DAC7] bg-[#F4EDE3] p-0.5 text-xs",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setMode("brand"),
+									className: `min-h-[38px] px-3 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${mode === "brand" ? "bg-[#4E3629] text-[#FAF6F0]" : "text-[#6B5344] hover:text-[#2C1E16]"}`,
+									children: "By Brand"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setMode("name"),
+									className: `min-h-[38px] px-3 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${mode === "name" ? "bg-[#4E3629] text-[#FAF6F0]" : "text-[#6B5344] hover:text-[#2C1E16]"}`,
+									children: "By Product"
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "inline-flex rounded-xl border border-[#E6DAC7] bg-[#F4EDE3] p-0.5 text-xs",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => setViewMode("gallery"),
+									className: `min-h-[38px] px-2.5 py-1.5 rounded-lg font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${viewMode === "gallery" ? "bg-[#4E3629] text-[#FAF6F0]" : "text-[#6B5344] hover:text-[#2C1E16]"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(LayoutGrid, {
+										className: "w-3.5 h-3.5",
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Gallery" })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => setViewMode("sheet"),
+									className: `min-h-[38px] px-2.5 py-1.5 rounded-lg font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${viewMode === "sheet" ? "bg-[#4E3629] text-[#FAF6F0]" : "text-[#6B5344] hover:text-[#2C1E16]"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Table2, {
+										className: "w-3.5 h-3.5",
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Sheet" })]
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs(motion.button, {
 								type: "button",
-								onClick: () => setMode("brand"),
-								className: `px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${mode === "brand" ? "bg-[#1C1917] text-[#FAF7F2]" : "text-[#57534E] hover:text-[#1C1917]"}`,
-								children: "By Brand"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-								type: "button",
-								onClick: () => setMode("name"),
-								className: `px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${mode === "name" ? "bg-[#1C1917] text-[#FAF7F2]" : "text-[#57534E] hover:text-[#1C1917]"}`,
-								children: "By Product"
-							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: () => setDirection((d) => d === "asc" ? "desc" : "asc"),
-							className: "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1C1917] bg-white border border-[#E7DFD2] hover:bg-[#F3ECE1] rounded-xl cursor-pointer",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpDown, {
-								className: "w-3.5 h-3.5 text-[#8B5E34]",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: direction === "asc" ? "A → Z" : "Z → A" })]
-						})]
+								whileTap: { scale: .96 },
+								onClick: () => setDirection((d) => d === "asc" ? "desc" : "asc"),
+								className: "min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#4E3629] bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E5D7C3] rounded-xl cursor-pointer",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpDown, {
+									className: "w-3.5 h-3.5 text-[#8F6341]",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: direction === "asc" ? "A → Z" : "Z → A" })]
+							})
+						]
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -23641,21 +25574,21 @@ var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "relative flex-1 min-w-[200px] max-w-sm",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, {
-							className: "w-4 h-4 text-[#8C8277] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none",
+							className: "w-4 h-4 text-[#9C7350] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none",
 							"aria-hidden": "true"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 							type: "search",
 							value: searchQuery,
 							onChange: (e) => setSearchQuery(e.target.value),
-							placeholder: "Filter dictionary by brand, item, or ID...",
+							placeholder: "Filter by brand, item, or ID...",
 							"aria-label": "Filter alphabetical dictionary",
-							className: "w-full pl-9 pr-3 py-2 text-sm bg-[#FAF7F2] border border-[#E7DFD2] rounded-xl text-[#1C1917] placeholder:text-[#A89F91] focus:bg-white focus:outline-none focus:border-[#8B5E34]"
+							className: "w-full min-h-[42px] pl-9 pr-3 py-2 text-sm bg-[#FAF6F0] focus:bg-[#FFFDF9] border border-[#E6DAC7] focus:border-[#B68B64] focus:ring-2 focus:ring-[#B68B64]/20 rounded-xl text-[#2C1E16] placeholder:text-[#A68E7A] focus:outline-none transition-all"
 						})]
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
 						"aria-label": "Filter dictionary by category",
 						value: categoryFilter,
 						onChange: (e) => setCategoryFilter(e.target.value),
-						className: "px-3 py-2 text-xs font-medium bg-white border border-[#E7DFD2] rounded-xl text-[#44403C] focus:outline-none focus:border-[#8B5E34]",
+						className: "min-h-[42px] px-3 py-2 text-xs font-semibold bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E6DAC7] rounded-xl text-[#4E3629] focus:outline-none focus:border-[#B68B64]",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("option", {
 							value: "all",
 							children: "All Categories"
@@ -23667,11 +25600,11 @@ var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("nav", {
 					"aria-label": "Alphabetical letter filter",
-					className: "flex flex-wrap items-center gap-1 pt-2 border-t border-[#F2EAE0]",
+					className: "flex flex-wrap items-center gap-1.5 pt-3 border-t border-[#F1E8DC]",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						onClick: () => setSelectedLetter("ALL"),
-						className: `px-2.5 py-1 text-xs font-mono rounded-lg border transition-colors cursor-pointer ${selectedLetter === "ALL" ? "bg-[#1C1917] text-[#FAF7F2] border-[#1C1917] font-semibold" : "bg-[#FAF7F2] text-[#57534E] border-[#E7DFD2] hover:bg-[#F3ECE1]"}`,
+						className: `min-h-[34px] px-3 py-1 text-xs font-mono rounded-lg border transition-colors cursor-pointer ${selectedLetter === "ALL" ? "bg-[#4E3629] text-[#FAF6F0] border-[#4E3629] font-semibold shadow-2xs" : "bg-[#FAF6F0] text-[#6B5344] border-[#E6DAC7] hover:bg-[#F2E9DD] font-medium"}`,
 						children: [
 							"ALL (",
 							dictionary.totalMatchingBeforeLetter.toLocaleString(),
@@ -23685,92 +25618,155 @@ var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
 							disabled: count === 0,
 							onClick: () => setSelectedLetter(letter),
 							title: `${letter}: ${count} items`,
-							className: `w-8 h-7 text-xs font-mono rounded-lg border transition-colors ${active ? "bg-[#1C1917] text-[#FAF7F2] border-[#1C1917] font-semibold cursor-pointer" : count > 0 ? "bg-white text-[#1C1917] border-[#E7DFD2] hover:bg-[#F3ECE1] cursor-pointer" : "bg-[#FAF7F2] text-[#C9B9A3] border-[#F0E9DD] cursor-not-allowed"}`,
+							className: `min-w-[34px] h-[34px] text-xs font-mono rounded-lg border transition-colors ${active ? "bg-[#8F6341] text-[#FFFDF9] border-[#8F6341] font-semibold cursor-pointer shadow-2xs" : count > 0 ? "bg-[#FFFDF9] text-[#2C1E16] border-[#E6DAC7] hover:border-[#B68B64] hover:text-[#8F6341] font-medium cursor-pointer" : "bg-[#FAF6F0] text-[#D3C1AD] border-[#F1E8DC] cursor-not-allowed"}`,
 							children: letter
 						}, letter);
 					})]
 				})
 			]
-		}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-			className: "bg-white border border-[#E7DFD2] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(28,25,23,0.03)]",
-			children: dictionary.items.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "py-14 px-6 text-center",
+		}), dictionary.items.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "bg-[#FFFDF9] border border-[#E8DEC9] rounded-[26px] py-14 px-6 text-center",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+				className: "font-display text-3xl font-semibold text-[#2C1E16]",
+				children: [
+					"No items under “",
+					selectedLetter,
+					"”"
+				]
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+				type: "button",
+				onClick: () => {
+					setSelectedLetter("ALL");
+					setSearchQuery("");
+					setCategoryFilter("all");
+				},
+				className: "mt-4 min-h-[44px] px-5 py-2.5 text-xs font-semibold text-[#FAF6F0] bg-[#4E3629] hover:bg-[#8F6341] rounded-xl transition-colors cursor-pointer",
+				children: "Reset filters"
+			})]
+		}) : viewMode === "gallery" ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "space-y-6",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5",
+				children: paginated.slice.map((item, idx) => /* @__PURE__ */ import_jsx_runtime.jsx(ProductCard, {
+					item,
+					index: idx,
+					showCategory: true,
+					onQuickView,
+					onOpenQcVault,
+					onSelectCategory: onSelectCategoryTab
+				}, item.id))
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "bg-[#FFFDF9] border border-[#E8DEC9] rounded-2xl px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6B5344]",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-					className: "font-display text-xl font-semibold text-[#1C1917]",
+					className: "font-mono tabular-nums",
 					children: [
-						"No items under letter “",
-						selectedLetter,
-						"”"
+						"Showing ",
+						(paginated.startIndex + 1).toLocaleString(),
+						"–",
+						paginated.endIndex.toLocaleString(),
+						" of ",
+						dictionary.items.length.toLocaleString(),
+						" ",
+						"entries"
 					]
-				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-					type: "button",
-					onClick: () => {
-						setSelectedLetter("ALL");
-						setSearchQuery("");
-						setCategoryFilter("all");
-					},
-					className: "mt-4 px-4 py-2 text-xs font-semibold text-[#FAF7F2] bg-[#1C1917] hover:bg-[#3A342E] rounded-xl cursor-pointer",
-					children: "Reset Dictionary Filters"
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center justify-between sm:justify-end gap-2",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							disabled: paginated.page <= 1,
+							onClick: () => handlePageChange(Math.max(1, paginated.page - 1)),
+							className: "min-h-[42px] inline-flex items-center gap-1 px-3.5 py-1.5 bg-[#FAF6F0] border border-[#E5D7C3] rounded-xl font-semibold text-[#2C1E16] hover:bg-[#F2E9DD] disabled:opacity-40 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ChevronLeft, {
+								className: "w-3.5 h-3.5",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Previous" })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "font-mono font-semibold tabular-nums px-2 text-[#2C1E16]",
+							children: [
+								paginated.page,
+								" / ",
+								paginated.totalPages
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							disabled: paginated.page >= paginated.totalPages,
+							onClick: () => handlePageChange(Math.min(paginated.totalPages, paginated.page + 1)),
+							className: "min-h-[42px] inline-flex items-center gap-1 px-3.5 py-1.5 bg-[#FAF6F0] border border-[#E5D7C3] rounded-xl font-semibold text-[#2C1E16] hover:bg-[#F2E9DD] disabled:opacity-40 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Next" }), /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, {
+								className: "w-3.5 h-3.5",
+								"aria-hidden": "true"
+							})]
+						})
+					]
 				})]
-			}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			})]
+		}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "bg-[#FFFDF9] border border-[#E8DEC9] rounded-[26px] overflow-hidden shadow-[0_6px_24px_rgba(44,30,22,0.03)]",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "overflow-x-auto",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
 					className: "w-full text-left border-collapse min-w-[820px]",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
-						className: "bg-[#F8F4EC] border-b border-[#E7DFD2] text-xs font-semibold text-[#57534E]",
+						className: "bg-[#F6EFE6] border-b border-[#E8DEC9] text-xs font-semibold text-[#6B5344]",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("th", {
 								scope: "col",
-								className: "py-3 pl-4 pr-3 w-16",
+								className: "py-3.5 pl-4 pr-3 w-16",
 								children: "Photo"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("th", {
 								scope: "col",
-								className: "py-3 px-3",
+								className: "py-3.5 px-3",
 								children: "Brand"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("th", {
 								scope: "col",
-								className: "py-3 px-3",
+								className: "py-3.5 px-3",
 								children: "Product Name"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("th", {
 								scope: "col",
-								className: "py-3 px-3",
-								children: "Sheet"
+								className: "py-3.5 px-3",
+								children: "Category"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("th", {
 								scope: "col",
-								className: "py-3 px-3",
+								className: "py-3.5 px-3",
 								children: "Links & QC"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("th", {
 								scope: "col",
-								className: "py-3 pl-3 pr-4 text-right",
+								className: "py-3.5 pl-3 pr-4 text-right",
 								children: "Price"
 							})
 						]
 					}) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
-						className: "divide-y divide-[#F0E9DD] text-sm",
+						className: "divide-y divide-[#F1E8DC] text-sm",
 						children: paginated.slice.map((item) => /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
-							className: "bg-white hover:bg-[#FCF9F4] transition-colors",
+							className: "bg-[#FFFDF9] hover:bg-[#FAF4EC] transition-colors",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx("td", {
 									className: "py-2 pl-4 pr-3",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx(ProductThumbnail, {
 										src: item.imageUrl,
 										alt: item.name,
-										size: "sm"
+										size: "sm",
+										onClick: () => onQuickView(item)
 									})
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-									className: "py-2 px-3 font-semibold text-[#1C1917] whitespace-nowrap",
+									className: "py-2 px-3 font-semibold text-[#8F6341] whitespace-nowrap",
 									children: item.brand
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("td", {
 									className: "py-2 px-3",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "font-medium text-[#1C1917] leading-snug",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => onQuickView(item),
+										className: "text-left font-semibold text-[#2C1E16] hover:text-[#8F6341] transition-colors leading-snug cursor-pointer",
 										children: item.name
 									})
 								}),
@@ -23779,7 +25775,7 @@ var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
 									children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										onClick: () => onSelectCategoryTab(item.category),
-										className: "text-xs font-medium text-[#57534E] hover:text-[#1C1917] hover:underline cursor-pointer",
+										className: "text-xs font-semibold text-[#6B5344] hover:text-[#8F6341] hover:underline cursor-pointer",
 										children: getCategoryMeta(item.category).label
 									})
 								}),
@@ -23792,7 +25788,7 @@ var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
 												href: item.usfansUrl,
 												target: "_blank",
 												rel: "noopener noreferrer",
-												className: "inline-flex items-center gap-0.5 font-semibold text-[#1C1917] hover:text-[#8B5E34] hover:underline",
+												className: "inline-flex items-center gap-0.5 font-semibold text-[#4E3629] hover:text-[#8F6341] hover:underline",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "USFANS" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
 													className: "w-3 h-3",
 													"aria-hidden": "true"
@@ -23801,7 +25797,7 @@ var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
 											/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 												type: "button",
 												onClick: () => onOpenQcVault(item),
-												className: "inline-flex items-center gap-1 font-semibold text-[#2F5D46] hover:text-[#1D3E2E] hover:underline cursor-pointer",
+												className: "inline-flex items-center gap-1 font-semibold text-[#2D5A43] hover:text-[#234835] hover:underline cursor-pointer",
 												children: [
 													/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
 														className: "w-3 h-3",
@@ -23818,7 +25814,7 @@ var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
 												href: item.yupooUrl,
 												target: "_blank",
 												rel: "noopener noreferrer",
-												className: "inline-flex items-center gap-0.5 text-[#78716C] hover:text-[#1C1917] hover:underline",
+												className: "inline-flex items-center gap-0.5 text-[#8E7666] hover:text-[#2C1E16] hover:underline",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item.sourceSite === "AAAAJersey" ? "Yupoo (pw)" : "Yupoo" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
 													className: "w-3 h-3",
 													"aria-hidden": "true"
@@ -23828,7 +25824,7 @@ var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
 									})
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-									className: "py-2 pl-3 pr-4 text-right font-mono font-medium text-[#1C1917] tabular-nums",
+									className: "py-2 pl-3 pr-4 text-right font-mono font-semibold text-[#2C1E16] tabular-nums",
 									children: formatCurrency(item.price)
 								})
 							]
@@ -23836,7 +25832,7 @@ var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
 					})]
 				})
 			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "px-4 py-3 border-t border-[#E7DFD2] bg-[#F8F4EC]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#57534E]",
+				className: "px-5 py-3.5 border-t border-[#E8DEC9] bg-[#FAF6F0] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6B5344]",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 					className: "font-mono tabular-nums",
 					children: [
@@ -23855,17 +25851,16 @@ var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							disabled: paginated.page <= 1,
-							onClick: () => setPage((p) => Math.max(1, p - 1)),
-							className: "inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-[#E7DFD2] rounded-lg text-[#1C1917] hover:bg-[#F3ECE1] disabled:opacity-40 cursor-pointer",
+							onClick: () => handlePageChange(Math.max(1, paginated.page - 1)),
+							className: "min-h-[40px] inline-flex items-center gap-1 px-3 py-1.5 bg-[#FFFDF9] border border-[#E5D7C3] rounded-xl font-semibold text-[#2C1E16] hover:bg-[#F2E9DD] disabled:opacity-40 cursor-pointer",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ChevronLeft, {
 								className: "w-3.5 h-3.5",
 								"aria-hidden": "true"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Previous" })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-							className: "font-mono tabular-nums px-2 text-[#1C1917]",
+							className: "font-mono font-semibold tabular-nums px-2 text-[#2C1E16]",
 							children: [
-								"Page ",
 								paginated.page,
 								" / ",
 								paginated.totalPages
@@ -23874,8 +25869,8 @@ var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							disabled: paginated.page >= paginated.totalPages,
-							onClick: () => setPage((p) => Math.min(paginated.totalPages, p + 1)),
-							className: "inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-[#E7DFD2] rounded-lg text-[#1C1917] hover:bg-[#F3ECE1] disabled:opacity-40 cursor-pointer",
+							onClick: () => handlePageChange(Math.min(paginated.totalPages, paginated.page + 1)),
+							className: "min-h-[40px] inline-flex items-center gap-1 px-3 py-1.5 bg-[#FFFDF9] border border-[#E5D7C3] rounded-xl font-semibold text-[#2C1E16] hover:bg-[#F2E9DD] disabled:opacity-40 cursor-pointer",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Next" }), /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, {
 								className: "w-3.5 h-3.5",
 								"aria-hidden": "true"
@@ -23883,223 +25878,626 @@ var DictionaryView = ({ products, onSelectCategoryTab, onOpenQcVault }) => {
 						})
 					]
 				})]
-			})] })
+			})]
 		})]
 	});
 };
 // src/components/GlobalSearchResultsView.tsx
-var PAGE_SIZE = 50;
-var GlobalSearchResultsView = ({ query, products, onClearSearch, onSelectCategoryTab, onOpenQcVault }) => {
+var PAGE_SIZE_GALLERY = 36;
+var PAGE_SIZE_SHEET = 50;
+var GlobalSearchResultsView = ({ query, products, onClearSearch, onSelectCategoryTab, onQuickView, onOpenQcVault }) => {
+	const [viewMode, setViewMode] = import_react$1.useState("gallery");
 	const [page, setPage] = import_react$1.useState(1);
+	import_react$1.useEffect(() => {
+		setPage(1);
+	}, [query, viewMode]);
 	const searchResult = import_react$1.useMemo(() => searchCatalogProducts(products, query, { limit: 1500 }), [products, query]);
-	const paginated = import_react$1.useMemo(() => paginateItems(searchResult.matches, page, PAGE_SIZE), [searchResult.matches, page]);
+	const pageSize = viewMode === "gallery" ? PAGE_SIZE_GALLERY : PAGE_SIZE_SHEET;
+	const paginated = import_react$1.useMemo(() => paginateItems(searchResult.matches, page, pageSize), [
+		searchResult.matches,
+		page,
+		pageSize
+	]);
+	const handlePageChange = (nextPage) => {
+		setPage(nextPage);
+		if (typeof window !== "undefined") window.scrollTo({
+			top: 0,
+			behavior: "smooth"
+		});
+	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "space-y-4",
+		className: "space-y-5",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "flex flex-wrap items-center justify-between gap-3 bg-white border border-[#E7DFD2] rounded-2xl px-5 py-4",
+			className: "flex flex-wrap items-center justify-between gap-4 bg-[#FFFDF9] border border-[#E8DEC9] rounded-[26px] px-5 sm:px-6 py-4 shadow-[0_4px_20px_rgba(44,30,22,0.03)]",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-				className: "font-display text-2xl font-semibold text-[#1C1917] tracking-tight",
+				className: "font-display text-3xl font-semibold text-[#2C1E16] tracking-tight",
 				children: [
-					"Search Results for “",
+					"Results for “",
 					query,
 					"”"
 				]
 			}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-				className: "text-xs text-[#57534E] mt-0.5",
+				className: "text-xs sm:text-sm text-[#6B5344] mt-0.5",
 				children: [
 					"Found",
 					" ",
 					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "font-mono tabular-nums font-semibold text-[#1C1917]",
+						className: "font-mono tabular-nums font-semibold text-[#8F6341]",
 						children: searchResult.totalMatches.toLocaleString()
 					}),
 					" ",
-					"matching pieces across all sheets",
-					typeof searchResult.extractedMaxPrice === "number" ? ` · filtered under ${formatCurrency(searchResult.extractedMaxPrice)}` : ""
+					"items across the catalog",
+					typeof searchResult.extractedMaxPrice === "number" ? ` · under ${formatCurrency(searchResult.extractedMaxPrice)}` : ""
 				]
-			})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-				type: "button",
-				onClick: onClearSearch,
-				className: "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1C1917] bg-[#FAF7F2] hover:bg-[#F3ECE1] border border-[#E7DFD2] rounded-xl cursor-pointer",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsx(X, {
-					className: "w-3.5 h-3.5",
-					"aria-hidden": "true"
-				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Clear Search" })]
+			})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex items-center gap-2.5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "inline-flex items-center p-1 rounded-2xl bg-[#F4EDE3] border border-[#E6DAC7]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => setViewMode("gallery"),
+						className: `min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer ${viewMode === "gallery" ? "bg-[#4E3629] text-[#FAF6F0] shadow-xs" : "text-[#6B5344] hover:text-[#2C1E16]"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(LayoutGrid, {
+							className: "w-3.5 h-3.5",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Gallery" })]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => setViewMode("sheet"),
+						className: `min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer ${viewMode === "sheet" ? "bg-[#4E3629] text-[#FAF6F0] shadow-xs" : "text-[#6B5344] hover:text-[#2C1E16]"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Table2, {
+							className: "w-3.5 h-3.5",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Sheet" })]
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs(motion.button, {
+					type: "button",
+					whileTap: { scale: .96 },
+					onClick: onClearSearch,
+					className: "min-h-[42px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#4E3629] bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E5D7C3] rounded-xl cursor-pointer",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(X, {
+						className: "w-3.5 h-3.5",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Clear" })]
+				})]
 			})]
 		}), searchResult.totalMatches === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "bg-white border border-[#E7DFD2] rounded-2xl py-16 px-6 text-center space-y-3",
+			className: "bg-[#FFFDF9] border border-[#E8DEC9] rounded-[26px] py-16 px-6 text-center space-y-3",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "w-11 h-11 rounded-full bg-[#F3ECE1] text-[#8B5E34] flex items-center justify-center mx-auto",
+					className: "w-12 h-12 rounded-2xl bg-[#F4EDE3] text-[#8F6341] flex items-center justify-center mx-auto",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(SearchX, {
-						className: "w-5 h-5",
+						className: "w-6 h-6",
 						"aria-hidden": "true"
 					})
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
-					className: "font-display text-xl font-semibold text-[#1C1917]",
+					className: "font-display text-3xl font-semibold text-[#2C1E16]",
 					children: [
-						"No items found for “",
+						"No results for “",
 						query,
 						"”"
 					]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "text-sm text-[#57534E] max-w-md mx-auto",
-					children: "Try searching a brand name like Ralph Lauren, Maison Margiela, Jordan, Balenciaga, Rick Owens, or a price limit like “hoodie under $40”."
+					className: "text-sm text-[#6B5344] max-w-md mx-auto",
+					children: "Try searching a brand like Ralph Lauren, Maison Margiela, Jordan, Balenciaga, Rick Owens, or a price filter like “hoodie under $40”."
 				})
 			]
-		}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "bg-white border border-[#E7DFD2] rounded-2xl overflow-hidden shadow-[0_6px_24px_rgba(28,25,23,0.03)]",
-			children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "overflow-x-auto",
-				children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
-					className: "w-full text-left border-collapse min-w-[820px]",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
-						className: "bg-[#F8F4EC] border-b border-[#E7DFD2] text-xs font-semibold text-[#57534E]",
+		}) : /* @__PURE__ */ import_jsx_runtime.jsx(AnimatePresence, {
+			mode: "wait",
+			initial: false,
+			children: viewMode === "gallery" ? /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
+				initial: {
+					opacity: 0,
+					y: 8
+				},
+				animate: {
+					opacity: 1,
+					y: 0
+				},
+				exit: {
+					opacity: 0,
+					y: -6
+				},
+				transition: { duration: .2 },
+				className: "space-y-6",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5",
+					children: paginated.slice.map((item, idx) => /* @__PURE__ */ import_jsx_runtime.jsx(ProductCard, {
+						item,
+						index: idx,
+						showCategory: true,
+						onQuickView,
+						onOpenQcVault,
+						onSelectCategory: onSelectCategoryTab
+					}, item.id))
+				}), paginated.totalPages > 1 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "bg-[#FFFDF9] border border-[#E8DEC9] rounded-2xl px-5 py-3.5 flex items-center justify-between text-xs text-[#6B5344]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "font-mono font-semibold tabular-nums text-[#2C1E16]",
 						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-								scope: "col",
-								className: "py-3 pl-4 pr-3 w-16",
-								children: "Photo"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-								scope: "col",
-								className: "py-3 px-3",
-								children: "Product"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-								scope: "col",
-								className: "py-3 px-3",
-								children: "Sheet"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-								scope: "col",
-								className: "py-3 px-3",
-								children: "Links & QC"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-								scope: "col",
-								className: "py-3 pl-3 pr-4 text-right",
-								children: "Price"
-							})
+							paginated.page,
+							" / ",
+							paginated.totalPages
 						]
-					}) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
-						className: "divide-y divide-[#F0E9DD] text-sm",
-						children: paginated.slice.map((item) => /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
-							className: "bg-white hover:bg-[#FCF9F4] transition-colors",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-									className: "py-2 pl-4 pr-3",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx(ProductThumbnail, {
-										src: item.imageUrl,
-										alt: item.name,
-										size: "sm"
-									})
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-									className: "py-2 px-3",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "font-medium text-[#1C1917] leading-snug",
-										children: item.name
-									})
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-									className: "py-2 px-3 whitespace-nowrap",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										onClick: () => onSelectCategoryTab(item.category),
-										className: "text-xs font-medium text-[#57534E] hover:text-[#1C1917] hover:underline cursor-pointer",
-										children: getCategoryMeta(item.category).label
-									})
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-									className: "py-2 px-3 whitespace-nowrap text-xs",
-									children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center gap-3",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-												href: item.usfansUrl,
-												target: "_blank",
-												rel: "noopener noreferrer",
-												className: "inline-flex items-center gap-0.5 font-semibold text-[#1C1917] hover:text-[#8B5E34] hover:underline",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "USFANS" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
-													className: "w-3 h-3",
-													"aria-hidden": "true"
-												})]
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-												type: "button",
-												onClick: () => onOpenQcVault(item),
-												className: "inline-flex items-center gap-1 font-semibold text-[#2F5D46] hover:text-[#1D3E2E] hover:underline cursor-pointer",
-												children: [
-													/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
-														className: "w-3 h-3",
-														"aria-hidden": "true"
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "QC" }),
-													/* @__PURE__ */ import_jsx_runtime.jsx(FolderOpen, {
-														className: "w-3 h-3 opacity-75",
-														"aria-hidden": "true"
-													})
-												]
-											}),
-											item.yupooUrl && /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-												href: item.yupooUrl,
-												target: "_blank",
-												rel: "noopener noreferrer",
-												className: "inline-flex items-center gap-0.5 text-[#78716C] hover:text-[#1C1917] hover:underline",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item.sourceSite === "AAAAJersey" ? "Yupoo (pw)" : "Yupoo" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
-													className: "w-3 h-3",
-													"aria-hidden": "true"
-												})]
-											})
-										]
-									})
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-									className: "py-2 pl-3 pr-4 text-right font-mono font-medium text-[#1C1917] tabular-nums",
-									children: formatCurrency(item.price)
-								})
-							]
-						}, item.id))
-					})]
-				})
-			}), paginated.totalPages > 1 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "px-4 py-3 border-t border-[#E7DFD2] bg-[#F8F4EC]/80 flex items-center justify-between text-xs text-[#57534E]",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-					className: "font-mono tabular-nums",
-					children: [
-						"Page ",
-						paginated.page,
-						" / ",
-						paginated.totalPages
-					]
-				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						disabled: paginated.page <= 1,
-						onClick: () => setPage((p) => Math.max(1, p - 1)),
-						className: "inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-[#E7DFD2] rounded-lg hover:bg-[#F3ECE1] disabled:opacity-40 cursor-pointer",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(ChevronLeft, {
-							className: "w-3.5 h-3.5",
-							"aria-hidden": "true"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Previous" })]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						disabled: paginated.page >= paginated.totalPages,
-						onClick: () => setPage((p) => Math.min(paginated.totalPages, p + 1)),
-						className: "inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-[#E7DFD2] rounded-lg hover:bg-[#F3ECE1] disabled:opacity-40 cursor-pointer",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Next" }), /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, {
-							className: "w-3.5 h-3.5",
-							"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							disabled: paginated.page <= 1,
+							onClick: () => handlePageChange(Math.max(1, paginated.page - 1)),
+							className: "min-h-[42px] inline-flex items-center gap-1 px-3.5 py-2 bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E5D7C3] rounded-xl font-semibold text-[#2C1E16] disabled:opacity-40 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ChevronLeft, {
+								className: "w-3.5 h-3.5",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Previous" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							disabled: paginated.page >= paginated.totalPages,
+							onClick: () => handlePageChange(Math.min(paginated.totalPages, paginated.page + 1)),
+							className: "min-h-[42px] inline-flex items-center gap-1 px-3.5 py-2 bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E5D7C3] rounded-xl font-semibold text-[#2C1E16] disabled:opacity-40 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Next" }), /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, {
+								className: "w-3.5 h-3.5",
+								"aria-hidden": "true"
+							})]
 						})]
 					})]
 				})]
-			})]
+			}, `search-gallery-${paginated.page}`) : /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
+				initial: {
+					opacity: 0,
+					y: 8
+				},
+				animate: {
+					opacity: 1,
+					y: 0
+				},
+				exit: {
+					opacity: 0,
+					y: -6
+				},
+				transition: { duration: .2 },
+				className: "bg-[#FFFDF9] border border-[#E8DEC9] rounded-[26px] overflow-hidden shadow-[0_6px_24px_rgba(44,30,22,0.03)]",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "overflow-x-auto",
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
+						className: "w-full text-left border-collapse min-w-[820px]",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+							className: "bg-[#F6EFE6] border-b border-[#E8DEC9] text-xs font-semibold text-[#6B5344]",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+									scope: "col",
+									className: "py-3.5 pl-4 pr-3 w-16",
+									children: "Photo"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+									scope: "col",
+									className: "py-3.5 px-3",
+									children: "Product"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+									scope: "col",
+									className: "py-3.5 px-3",
+									children: "Category"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+									scope: "col",
+									className: "py-3.5 px-3",
+									children: "Links & QC"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+									scope: "col",
+									className: "py-3.5 pl-3 pr-4 text-right",
+									children: "Price"
+								})
+							]
+						}) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
+							className: "divide-y divide-[#F1E8DC] text-sm",
+							children: paginated.slice.map((item) => /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+								className: "bg-[#FFFDF9] hover:bg-[#FAF4EC] transition-colors",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+										className: "py-2 pl-4 pr-3",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(ProductThumbnail, {
+											src: item.imageUrl,
+											alt: item.name,
+											size: "sm",
+											onClick: () => onQuickView(item)
+										})
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+										className: "py-2 px-3",
+										children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => onQuickView(item),
+											className: "text-left group cursor-pointer",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+												className: "text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#8F6341]",
+												children: item.brand
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+												className: "font-semibold text-[#2C1E16] group-hover:text-[#8F6341] transition-colors leading-snug",
+												children: item.name
+											})]
+										})
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+										className: "py-2 px-3 whitespace-nowrap",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => onSelectCategoryTab(item.category),
+											className: "text-xs font-semibold text-[#6B5344] hover:text-[#8F6341] hover:underline cursor-pointer",
+											children: getCategoryMeta(item.category).label
+										})
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+										className: "py-2 px-3 whitespace-nowrap text-xs",
+										children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center gap-3",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+													href: item.usfansUrl,
+													target: "_blank",
+													rel: "noopener noreferrer",
+													className: "inline-flex items-center gap-0.5 font-semibold text-[#4E3629] hover:text-[#8F6341] hover:underline",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "USFANS" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
+														className: "w-3 h-3",
+														"aria-hidden": "true"
+													})]
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+													type: "button",
+													onClick: () => onOpenQcVault(item),
+													className: "inline-flex items-center gap-1 font-semibold text-[#2D5A43] hover:text-[#234835] hover:underline cursor-pointer",
+													children: [
+														/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
+															className: "w-3 h-3",
+															"aria-hidden": "true"
+														}),
+														/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "QC" }),
+														/* @__PURE__ */ import_jsx_runtime.jsx(FolderOpen, {
+															className: "w-3 h-3 opacity-75",
+															"aria-hidden": "true"
+														})
+													]
+												}),
+												item.yupooUrl && /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+													href: item.yupooUrl,
+													target: "_blank",
+													rel: "noopener noreferrer",
+													className: "inline-flex items-center gap-0.5 text-[#8E7666] hover:text-[#2C1E16] hover:underline",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item.sourceSite === "AAAAJersey" ? "Yupoo (pw)" : "Yupoo" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
+														className: "w-3 h-3",
+														"aria-hidden": "true"
+													})]
+												})
+											]
+										})
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+										className: "py-2 pl-3 pr-4 text-right font-mono font-semibold text-[#2C1E16] tabular-nums",
+										children: formatCurrency(item.price)
+									})
+								]
+							}, item.id))
+						})]
+					})
+				}), paginated.totalPages > 1 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "px-5 py-3.5 border-t border-[#E8DEC9] bg-[#FAF6F0] flex items-center justify-between text-xs text-[#6B5344]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "font-mono font-semibold tabular-nums text-[#2C1E16]",
+						children: [
+							paginated.page,
+							" / ",
+							paginated.totalPages
+						]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							disabled: paginated.page <= 1,
+							onClick: () => handlePageChange(Math.max(1, paginated.page - 1)),
+							className: "min-h-[40px] inline-flex items-center gap-1 px-3 py-1.5 bg-[#FFFDF9] border border-[#E5D7C3] rounded-xl font-semibold text-[#2C1E16] hover:bg-[#F2E9DD] disabled:opacity-40 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ChevronLeft, {
+								className: "w-3.5 h-3.5",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Previous" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							disabled: paginated.page >= paginated.totalPages,
+							onClick: () => handlePageChange(Math.min(paginated.totalPages, paginated.page + 1)),
+							className: "min-h-[40px] inline-flex items-center gap-1 px-3 py-1.5 bg-[#FFFDF9] border border-[#E5D7C3] rounded-xl font-semibold text-[#2C1E16] hover:bg-[#F2E9DD] disabled:opacity-40 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Next" }), /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, {
+								className: "w-3.5 h-3.5",
+								"aria-hidden": "true"
+							})]
+						})]
+					})]
+				})]
+			}, `search-sheet-${paginated.page}`)
 		})]
 	});
+};
+// src/components/ProductQuickViewModal.tsx
+var MODAL_SPRING = {
+	type: "spring",
+	stiffness: 360,
+	damping: 30
+};
+var ProductQuickViewModal = ({ item, onClose, onOpenQcVault, onSelectCategory }) => {
+	const imgRef = import_react$1.useRef(null);
+	const [zoomed, setZoomed] = import_react$1.useState(false);
+	const [imgLoaded, setImgLoaded] = import_react$1.useState(false);
+	import_react$1.useLayoutEffect(() => {
+		setZoomed(false);
+		const el = imgRef.current;
+		if (el && el.complete && el.naturalWidth > 0) setImgLoaded(true);
+		else setImgLoaded(false);
+	}, [item]);
+	import_react$1.useEffect(() => {
+		if (!item) return;
+		const handleKey = (e) => {
+			if (e.key === "Escape") onClose();
+		};
+		window.addEventListener("keydown", handleKey);
+		return () => window.removeEventListener("keydown", handleKey);
+	}, [item, onClose]);
+	return /* @__PURE__ */ import_jsx_runtime.jsx(AnimatePresence, { children: item && /* @__PURE__ */ import_jsx_runtime.jsx(motion.div, {
+		"data-testid": "product-quick-view-modal",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "quick-view-title",
+		initial: { opacity: 0 },
+		animate: { opacity: 1 },
+		exit: { opacity: 0 },
+		transition: { duration: .18 },
+		className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6 bg-[#2C1E16]/60 backdrop-blur-sm",
+		onClick: onClose,
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
+			initial: {
+				opacity: 0,
+				y: 36,
+				scale: .96
+			},
+			animate: {
+				opacity: 1,
+				y: 0,
+				scale: 1
+			},
+			exit: {
+				opacity: 0,
+				y: 24,
+				scale: .97
+			},
+			transition: MODAL_SPRING,
+			onClick: (e) => e.stopPropagation(),
+			className: "relative w-full max-w-4xl max-h-[92vh] bg-[#FFFDF9] rounded-t-[28px] sm:rounded-[30px] border border-[#E6DAC7] shadow-[0_32px_84px_rgba(44,30,22,0.3)] overflow-hidden grid grid-cols-1 md:grid-cols-12",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "sm:hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-30 w-10 h-1 rounded-full bg-[#C7B29B]",
+					"aria-hidden": "true"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(motion.button, {
+					type: "button",
+					whileHover: { rotate: 90 },
+					whileTap: { scale: .92 },
+					transition: { duration: .18 },
+					onClick: onClose,
+					"aria-label": "Close product quick view",
+					className: "absolute top-3.5 right-3.5 z-20 w-11 h-11 rounded-full bg-[#FFFDF9]/92 hover:bg-[#F4EDE3] text-[#6B5344] hover:text-[#2C1E16] border border-[#E6DAC7] shadow-xs flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341]",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-4 h-4" })
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "md:col-span-7 relative bg-[#F4EDE3] flex flex-col items-center justify-center p-7 pt-9 sm:p-10 min-h-[250px] sm:min-h-[400px] overflow-hidden",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "absolute inset-0 pointer-events-none",
+							style: { background: "radial-gradient(circle at 50% 44%, rgba(255,253,249,0.97) 0%, rgba(244,237,227,0) 72%)" },
+							"aria-hidden": "true"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "absolute top-4 left-4 z-20",
+							children: item.trendStatus === "top-trending" ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4E3629] text-[#FAF6F0] text-xs font-semibold shadow-xs",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Flame, {
+									className: "w-3.5 h-3.5 text-[#DFB990]",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Best Seller" })]
+							}) : item.trendStatus === "rising" ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#9A714F] text-[#FFFDF9] text-xs font-semibold shadow-xs",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, {
+									className: "w-3.5 h-3.5 text-[#F5E6D3]",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "New" })]
+							}) : /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFDF9] text-[#2D5A43] border border-[#D4E4DA] text-xs font-semibold shadow-xs",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
+									className: "w-3.5 h-3.5 text-[#2D5A43]",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "QC Verified" })]
+							})
+						}),
+						!imgLoaded && /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-12 rounded-3xl bg-[#E8DEC9]/70 animate-skeleton pointer-events-none" }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "absolute bottom-8 left-1/2 -translate-x-1/2 w-3/5 h-5 rounded-full bg-[#4E3629]/[0.1] blur-lg pointer-events-none",
+							"aria-hidden": "true"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(motion.img, {
+							ref: imgRef,
+							src: item.imageUrl,
+							alt: item.name,
+							referrerPolicy: "no-referrer",
+							onLoad: () => setImgLoaded(true),
+							animate: {
+								scale: zoomed ? 1.68 : 1,
+								opacity: imgLoaded ? 1 : 0
+							},
+							transition: {
+								type: "spring",
+								stiffness: 280,
+								damping: 26
+							},
+							onClick: () => setZoomed((z) => !z),
+							className: `relative z-10 max-h-[220px] sm:max-h-[360px] w-auto object-contain mix-blend-multiply product-cutout-shadow-lg ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(motion.button, {
+							type: "button",
+							whileTap: { scale: .95 },
+							onClick: () => setZoomed((z) => !z),
+							className: "absolute bottom-4 left-4 z-20 inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#FFFDF9]/95 hover:bg-white text-xs font-semibold text-[#4E3629] border border-[#E5D7C3] shadow-xs transition-colors cursor-pointer",
+							children: zoomed ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(ZoomOut, {
+								className: "w-3.5 h-3.5 text-[#8F6341]",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Reset zoom" })] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(ZoomIn, {
+								className: "w-3.5 h-3.5 text-[#8F6341]",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Zoom photo" })] })
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "md:col-span-5 p-5 pb-7 sm:p-7 flex flex-col justify-between gap-5 overflow-y-auto max-h-[54vh] md:max-h-[90vh] pb-safe",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-4",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-center gap-1.5 text-xs font-semibold tracking-[0.06em] text-[#8E7666] pr-10",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[#8F6341] uppercase",
+										children: item.brand
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										"aria-hidden": "true",
+										children: "·"
+									}),
+									onSelectCategory ? /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => {
+											onSelectCategory(item.category);
+											onClose();
+										},
+										className: "hover:text-[#2C1E16] transition-colors cursor-pointer",
+										children: getCategoryMeta(item.category).label
+									}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: getCategoryMeta(item.category).label })
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								id: "quick-view-title",
+								className: "font-display text-3xl sm:text-[32px] font-semibold text-[#2C1E16] leading-[1.08] tracking-tight",
+								children: item.name
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-baseline gap-3",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "font-mono text-2xl sm:text-3xl font-semibold text-[#2C1E16] tabular-nums",
+									children: formatCurrency(item.price)
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "text-xs font-semibold text-[#2D5A43] inline-flex items-center gap-1",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, {
+										className: "w-3.5 h-3.5",
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Direct USFans link" })]
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("dl", {
+								className: "grid grid-cols-2 gap-3 pt-4 border-t border-[#EFE6DA] text-xs",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "bg-[#FAF6F0] border border-[#EFE6DA] rounded-2xl p-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("dt", {
+										className: "text-[#8E7666]",
+										children: "Verified seller"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("dd", {
+										className: "font-semibold text-[#2C1E16] mt-0.5 truncate",
+										children: item.sourceSite || "Curated Seller"
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "bg-[#FAF6F0] border border-[#EFE6DA] rounded-2xl p-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("dt", {
+										className: "text-[#8E7666]",
+										children: "Source"
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("dd", {
+										className: "font-mono font-semibold text-[#2C1E16] mt-0.5 truncate",
+										children: [
+											formatPlatformLabel(item.platform),
+											" ",
+											item.itemId ? `#${item.itemId.slice(-6)}` : ""
+										]
+									})]
+								})]
+							})
+						]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-2.5 pt-2",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs(motion.a, {
+								href: item.usfansUrl,
+								target: "_blank",
+								rel: "noopener noreferrer",
+								whileHover: { y: -2 },
+								whileTap: { scale: .97 },
+								className: "btn-shine w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#FAF6F0] bg-[#4E3629] hover:bg-[#8F6341] rounded-2xl shadow-[0_10px_24px_rgba(78,54,41,0.24)] transition-colors",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Buy on USFANS" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
+									className: "w-4 h-4",
+									"aria-hidden": "true"
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs(motion.button, {
+								type: "button",
+								whileHover: { y: -1 },
+								whileTap: { scale: .97 },
+								onClick: () => {
+									const target = item;
+									onClose();
+									onOpenQcVault(target);
+								},
+								className: "w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#2D5A43] bg-[#EEF5F0] hover:bg-[#DFECE3] border border-[#CFE2D6] rounded-2xl transition-colors cursor-pointer",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
+										className: "w-4 h-4",
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "View Real QC Photos" }),
+									/* @__PURE__ */ import_jsx_runtime.jsx(FolderOpen, {
+										className: "w-4 h-4 opacity-75",
+										"aria-hidden": "true"
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "grid grid-cols-2 gap-2 pt-1",
+								children: [item.yupooUrl && /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+									href: item.yupooUrl,
+									target: "_blank",
+									rel: "noopener noreferrer",
+									className: "min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold text-[#4E3629] bg-[#FAF6F0] hover:bg-[#F1E7DA] border border-[#E6DAC7] rounded-xl transition-colors truncate",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "truncate",
+										children: item.sourceSite === "AAAAJersey" ? "Yupoo (pw)" : "Yupoo Album"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx(ExternalLink, {
+										className: "w-3 h-3 shrink-0 text-[#8F6341]",
+										"aria-hidden": "true"
+									})]
+								}), item.referenceUrl && /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+									href: item.referenceUrl,
+									target: "_blank",
+									rel: "noopener noreferrer",
+									className: "min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold text-[#4E3629] bg-[#FAF6F0] hover:bg-[#F1E7DA] border border-[#E6DAC7] rounded-xl transition-colors truncate",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "truncate",
+										children: formatPlatformLabel(item.platform)
+									}), /* @__PURE__ */ import_jsx_runtime.jsx(ExternalLink, {
+										className: "w-3 h-3 shrink-0 text-[#8F6341]",
+										"aria-hidden": "true"
+									})]
+								})]
+							})
+						]
+					})]
+				})
+			]
+		}, `quick-view-card-${item.id}`)
+	}, "quick-view-backdrop") });
 };
 // src/utils/qcVault.ts
 /**
@@ -24184,6 +26582,7 @@ var QcVaultModal = ({ item, onClose }) => {
 	const [openFolderId, setOpenFolderId] = import_react$1.useState(null);
 	const [hoveredFolderId, setHoveredFolderId] = import_react$1.useState(null);
 	const [lightboxIndex, setLightboxIndex] = import_react$1.useState(null);
+	const [slideDir, setSlideDir] = import_react$1.useState(1);
 	const [zoomed, setZoomed] = import_react$1.useState(false);
 	const [failedUrls, setFailedUrls] = import_react$1.useState({});
 	const [loadedUrls, setLoadedUrls] = import_react$1.useState({});
@@ -24228,9 +26627,11 @@ var QcVaultModal = ({ item, onClose }) => {
 				else onClose();
 			} else if (lightboxIndex !== null && activePhotos.length > 1) {
 				if (e.key === "ArrowRight") {
+					setSlideDir(1);
 					setLightboxIndex((i) => i === null ? 0 : (i + 1) % activePhotos.length);
 					setZoomed(false);
 				} else if (e.key === "ArrowLeft") {
+					setSlideDir(-1);
 					setLightboxIndex((i) => i === null ? 0 : (i - 1 + activePhotos.length) % activePhotos.length);
 					setZoomed(false);
 				}
@@ -24257,13 +26658,13 @@ var QcVaultModal = ({ item, onClose }) => {
 			duration: .2,
 			ease: VAULT_EASE
 		},
-		className: "fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1C1917]/70 backdrop-blur-md",
+		className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6 bg-[#2C1E16]/62 backdrop-blur-sm",
 		onClick: onClose,
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
 			initial: {
 				opacity: 0,
 				scale: .95,
-				y: 16
+				y: 26
 			},
 			animate: {
 				opacity: 1,
@@ -24273,56 +26674,56 @@ var QcVaultModal = ({ item, onClose }) => {
 			exit: {
 				opacity: 0,
 				scale: .96,
-				y: 12
+				y: 16
 			},
 			transition: VAULT_SPRING,
-			className: "relative w-full max-w-5xl max-h-[90vh] rounded-3xl overflow-hidden border border-[#E7DFD2] bg-[#FAF7F2] text-[#1C1917] shadow-2xl flex flex-col",
+			className: "relative w-full max-w-5xl max-h-[92vh] rounded-t-[28px] sm:rounded-[30px] overflow-hidden border border-[#E6DAC7] bg-[#FAF6F0] text-[#2C1E16] shadow-2xl flex flex-col",
 			onClick: (e) => e.stopPropagation(),
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("header", {
-				className: "px-5 sm:px-6 py-4 border-b border-[#E7DFD2] bg-white flex flex-wrap items-center justify-between gap-4 shrink-0",
+				className: "px-5 sm:px-6 py-4 border-b border-[#E8DEC9] bg-[#FFFDF9] flex flex-wrap items-center justify-between gap-3 shrink-0",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center gap-3.5 min-w-0",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "w-12 h-12 rounded-xl overflow-hidden bg-white border border-[#E7DFD2] p-1 shrink-0 flex items-center justify-center",
+						className: "w-12 h-12 rounded-2xl overflow-hidden bg-[#F4EDE3] border border-[#E8DEC9] p-1.5 shrink-0 flex items-center justify-center",
 						children: item.imageUrl ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 							src: item.imageUrl,
 							alt: item.name,
 							referrerPolicy: "no-referrer",
-							className: "w-full h-full object-contain"
+							className: "w-full h-full object-contain mix-blend-multiply"
 						}) : /* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
-							className: "w-5 h-5 text-[#2F5D46]",
+							className: "w-5 h-5 text-[#2D5A43]",
 							"aria-hidden": "true"
 						})
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "min-w-0",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2 text-xs text-[#2F5D46] font-semibold",
+								className: "flex items-center gap-2 text-xs text-[#2D5A43] font-semibold",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
 										className: "w-3.5 h-3.5 shrink-0",
 										"aria-hidden": "true"
 									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Authentic QC Inspection" }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "QC Verified · Real Inspection" }),
 									isLoadingLive && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "inline-flex items-center gap-1 text-[#78716C] font-normal",
+										className: "inline-flex items-center gap-1 text-[#8E7666] font-normal",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, {
 											className: "w-3 h-3 animate-spin",
 											"aria-hidden": "true"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Loading seller QC..." })]
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Loading QC..." })]
 									})
 								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 								id: "qc-vault-title",
-								className: "font-display text-xl sm:text-2xl font-semibold text-[#1C1917] truncate mt-0.5",
+								className: "font-display text-2xl sm:text-[26px] font-semibold text-[#2C1E16] truncate leading-tight mt-0.5",
 								children: item.name
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-xs text-[#6B6258] flex flex-wrap items-center gap-1.5 mt-0.5",
+								className: "text-xs text-[#6B5344] flex flex-wrap items-center gap-1.5 mt-0.5",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-[#1C1917] font-medium",
+										className: "text-[#2C1E16] font-semibold",
 										children: item.brand
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -24334,7 +26735,7 @@ var QcVaultModal = ({ item, onClose }) => {
 										"aria-hidden": "true",
 										children: "·"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-[#8B5E34] font-medium",
+										className: "text-[#8F6341] font-semibold",
 										children: item.sourceSite
 									})] }),
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -24342,20 +26743,8 @@ var QcVaultModal = ({ item, onClose }) => {
 										children: "·"
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-mono text-[#1C1917] tabular-nums",
+										className: "font-mono font-semibold text-[#2C1E16] tabular-nums",
 										children: formatCurrency(item.price)
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										"aria-hidden": "true",
-										children: "·"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "font-mono text-[#78716C]",
-										children: [
-											formatPlatformLabel(item.platform),
-											" #",
-											item.itemId?.slice(-6) || "ID"
-										]
 									})
 								]
 							})
@@ -24364,11 +26753,12 @@ var QcVaultModal = ({ item, onClose }) => {
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center gap-2 shrink-0",
 					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+						/* @__PURE__ */ import_jsx_runtime.jsxs(motion.a, {
+							whileTap: { scale: .96 },
 							href: getProductQcUrl(item),
 							target: "_blank",
 							rel: "noopener noreferrer",
-							className: "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#FAF7F2] bg-[#2F5D46] hover:bg-[#234735] rounded-xl transition-colors whitespace-nowrap",
+							className: "btn-shine min-h-[42px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#FFFDF9] bg-[#2D5A43] hover:bg-[#234835] rounded-xl transition-colors whitespace-nowrap",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "FindQC.com" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
 								className: "w-3.5 h-3.5",
 								"aria-hidden": "true"
@@ -24378,23 +26768,26 @@ var QcVaultModal = ({ item, onClose }) => {
 							href: item.yupooUrl,
 							target: "_blank",
 							rel: "noopener noreferrer",
-							className: "hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1C1917] bg-[#FAF7F2] hover:bg-[#F3ECE1] border border-[#E7DFD2] rounded-xl transition-colors whitespace-nowrap",
+							className: "hidden sm:inline-flex min-h-[42px] items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#4E3629] bg-[#FAF6F0] hover:bg-[#F1E7DA] border border-[#E5D7C3] rounded-xl transition-colors whitespace-nowrap",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item.sourceSite === "AAAAJersey" ? "Yupoo (pw: aaaajersey)" : "Yupoo Album" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
-								className: "w-3.5 h-3.5",
+								className: "w-3.5 h-3.5 text-[#8F6341]",
 								"aria-hidden": "true"
 							})]
 						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						/* @__PURE__ */ import_jsx_runtime.jsx(motion.button, {
 							type: "button",
+							whileHover: { rotate: 90 },
+							whileTap: { scale: .92 },
+							transition: { duration: .16 },
 							onClick: onClose,
 							"aria-label": "Close QC archive",
-							className: "p-2 text-[#78716C] hover:text-[#1C1917] hover:bg-[#F3ECE1] rounded-xl transition-colors cursor-pointer",
+							className: "w-11 h-11 flex items-center justify-center text-[#6B5344] hover:text-[#2C1E16] hover:bg-[#F4EDE3] rounded-xl cursor-pointer",
 							children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-5 h-5" })
 						})
 					]
 				})]
 			}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "flex-1 overflow-y-auto p-5 sm:p-7",
+				className: "flex-1 overflow-y-auto p-5 sm:p-7 pb-safe",
 				children: /* @__PURE__ */ import_jsx_runtime.jsx(AnimatePresence, {
 					mode: "wait",
 					children: isLoadingLive && !hasRealQcPhotos ? /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
@@ -24402,105 +26795,105 @@ var QcVaultModal = ({ item, onClose }) => {
 						animate: { opacity: 1 },
 						exit: { opacity: 0 },
 						className: "py-16 flex flex-col items-center justify-center gap-3 text-center",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, {
-								className: "w-7 h-7 text-[#8B5E34] animate-spin",
-								"aria-hidden": "true"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "font-display text-xl font-semibold text-[#1C1917]",
-								children: [
-									"Fetching real QC photos for ",
-									item.name,
-									"..."
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-xs text-[#6B6258]",
-								children: [
-									"Loading inspection photos directly from ",
-									item.sourceSite || "the seller album",
-									"."
-								]
-							})
-						]
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, {
+							className: "w-7 h-7 text-[#8F6341] animate-spin",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "font-display text-2xl font-semibold text-[#2C1E16]",
+							children: [
+								"Loading real QC photos for ",
+								item.name,
+								"..."
+							]
+						})]
 					}, "stage-loading") : !hasRealQcPhotos ? /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
 						initial: {
 							opacity: 0,
-							y: 8
+							y: 10
 						},
 						animate: {
 							opacity: 1,
 							y: 0
 						},
-						exit: { opacity: 0 },
-						className: "bg-white border border-[#E7DFD2] rounded-2xl p-6 sm:p-8 space-y-6",
+						exit: {
+							opacity: 0,
+							y: -8
+						},
+						transition: {
+							duration: .22,
+							ease: VAULT_EASE
+						},
+						className: "bg-[#FFFDF9] border border-[#E8DEC9] rounded-3xl p-6 sm:p-8 space-y-6",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex flex-col sm:flex-row sm:items-center gap-5",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "w-24 h-24 rounded-2xl bg-[#FAF7F2] border border-[#E7DFD2] p-3 flex items-center justify-center shrink-0",
+								className: "w-24 h-24 rounded-2xl bg-[#F4EDE3] border border-[#E8DEC9] p-3 flex items-center justify-center shrink-0",
 								children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 									src: item.imageUrl,
 									alt: item.name,
 									referrerPolicy: "no-referrer",
-									className: "max-w-full max-h-full object-contain"
+									className: "max-w-full max-h-full object-contain mix-blend-multiply product-cutout-shadow"
 								})
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "space-y-1.5",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-xs font-mono uppercase tracking-[0.14em] text-[#8B5E34]",
-										children: "Direct Warehouse & Album QC"
+										className: "text-xs font-mono uppercase tracking-[0.14em] text-[#8F6341] font-semibold",
+										children: "Direct Warehouse & Album Inspection"
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-										className: "font-display text-2xl font-semibold text-[#1C1917]",
-										children: "Inspect live QC photos for this exact piece"
+										className: "font-display text-2xl sm:text-3xl font-semibold text-[#2C1E16]",
+										children: "Inspect real QC photos for this piece"
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-sm text-[#57534E] leading-relaxed",
-										children: "To guarantee 100% accurate inspection photos (and never show unrelated items), open this piece’s verified warehouse log on FindQC.com or the seller’s official Yupoo album below."
+										className: "text-sm text-[#6B5344] leading-relaxed",
+										children: "To guarantee 100% authentic photos matching this exact item, open the verified warehouse record on FindQC.com or the seller’s official Yupoo album."
 									})
 								]
 							})]
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs(motion.a, {
+								whileHover: { y: -3 },
+								whileTap: { scale: .985 },
 								href: getProductQcUrl(item),
 								target: "_blank",
 								rel: "noopener noreferrer",
-								className: "group p-5 rounded-2xl bg-[#F1F6F3] hover:bg-[#E4EFE8] border border-[#CDE0D5] transition-colors flex items-center justify-between gap-3",
+								className: "group p-5 rounded-2xl bg-[#EEF5F0] hover:bg-[#DFECE3] border border-[#CFE2D6] transition-colors flex items-center justify-between gap-3",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "font-sans text-sm font-semibold text-[#1D3E2E]",
-									children: "Open FindQC Warehouse Gallery"
+									className: "font-sans text-sm font-semibold text-[#234835]",
+									children: "Open FindQC Gallery"
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "text-xs text-[#3C6650] mt-0.5",
+									className: "text-xs text-[#2D5A43] mt-0.5",
 									children: [
-										"Real agent warehouse photos for ",
+										"Real warehouse photos for ",
 										formatPlatformLabel(item.platform),
 										" #",
 										item.itemId || "listing"
 									]
 								})] }), /* @__PURE__ */ import_jsx_runtime.jsx(ExternalLink, {
-									className: "w-4 h-4 text-[#2F5D46] shrink-0",
+									className: "w-4 h-4 text-[#2D5A43] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
 									"aria-hidden": "true"
 								})]
-							}), item.yupooUrl && /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+							}), item.yupooUrl && /* @__PURE__ */ import_jsx_runtime.jsxs(motion.a, {
+								whileHover: { y: -3 },
+								whileTap: { scale: .985 },
 								href: item.yupooUrl,
 								target: "_blank",
 								rel: "noopener noreferrer",
-								className: "group p-5 rounded-2xl bg-[#FAF7F2] hover:bg-[#F3ECE1] border border-[#E7DFD2] transition-colors flex items-center justify-between gap-3",
+								className: "group p-5 rounded-2xl bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E5D7C3] transition-colors flex items-center justify-between gap-3",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "font-sans text-sm font-semibold text-[#1C1917]",
+									className: "font-sans text-sm font-semibold text-[#2C1E16]",
 									children: [
 										"Open ",
 										item.sourceSite || "Seller",
-										" Yupoo QC Album"
+										" Yupoo Album"
 									]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs text-[#6B6258] mt-0.5",
-									children: item.sourceSite === "AAAAJersey" ? "Password required: aaaajersey" : "Full high-resolution seller QC gallery"
+									className: "text-xs text-[#6B5344] mt-0.5",
+									children: item.sourceSite === "AAAAJersey" ? "Password: aaaajersey" : "Full high-resolution seller gallery"
 								})] }), /* @__PURE__ */ import_jsx_runtime.jsx(ExternalLink, {
-									className: "w-4 h-4 text-[#8B5E34] shrink-0",
+									className: "w-4 h-4 text-[#8F6341] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
 									"aria-hidden": "true"
 								})]
 							})]
@@ -24527,14 +26920,14 @@ var QcVaultModal = ({ item, onClose }) => {
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex flex-col sm:flex-row sm:items-end justify-between gap-2",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-								className: "font-display text-2xl font-semibold text-[#1C1917]",
+								className: "font-display text-3xl font-semibold text-[#2C1E16]",
 								children: "QC Photo Folders"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-sm text-[#57534E] mt-0.5",
-								children: "Every photo below belongs strictly to this exact product. Open any folder to inspect sharp full-size QC shots."
+								className: "text-sm text-[#6B5344] mt-0.5",
+								children: "Every photo belongs strictly to this exact item. Open any folder to inspect it in detail."
 							})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-xs font-mono text-[#78716C] tabular-nums shrink-0",
-								children: [totalRealPhotos, " real QC photos loaded"]
+								className: "text-xs font-mono text-[#8E7666] tabular-nums shrink-0",
+								children: [totalRealPhotos, " QC photos loaded"]
 							})]
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: `grid grid-cols-1 gap-5 sm:gap-6 ${folders.length === 1 ? "md:grid-cols-1 max-w-md" : folders.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`,
@@ -24557,7 +26950,7 @@ var QcVaultModal = ({ item, onClose }) => {
 										duration: .28,
 										ease: VAULT_EASE
 									},
-									whileHover: { y: -4 },
+									whileHover: { y: -5 },
 									whileTap: { scale: .985 },
 									onHoverStart: () => setHoveredFolderId(folder.id),
 									onHoverEnd: () => setHoveredFolderId(null),
@@ -24565,17 +26958,17 @@ var QcVaultModal = ({ item, onClose }) => {
 										setOpenFolderId(folder.id);
 										setLightboxIndex(null);
 									},
-									className: "group relative text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5E34] rounded-2xl pt-5 cursor-pointer",
+									className: "group relative text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] rounded-2xl pt-5 cursor-pointer",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "absolute top-0 left-4 w-28 h-6 rounded-t-xl bg-[#EDE4D5] border-t border-x border-[#DFD4C2] flex items-center px-3 transition-colors group-hover:bg-[#E4D7C3]",
+										className: "absolute top-0 left-4 w-28 h-6 rounded-t-xl bg-[#EAE0D2] border-t border-x border-[#DFD1BC] flex items-center px-3 transition-colors group-hover:bg-[#E5D3BE]",
 										children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[11px] font-mono text-[#57534E] truncate",
+											className: "text-[11px] font-mono text-[#6B5344] truncate",
 											children: folder.badgeText
 										})
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "relative rounded-2xl rounded-tl-none border border-[#DFD4C2] group-hover:border-[#8B5E34] bg-[#F3ECE1] overflow-hidden shadow-sm transition-colors duration-200",
+										className: "relative rounded-2xl rounded-tl-none border border-[#DFD1BC] group-hover:border-[#B68B64] bg-[#F4EDE3] overflow-hidden shadow-sm transition-colors duration-200",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "relative h-44 px-4 pt-5 pb-3 flex items-end justify-center overflow-hidden bg-gradient-to-b from-[#EDE4D5]/70 to-[#F3ECE1]",
+											className: "relative h-44 px-4 pt-5 pb-3 flex items-end justify-center overflow-hidden bg-gradient-to-b from-[#EAE0D2]/60 to-[#F4EDE3]",
 											children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												className: "relative w-full h-36 flex items-center justify-center",
 												children: previewShots.map((shot, idx) => {
@@ -24629,7 +27022,7 @@ var QcVaultModal = ({ item, onClose }) => {
 															damping: 24
 														},
 														style: { zIndex: idx === 1 ? 20 : 10 },
-														className: "absolute w-28 h-32 sm:w-32 sm:h-36 rounded-xl overflow-hidden border border-white bg-white shadow-md",
+														className: "absolute w-28 h-32 sm:w-32 sm:h-36 rounded-xl overflow-hidden border border-[#FFFDF9] bg-[#FFFDF9] shadow-md",
 														children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 															src: shot.src,
 															alt: "",
@@ -24644,33 +27037,33 @@ var QcVaultModal = ({ item, onClose }) => {
 												})
 											})
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "relative z-30 -mt-5 mx-2 mb-2 rounded-xl bg-white border border-[#E7DFD2] p-4 flex flex-col justify-between gap-3",
+											className: "relative z-30 -mt-5 mx-2 mb-2 rounded-xl bg-[#FFFDF9] border border-[#E8DEC9] p-4 flex flex-col justify-between gap-3",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "flex items-start justify-between gap-2",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 													className: "min-w-0",
 													children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-														className: "font-display text-lg font-semibold text-[#1C1917] group-hover:text-[#8B5E34] transition-colors truncate",
+														className: "font-display text-xl font-semibold text-[#2C1E16] group-hover:text-[#8F6341] transition-colors truncate",
 														children: folder.title
 													}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-														className: "text-xs text-[#6B6258] mt-0.5 line-clamp-2 leading-relaxed",
+														className: "text-xs text-[#6B5344] mt-0.5 line-clamp-2 leading-relaxed",
 														children: folder.subtitle
 													})]
 												}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "w-8 h-8 rounded-lg bg-[#F1F6F3] text-[#2F5D46] flex items-center justify-center shrink-0 group-hover:bg-[#2F5D46] group-hover:text-white transition-colors duration-200",
+													className: "w-8 h-8 rounded-lg bg-[#EEF5F0] text-[#2D5A43] flex items-center justify-center shrink-0 group-hover:bg-[#2D5A43] group-hover:text-white transition-colors duration-200",
 													children: /* @__PURE__ */ import_jsx_runtime.jsx(FolderOpen, {
 														className: "w-4 h-4",
 														"aria-hidden": "true"
 													})
 												})]
 											}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex items-center justify-between pt-2 border-t border-[#F2EAE0] text-xs",
+												className: "flex items-center justify-between pt-2 border-t border-[#F1E8DC] text-xs",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-													className: "font-mono text-[#78716C] tabular-nums",
+													className: "font-mono text-[#8E7666] tabular-nums",
 													children: [folder.photos.length, " QC photos"]
 												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "font-semibold text-[#2F5D46] inline-flex items-center gap-0.5",
-													children: "Open Folder →"
+													className: "font-semibold text-[#2D5A43] inline-flex items-center gap-0.5",
+													children: "Open folder →"
 												})]
 											})]
 										})]
@@ -24700,28 +27093,29 @@ var QcVaultModal = ({ item, onClose }) => {
 							className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-center gap-3",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs(motion.button, {
 									type: "button",
+									whileTap: { scale: .95 },
 									"data-testid": "qc-back-to-folders",
 									onClick: () => {
 										setOpenFolderId(null);
 										setLightboxIndex(null);
 										setZoomed(false);
 									},
-									className: "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1C1917] bg-white hover:bg-[#F3ECE1] border border-[#E7DFD2] rounded-xl transition-colors cursor-pointer",
+									className: "min-h-[42px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#2C1E16] bg-[#FFFDF9] hover:bg-[#F4EDE3] border border-[#E5D7C3] rounded-xl transition-colors cursor-pointer",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, {
 										className: "w-3.5 h-3.5",
 										"aria-hidden": "true"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "All Folders" })]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "All folders" })]
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-									className: "font-display text-xl font-semibold text-[#1C1917]",
+									className: "font-display text-2xl font-semibold text-[#2C1E16]",
 									children: activeFolder.title
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs text-[#6B6258]",
+									className: "text-xs text-[#6B5344]",
 									children: activeFolder.subtitle
 								})] })]
 							}), folders.length > 1 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "flex items-center gap-1 p-1 rounded-xl bg-[#EFE8DC] border border-[#E5DAC8] overflow-x-auto",
+								className: "flex items-center gap-1 p-1 rounded-xl bg-[#F0E6D8] border border-[#E5D7C3] overflow-x-auto",
 								children: folders.map((f) => {
 									const selected = f.id === activeFolder.id;
 									return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -24731,7 +27125,7 @@ var QcVaultModal = ({ item, onClose }) => {
 											setLightboxIndex(null);
 											setZoomed(false);
 										},
-										className: `px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap transition-colors cursor-pointer ${selected ? "bg-white text-[#1C1917] shadow-xs" : "text-[#6B6258] hover:text-[#1C1917]"}`,
+										className: `min-h-[36px] px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap transition-colors cursor-pointer ${selected ? "bg-[#FFFDF9] text-[#2C1E16] shadow-xs" : "text-[#6B5344] hover:text-[#2C1E16]"}`,
 										children: f.title
 									}, f.id);
 								})
@@ -24743,7 +27137,7 @@ var QcVaultModal = ({ item, onClose }) => {
 								type: "button",
 								initial: {
 									opacity: 0,
-									y: 10
+									y: 12
 								},
 								animate: {
 									opacity: 1,
@@ -24754,24 +27148,17 @@ var QcVaultModal = ({ item, onClose }) => {
 									duration: .28,
 									ease: VAULT_EASE
 								},
-								whileHover: { y: -3 },
+								whileHover: { y: -4 },
+								whileTap: { scale: .98 },
 								onClick: () => {
+									setSlideDir(1);
 									setLightboxIndex(idx);
 									setZoomed(false);
 								},
-								className: "group text-left rounded-2xl overflow-hidden bg-white border border-[#E7DFD2] hover:border-[#8B5E34] transition-colors cursor-pointer",
+								className: "group text-left rounded-2xl overflow-hidden bg-[#FFFDF9] border border-[#E8DEC9] hover:border-[#B68B64] transition-colors cursor-pointer",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "relative aspect-[4/3] bg-[#F8F4EC] overflow-hidden flex items-center justify-center",
-									children: [photo.src && !failedUrls[photo.src] ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [!loadedUrls[photo.src] && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-[#8C8277]",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, {
-											className: "w-5 h-5 animate-spin",
-											"aria-hidden": "true"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[11px] font-mono",
-											children: "Loading QC..."
-										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+									className: "relative aspect-[4/3] bg-[#F4EDE3] overflow-hidden flex items-center justify-center",
+									children: [photo.src && !failedUrls[photo.src] ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [!loadedUrls[photo.src] && /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-0 bg-[#EAE0D2] animate-skeleton" }), /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 										src: photo.src,
 										alt: `${item.name} — ${photo.label}`,
 										referrerPolicy: "no-referrer",
@@ -24785,7 +27172,7 @@ var QcVaultModal = ({ item, onClose }) => {
 										})),
 										className: `w-full h-full object-cover transition-all duration-300 ease-out group-hover:scale-105 ${loadedUrls[photo.src] ? "opacity-100" : "opacity-0"}`
 									})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex flex-col items-center gap-1.5 text-[#8C8277]",
+										className: "flex flex-col items-center gap-1.5 text-[#A68E7A]",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(ImageOff, {
 											className: "w-6 h-6",
 											"aria-hidden": "true"
@@ -24794,7 +27181,7 @@ var QcVaultModal = ({ item, onClose }) => {
 											children: "Image unavailable"
 										})]
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-[#1C1917]/75 text-white opacity-0 group-hover:opacity-100 transition-opacity",
+										className: "absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-[#2C1E16]/75 text-[#FAF6F0] opacity-0 group-hover:opacity-100 transition-opacity",
 										children: /* @__PURE__ */ import_jsx_runtime.jsx(ZoomIn, {
 											className: "w-3.5 h-3.5",
 											"aria-hidden": "true"
@@ -24805,14 +27192,14 @@ var QcVaultModal = ({ item, onClose }) => {
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "min-w-0",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-xs font-semibold text-[#1C1917] truncate",
+											className: "text-xs font-semibold text-[#2C1E16] truncate",
 											children: photo.label
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-[11px] text-[#78716C] truncate mt-0.5",
+											className: "text-[11px] text-[#6B5344] truncate mt-0.5",
 											children: photo.angleNote
 										})]
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "font-mono text-[11px] text-[#8C8277] shrink-0 tabular-nums",
+										className: "font-mono text-[11px] text-[#8E7666] shrink-0 tabular-nums",
 										children: ["#", idx + 1]
 									})]
 								})]
@@ -24826,20 +27213,20 @@ var QcVaultModal = ({ item, onClose }) => {
 			animate: { opacity: 1 },
 			exit: { opacity: 0 },
 			transition: { duration: .18 },
-			className: "fixed inset-0 z-[60] bg-[#1C1917]/92 backdrop-blur-md flex flex-col items-center justify-center p-4",
+			className: "fixed inset-0 z-[60] bg-[#1E140E]/94 backdrop-blur-md flex flex-col items-center justify-center p-4",
 			onClick: (e) => {
 				e.stopPropagation();
 				setLightboxIndex(null);
 				setZoomed(false);
 			},
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "w-full max-w-4xl flex items-center justify-between text-[#FAF7F2] mb-3",
+				className: "w-full max-w-4xl flex items-center justify-between text-[#FAF6F0] mb-3",
 				onClick: (e) => e.stopPropagation(),
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 					className: "text-sm font-semibold",
 					children: lightboxPhoto.label
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-					className: "text-xs text-[#D6CEC2]",
+					className: "text-xs text-[#D6C5B3]",
 					children: [
 						lightboxPhoto.angleNote,
 						" · Photo ",
@@ -24852,7 +27239,7 @@ var QcVaultModal = ({ item, onClose }) => {
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: () => setZoomed((z) => !z),
-						className: "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors cursor-pointer",
+						className: "min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#FAF6F0] rounded-lg transition-colors cursor-pointer",
 						children: zoomed ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(ZoomOut, {
 							className: "w-3.5 h-3.5",
 							"aria-hidden": "true"
@@ -24867,45 +27254,65 @@ var QcVaultModal = ({ item, onClose }) => {
 							setZoomed(false);
 						},
 						"aria-label": "Close zoomed QC photo",
-						className: "p-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors cursor-pointer",
+						className: "w-10 h-10 flex items-center justify-center bg-white/10 hover:bg-white/20 text-[#FAF6F0] rounded-lg transition-colors cursor-pointer",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-4 h-4" })
 					})]
 				})]
 			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "relative w-full max-w-4xl max-h-[75vh] flex items-center justify-center overflow-hidden rounded-2xl bg-black/50 border border-white/15",
+				className: "relative w-full max-w-4xl max-h-[75vh] flex items-center justify-center overflow-hidden rounded-2xl bg-black/45 border border-white/15",
 				onClick: (e) => e.stopPropagation(),
 				children: [
-					activePhotos.length > 1 && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					activePhotos.length > 1 && /* @__PURE__ */ import_jsx_runtime.jsx(motion.button, {
 						type: "button",
+						whileTap: { scale: .9 },
 						"aria-label": "Previous QC photo",
 						onClick: () => {
+							setSlideDir(-1);
 							setLightboxIndex((i) => i === null ? 0 : (i - 1 + activePhotos.length) % activePhotos.length);
 							setZoomed(false);
 						},
-						className: "absolute left-3 z-10 p-2 rounded-full bg-black/70 hover:bg-black text-white border border-white/15 cursor-pointer",
+						className: "absolute left-3 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-black/70 hover:bg-black text-[#FAF6F0] border border-white/15 cursor-pointer",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(ChevronLeft, { className: "w-5 h-5" })
 					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx(motion.img, {
-						src: lightboxPhoto.src,
-						alt: `${item.name} — ${lightboxPhoto.label}`,
-						referrerPolicy: "no-referrer",
-						animate: { scale: zoomed ? 1.75 : 1 },
-						transition: {
-							type: "spring",
-							stiffness: 300,
-							damping: 28
-						},
-						className: `max-h-[72vh] w-auto object-contain ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`,
-						onClick: () => setZoomed((z) => !z)
-					}, lightboxPhoto.id),
-					activePhotos.length > 1 && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					/* @__PURE__ */ import_jsx_runtime.jsx(AnimatePresence, {
+						mode: "wait",
+						initial: false,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(motion.img, {
+							src: lightboxPhoto.src,
+							alt: `${item.name} — ${lightboxPhoto.label}`,
+							referrerPolicy: "no-referrer",
+							initial: {
+								opacity: 0,
+								x: slideDir * 36
+							},
+							animate: {
+								opacity: 1,
+								x: 0,
+								scale: zoomed ? 1.75 : 1
+							},
+							exit: {
+								opacity: 0,
+								x: slideDir * -36
+							},
+							transition: {
+								type: "spring",
+								stiffness: 320,
+								damping: 28
+							},
+							className: `max-h-[72vh] w-auto object-contain ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`,
+							onClick: () => setZoomed((z) => !z)
+						}, lightboxPhoto.id)
+					}),
+					activePhotos.length > 1 && /* @__PURE__ */ import_jsx_runtime.jsx(motion.button, {
 						type: "button",
+						whileTap: { scale: .9 },
 						"aria-label": "Next QC photo",
 						onClick: () => {
+							setSlideDir(1);
 							setLightboxIndex((i) => i === null ? 0 : (i + 1) % activePhotos.length);
 							setZoomed(false);
 						},
-						className: "absolute right-3 z-10 p-2 rounded-full bg-black/70 hover:bg-black text-white border border-white/15 cursor-pointer",
+						className: "absolute right-3 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-black/70 hover:bg-black text-[#FAF6F0] border border-white/15 cursor-pointer",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, { className: "w-5 h-5" })
 					})
 				]
@@ -24916,8 +27323,8 @@ var QcVaultModal = ({ item, onClose }) => {
 // src/App.tsx
 var SPRING_NAV = {
 	type: "spring",
-	stiffness: 460,
-	damping: 36
+	stiffness: 420,
+	damping: 34
 };
 var VIEW_EASE = [
 	.22,
@@ -24931,10 +27338,19 @@ function App() {
 	const [activeView, setActiveView] = import_react$1.useState("home");
 	const [globalSearchQuery, setGlobalSearchQuery] = import_react$1.useState("");
 	const [mobileMenuOpen, setMobileMenuOpen] = import_react$1.useState(false);
+	const [mobileSearchOpen, setMobileSearchOpen] = import_react$1.useState(false);
+	const [quickViewItem, setQuickViewItem] = import_react$1.useState(null);
 	const [qcVaultItem, setQcVaultItem] = import_react$1.useState(null);
+	const mobileSearchInputRef = import_react$1.useRef(null);
+	const { scrollYProgress } = useScroll();
+	const scaleX = useSpring(scrollYProgress, {
+		stiffness: 220,
+		damping: 30,
+		restDelta: .001
+	});
 	import_react$1.useEffect(() => {
 		let cancelled = false;
-		fetch(`./usfans-catalog.json?v=verified-v7`).then((res) => res.ok ? res.json() : null).then((catalogRows) => {
+		fetch(`./usfans-catalog.json?v=verified-v9`).then((res) => res.ok ? res.json() : null).then((catalogRows) => {
 			if (cancelled) return;
 			if (Array.isArray(catalogRows) && catalogRows.length > 0) setProducts(hydrateCompactCatalog(catalogRows));
 		}).catch(() => {}).finally(() => {
@@ -24944,6 +27360,14 @@ function App() {
 			cancelled = true;
 		};
 	}, []);
+	import_react$1.useEffect(() => {
+		if (mobileSearchOpen) {
+			const timer = window.setTimeout(() => {
+				mobileSearchInputRef.current?.focus();
+			}, 60);
+			return () => window.clearTimeout(timer);
+		}
+	}, [mobileSearchOpen]);
 	const tabCounts = import_react$1.useMemo(() => {
 		const counts = {
 			"tops-hoodies": 0,
@@ -24960,290 +27384,88 @@ function App() {
 		setGlobalSearchQuery("");
 		setActiveView(view);
 		setMobileMenuOpen(false);
+		setMobileSearchOpen(false);
 		if (typeof window !== "undefined") window.scrollTo({
 			top: 0,
-			behavior: "smooth"
+			behavior: "auto"
+		});
+	};
+	const handleQuickSearch = (query) => {
+		setGlobalSearchQuery(query);
+		setMobileMenuOpen(false);
+		setMobileSearchOpen(false);
+		if (typeof window !== "undefined") window.scrollTo({
+			top: 0,
+			behavior: "auto"
 		});
 	};
 	const isCategoryView = CATEGORY_TABS.some((t) => t.id === activeView);
 	const isSearchingGlobally = globalSearchQuery.trim().length > 0;
-	const currentBreadcrumb = import_react$1.useMemo(() => {
-		if (isSearchingGlobally) return "Search Results";
-		if (activeView === "home") return "Home";
-		if (activeView === "dictionary") return "A–Z Dictionary";
-		return getCategoryMeta(activeView).label;
-	}, [activeView, isSearchingGlobally]);
-	const clothingTabs = CATEGORY_TABS.filter((t) => t.group === "Clothing");
-	const furnitureTab = CATEGORY_TABS.find((t) => t.id === "furniture");
-	const renderNavContent = (navPrefix) => {
-		const activePillId = `sidebarActiveNav-${navPrefix}`;
-		const renderNavButton = ({ id, label, icon, count, isActive }) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-			type: "button",
-			onClick: () => navigateToView(id),
-			className: `relative w-full flex items-center justify-between px-3 py-2 text-sm rounded-xl transition-colors cursor-pointer ${isActive ? "text-[#1C1917] font-semibold" : "text-[#57534E] hover:text-[#1C1917] hover:bg-white/60 font-medium"}`,
-			children: [
-				isActive && /* @__PURE__ */ import_jsx_runtime.jsx(motion.span, {
-					layoutId: activePillId,
-					transition: SPRING_NAV,
-					className: "absolute inset-0 rounded-xl bg-white border border-[#E7DFD2] shadow-[0_2px_10px_rgba(28,25,23,0.04)]",
-					"aria-hidden": "true"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-					className: "relative z-10 flex items-center gap-2.5 truncate",
-					children: [icon, /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "truncate",
-						children: label
-					})]
-				}),
-				count && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-					className: `relative z-10 font-mono text-[11px] tabular-nums ${isActive ? "text-[#8B5E34]" : "text-[#8C8277]"}`,
-					children: count
-				})
-			]
-		}, id);
-		return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "flex flex-col h-full bg-[#F3ECE1] text-[#1C1917]",
-			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "px-5 h-16 flex items-center justify-between border-b border-[#E5DAC8] shrink-0",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs(motion.button, {
-						type: "button",
-						whileHover: { x: 1 },
-						whileTap: { scale: .98 },
-						onClick: () => navigateToView("home"),
-						className: "flex items-center gap-2.5 text-left group min-w-0 cursor-pointer",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "w-8 h-8 rounded-xl bg-[#1C1917] text-[#FAF7F2] font-display font-bold text-base flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105",
-							children: "U"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "min-w-0 leading-tight",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "block font-display text-base font-bold tracking-tight text-[#1C1917] whitespace-nowrap",
-								children: "USHop project"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B5E34]",
-								children: "Curated Catalog"
-							})]
-						})]
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-						type: "button",
-						onClick: () => setMobileMenuOpen(false),
-						"aria-label": "Close navigation menu",
-						className: "lg:hidden p-1.5 text-[#57534E] hover:text-[#1C1917] rounded-md cursor-pointer",
-						children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-5 h-5" })
-					})]
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("nav", {
-					"aria-label": "Catalog navigation",
-					className: "flex-1 overflow-y-auto px-3 py-5 space-y-6",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-[#8C8277] mb-2",
-							children: "Discover"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "space-y-1",
-							children: [renderNavButton({
-								id: "home",
-								label: "Home",
-								isActive: !isSearchingGlobally && activeView === "home",
-								icon: /* @__PURE__ */ import_jsx_runtime.jsx(House, {
-									className: `w-4 h-4 shrink-0 ${!isSearchingGlobally && activeView === "home" ? "text-[#8B5E34]" : "text-[#8C8277]"}`,
-									"aria-hidden": "true"
-								})
-							}), renderNavButton({
-								id: "dictionary",
-								label: "A–Z Dictionary",
-								count: "A–Z",
-								isActive: !isSearchingGlobally && activeView === "dictionary",
-								icon: /* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, {
-									className: `w-4 h-4 shrink-0 ${!isSearchingGlobally && activeView === "dictionary" ? "text-[#8B5E34]" : "text-[#8C8277]"}`,
-									"aria-hidden": "true"
-								})
-							})]
-						})] }),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-[#8C8277] mb-2",
-							children: "Catalog Sheets"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "space-y-1",
-							children: clothingTabs.map((tab) => {
-								const active = !isSearchingGlobally && activeView === tab.id;
-								return renderNavButton({
-									id: tab.id,
-									label: tab.label,
-									count: tabCounts[tab.id].toLocaleString(),
-									isActive: active,
-									icon: /* @__PURE__ */ import_jsx_runtime.jsx(Shirt, {
-										className: `w-4 h-4 shrink-0 ${active ? "text-[#8B5E34]" : "text-[#8C8277]"}`,
-										"aria-hidden": "true"
-									})
-								});
-							})
-						})] }),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-[#8C8277] mb-2",
-							children: "Objects & Living"
-						}), renderNavButton({
-							id: "furniture",
-							label: furnitureTab.label,
-							count: tabCounts.furniture.toLocaleString(),
-							isActive: !isSearchingGlobally && activeView === "furniture",
-							icon: /* @__PURE__ */ import_jsx_runtime.jsx(Armchair, {
-								className: `w-4 h-4 shrink-0 ${!isSearchingGlobally && activeView === "furniture" ? "text-[#8B5E34]" : "text-[#8C8277]"}`,
-								"aria-hidden": "true"
-							})
-						})] })
-					]
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "p-4 border-t border-[#E5DAC8] bg-[#EDE4D5]/70 shrink-0",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "font-display text-sm font-semibold text-[#1C1917] truncate",
-						children: "USHop project"
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-						className: "text-[11px] text-[#6B6258] font-mono tabular-nums mt-0.5",
-						children: [products.length.toLocaleString(), " products"]
-					})]
-				})
-			]
-		});
-	};
 	const viewKey = isSearchingGlobally ? "global-search" : activeView;
+	const navItems = [
+		{
+			id: "home",
+			label: "Home"
+		},
+		...CATEGORY_TABS.map((t) => ({
+			id: t.id,
+			label: t.label,
+			count: tabCounts[t.id]
+		})),
+		{
+			id: "dictionary",
+			label: "A–Z Index"
+		}
+	];
 	return /* @__PURE__ */ import_jsx_runtime.jsx(MotionConfig, {
 		reducedMotion: "user",
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "min-h-screen bg-[#FAF7F2] text-[#1C1917] flex",
+			className: "min-h-screen bg-[#FAF6F0] text-[#2C1E16] flex flex-col",
 			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsx("aside", {
-					className: "hidden lg:flex lg:flex-col w-64 shrink-0 bg-[#F3ECE1] border-r border-[#E5DAC8] sticky top-0 h-screen",
-					children: renderNavContent("desktop")
+				/* @__PURE__ */ import_jsx_runtime.jsx(motion.div, {
+					style: { scaleX },
+					className: "fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#4E3629] via-[#B68B64] to-[#D6B089] origin-left z-50 pointer-events-none",
+					"aria-hidden": "true"
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx(AnimatePresence, { children: mobileMenuOpen && /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
-					initial: { opacity: 0 },
-					animate: { opacity: 1 },
-					exit: { opacity: 0 },
-					transition: { duration: .18 },
-					className: "fixed inset-0 z-40 lg:hidden flex",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "fixed inset-0 bg-[#1C1917]/40 backdrop-blur-xs",
-						onClick: () => setMobileMenuOpen(false)
-					}), /* @__PURE__ */ import_jsx_runtime.jsx(motion.aside, {
-						initial: { x: "-100%" },
-						animate: { x: 0 },
-						exit: { x: "-100%" },
-						transition: {
-							type: "spring",
-							stiffness: 380,
-							damping: 36
-						},
-						className: "relative z-10 w-72 max-w-[85vw] bg-[#F3ECE1] h-full border-r border-[#E5DAC8] shadow-2xl",
-						children: renderNavContent("mobile")
-					})]
-				}) }),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex-1 min-w-0 flex flex-col",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("header", {
-						className: "sticky top-0 z-20 bg-[#FAF7F2]/92 backdrop-blur-md border-b border-[#E7DFD2] min-h-16 px-4 sm:px-6 py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3",
+				/* @__PURE__ */ import_jsx_runtime.jsx("header", {
+					className: "sticky top-0 z-30 bg-[#FFFDF9]/90 backdrop-blur-xl border-b border-[#E8DEC9]/90",
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2.5 min-w-0 shrink-0",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => setMobileMenuOpen(true),
-									"aria-label": "Open navigation menu",
-									className: "lg:hidden p-2 -ml-2 text-[#57534E] hover:text-[#1C1917] rounded-lg shrink-0 cursor-pointer",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx(Menu, { className: "w-5 h-5" })
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-2 min-w-0",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-											type: "button",
-											onClick: () => navigateToView("home"),
-											className: "lg:hidden font-display text-lg font-bold text-[#1C1917] tracking-tight cursor-pointer",
-											children: "USHop project"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "lg:hidden text-[#C9B9A3]",
-											"aria-hidden": "true",
-											children: "/"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx(AnimatePresence, {
-											mode: "wait",
-											initial: false,
-											children: /* @__PURE__ */ import_jsx_runtime.jsx(motion.h1, {
-												initial: {
-													opacity: 0,
-													y: 4
-												},
-												animate: {
-													opacity: 1,
-													y: 0
-												},
-												exit: {
-													opacity: 0,
-													y: -4
-												},
-												transition: {
-													duration: .16,
-													ease: VIEW_EASE
-												},
-												className: "font-display text-xl font-semibold text-[#1C1917] truncate tracking-tight",
-												children: currentBreadcrumb
-											}, currentBreadcrumb)
-										}),
-										isHydratingCatalog && /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, {
-											className: "w-3.5 h-3.5 text-[#8B5E34] animate-spin shrink-0",
-											"aria-hidden": "true"
-										})
-									]
-								})]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "order-3 sm:order-2 w-full sm:flex-1 sm:max-w-lg relative",
+								className: "h-14 lg:hidden flex items-center justify-between gap-2",
 								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx(Search, {
-										className: "w-4 h-4 text-[#8C8277] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none",
-										"aria-hidden": "true"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										type: "search",
-										value: globalSearchQuery,
-										onChange: (e) => setGlobalSearchQuery(e.target.value),
-										placeholder: `Search ${products.length.toLocaleString()} products, brands...`,
-										"aria-label": "Search entire catalog",
-										className: "w-full pl-10 pr-8 py-2 text-sm bg-white border border-[#E7DFD2] rounded-xl text-[#1C1917] placeholder:text-[#A89F91] focus:outline-none focus:border-[#8B5E34] focus:ring-1 focus:ring-[#8B5E34] transition-all duration-150"
-									}),
-									globalSearchQuery && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
-										onClick: () => setGlobalSearchQuery(""),
-										"aria-label": "Clear search query",
-										className: "absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-[#8C8277] hover:text-[#1C1917] rounded cursor-pointer",
-										children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" })
+										onClick: () => {
+											setMobileSearchOpen(false);
+											setMobileMenuOpen(true);
+										},
+										"aria-label": "Open categories menu",
+										className: "w-11 h-11 flex items-center justify-center text-[#4E3629] hover:bg-[#F4EDE3] rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341]",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(Menu, { className: "w-5 h-5" })
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => navigateToView("home"),
+										"aria-label": "USHop project — Home",
+										className: "group py-1 px-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] cursor-pointer",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(BrandLogo, { size: "sm" })
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => setMobileSearchOpen((open) => !open),
+										"aria-label": mobileSearchOpen ? "Close search" : "Search catalog",
+										"aria-expanded": mobileSearchOpen,
+										className: `w-11 h-11 flex items-center justify-center rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] ${mobileSearchOpen || isSearchingGlobally ? "bg-[#4E3629] text-[#FAF6F0]" : "text-[#4E3629] hover:bg-[#F4EDE3]"}`,
+										children: mobileSearchOpen ? /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-5 h-5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-5 h-5" })
 									})
 								]
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "order-2 sm:order-3 hidden sm:flex items-center gap-2 shrink-0",
-								children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: () => navigateToView("dictionary"),
-									className: "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1C1917] bg-white hover:bg-[#F3ECE1] border border-[#E7DFD2] rounded-xl transition-colors whitespace-nowrap cursor-pointer",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, {
-										className: "w-3.5 h-3.5 text-[#8B5E34]",
-										"aria-hidden": "true"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "A–Z Index" })]
-								})
-							})
-						]
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("main", {
-						className: "flex-1 p-4 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto",
-						children: /* @__PURE__ */ import_jsx_runtime.jsx(AnimatePresence, {
-							mode: "wait",
-							initial: false,
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(motion.div, {
+							/* @__PURE__ */ import_jsx_runtime.jsx(AnimatePresence, { children: mobileSearchOpen && /* @__PURE__ */ import_jsx_runtime.jsx(motion.div, {
 								initial: {
 									opacity: 0,
-									y: 8
+									y: -8
 								},
 								animate: {
 									opacity: 1,
@@ -25251,40 +27473,416 @@ function App() {
 								},
 								exit: {
 									opacity: 0,
-									y: -6
+									y: -8
 								},
 								transition: {
-									duration: .2,
+									duration: .18,
 									ease: VIEW_EASE
 								},
-								children: isSearchingGlobally ? /* @__PURE__ */ import_jsx_runtime.jsx(GlobalSearchResultsView, {
-									query: globalSearchQuery.trim(),
-									products,
-									onClearSearch: () => setGlobalSearchQuery(""),
-									onSelectCategoryTab: (tabId) => navigateToView(tabId),
-									onOpenQcVault: (item) => setQcVaultItem(item)
-								}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
-									activeView === "home" && /* @__PURE__ */ import_jsx_runtime.jsx(HomeView, {
-										products,
-										onSelectCategoryTab: (tabId) => navigateToView(tabId),
-										onOpenDictionary: () => navigateToView("dictionary"),
-										onOpenQcVault: (item) => setQcVaultItem(item)
+								className: "lg:hidden pb-3 pt-1",
+								children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "relative",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx(Search, {
+											className: "w-4 h-4 text-[#9C7350] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none",
+											"aria-hidden": "true"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											ref: mobileSearchInputRef,
+											type: "search",
+											value: globalSearchQuery,
+											onChange: (e) => setGlobalSearchQuery(e.target.value),
+											placeholder: `Search ${products.length.toLocaleString()} items, brands, or IDs...`,
+											"aria-label": "Search entire catalog",
+											className: "w-full min-h-[44px] pl-10 pr-10 py-2.5 text-sm bg-[#FAF6F0] focus:bg-[#FFFDF9] border border-[#DFD1BC] focus:border-[#8F6341] focus:ring-2 focus:ring-[#B68B64]/20 rounded-2xl text-[#2C1E16] placeholder:text-[#A68E7A] focus:outline-none"
+										}),
+										globalSearchQuery && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => setGlobalSearchQuery(""),
+											"aria-label": "Clear search",
+											className: "absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#6B5344] hover:text-[#2C1E16] rounded-full cursor-pointer",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-4 h-4" })
+										})
+									]
+								})
+							}) }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "hidden lg:flex h-[72px] items-center justify-between gap-8",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx(motion.button, {
+										type: "button",
+										whileHover: { scale: 1.015 },
+										whileTap: { scale: .985 },
+										onClick: () => navigateToView("home"),
+										"aria-label": "USHop project — Home",
+										className: "group text-left rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] cursor-pointer",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(BrandLogo, { size: "md" })
 									}),
-									activeView === "dictionary" && /* @__PURE__ */ import_jsx_runtime.jsx(DictionaryView, {
-										products,
-										onSelectCategoryTab: (tabId) => navigateToView(tabId),
-										onOpenQcVault: (item) => setQcVaultItem(item)
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex-1 max-w-xl relative",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx(Search, {
+												className: "w-4 h-4 text-[#9C7350] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none",
+												"aria-hidden": "true"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+												type: "search",
+												value: globalSearchQuery,
+												onChange: (e) => setGlobalSearchQuery(e.target.value),
+												placeholder: `Search ${products.length.toLocaleString()} items, brands, or IDs...`,
+												"aria-label": "Search entire catalog",
+												className: "w-full pl-11 pr-10 py-2.5 text-sm bg-[#FAF6F0] hover:bg-[#F4EDE3] focus:bg-[#FFFDF9] border border-[#E6DAC7] focus:border-[#B68B64] focus:ring-2 focus:ring-[#B68B64]/20 rounded-2xl text-[#2C1E16] placeholder:text-[#A68E7A] focus:outline-none transition-all duration-200"
+											}),
+											globalSearchQuery ? /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+												type: "button",
+												onClick: () => setGlobalSearchQuery(""),
+												"aria-label": "Clear search query",
+												className: "absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#6B5344] hover:text-[#2C1E16] hover:bg-[#EAE0D2]/70 rounded-full cursor-pointer",
+												children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" })
+											}) : isHydratingCatalog ? /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, {
+												className: "w-4 h-4 text-[#8F6341] animate-spin absolute right-3.5 top-1/2 -translate-y-1/2",
+												"aria-hidden": "true"
+											}) : null
+										]
 									}),
-									isCategoryView && /* @__PURE__ */ import_jsx_runtime.jsx(SpreadsheetView, {
-										activeCategory: activeView,
-										products,
-										onSelectCategory: (tabId) => navigateToView(tabId),
-										onOpenQcVault: (item) => setQcVaultItem(item)
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "flex items-center gap-2.5 shrink-0",
+										children: /* @__PURE__ */ import_jsx_runtime.jsxs(motion.a, {
+											href: "https://www.usfans.com/register?ref=USHOP",
+											target: "_blank",
+											rel: "noopener noreferrer",
+											whileHover: { y: -1 },
+											whileTap: { scale: .97 },
+											className: "btn-shine inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#FAF6F0] bg-[#4E3629] hover:bg-[#8F6341] rounded-xl shadow-[0_6px_18px_rgba(78,54,41,0.2)] transition-colors whitespace-nowrap",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, {
+												className: "w-3.5 h-3.5 text-[#DFB990]",
+												"aria-hidden": "true"
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "500€ Coupons" })]
+										})
 									})
-								] })
-							}, viewKey)
-						})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("nav", {
+								"aria-label": "Catalog categories",
+								className: "hidden lg:flex items-center gap-6 border-t border-[#F1E8DC] overflow-x-auto",
+								children: navItems.map((nav) => {
+									const isActive = !isSearchingGlobally && activeView === nav.id;
+									return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => navigateToView(nav.id),
+										className: `relative py-3 text-[13px] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:text-[#8F6341] ${isActive ? "text-[#2C1E16] font-semibold" : "text-[#6B5344] hover:text-[#2C1E16] font-medium"}`,
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: nav.label }),
+											typeof nav.count === "number" && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: `font-mono text-[11px] tabular-nums ${isActive ? "text-[#8F6341] font-semibold" : "text-[#A68E7A]"}`,
+												children: nav.count.toLocaleString()
+											}),
+											isActive && /* @__PURE__ */ import_jsx_runtime.jsx(motion.span, {
+												layoutId: "topNavActiveUnderline",
+												transition: SPRING_NAV,
+												className: "absolute inset-x-0 bottom-0 h-[2px] bg-[#8F6341] rounded-full",
+												"aria-hidden": "true"
+											})
+										]
+									}, nav.id);
+								})
+							})
+						]
+					})
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(AnimatePresence, { children: mobileMenuOpen && /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
+					initial: { opacity: 0 },
+					animate: { opacity: 1 },
+					exit: { opacity: 0 },
+					transition: { duration: .18 },
+					className: "fixed inset-0 z-50 lg:hidden flex items-end",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "fixed inset-0 bg-[#2C1E16]/55 backdrop-blur-xs",
+						onClick: () => setMobileMenuOpen(false)
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs(motion.aside, {
+						"aria-label": "Categories menu",
+						initial: { y: "100%" },
+						animate: { y: 0 },
+						exit: { y: "100%" },
+						transition: {
+							type: "spring",
+							stiffness: 360,
+							damping: 34
+						},
+						className: "relative z-10 w-full max-h-[85vh] bg-[#FFFDF9] rounded-t-[28px] border-t border-[#E6DAC7] shadow-2xl flex flex-col pb-safe",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "pt-3 pb-1 flex justify-center",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "w-10 h-1 rounded-full bg-[#D3C1AD]",
+									"aria-hidden": "true"
+								})
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "px-5 py-3 flex items-center justify-between border-b border-[#EFE6DA]",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(BrandLogo, { size: "sm" }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setMobileMenuOpen(false),
+									"aria-label": "Close menu",
+									className: "w-11 h-11 flex items-center justify-center text-[#6B5344] hover:text-[#2C1E16] hover:bg-[#F4EDE3] rounded-xl cursor-pointer",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-5 h-5" })
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("nav", {
+								className: "flex-1 overflow-y-auto px-4 py-4 space-y-5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "space-y-1.5",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "px-3 text-[11px] font-mono uppercase tracking-[0.14em] text-[#9C7350]",
+											children: "Explore"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => navigateToView("home"),
+											className: `w-full min-h-[48px] flex items-center gap-3 px-3.5 rounded-2xl text-sm font-semibold transition-colors cursor-pointer ${!isSearchingGlobally && activeView === "home" ? "bg-[#4E3629] text-[#FAF6F0]" : "text-[#2C1E16] hover:bg-[#F4EDE3]"}`,
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(House, {
+												className: "w-4 h-4 shrink-0",
+												"aria-hidden": "true"
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Home" })]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => navigateToView("dictionary"),
+											className: `w-full min-h-[48px] flex items-center justify-between px-3.5 rounded-2xl text-sm font-semibold transition-colors cursor-pointer ${!isSearchingGlobally && activeView === "dictionary" ? "bg-[#4E3629] text-[#FAF6F0]" : "text-[#2C1E16] hover:bg-[#F4EDE3]"}`,
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "flex items-center gap-3",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, {
+													className: "w-4 h-4 shrink-0",
+													"aria-hidden": "true"
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "A–Z Brand Index" })]
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-mono text-xs opacity-75",
+												children: "A–Z"
+											})]
+										})
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "space-y-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "px-3 text-[11px] font-mono uppercase tracking-[0.14em] text-[#9C7350]",
+										children: [
+											"Categories (",
+											products.length.toLocaleString(),
+											" items)"
+										]
+									}), CATEGORY_TABS.map((tab) => {
+										const active = !isSearchingGlobally && activeView === tab.id;
+										const Icon = tab.id === "furniture" ? Armchair : Shirt;
+										return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => navigateToView(tab.id),
+											className: `w-full min-h-[48px] flex items-center justify-between px-3.5 rounded-2xl text-sm font-semibold transition-colors cursor-pointer ${active ? "bg-[#4E3629] text-[#FAF6F0]" : "text-[#2C1E16] hover:bg-[#F4EDE3]"}`,
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "flex items-center gap-3 truncate",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
+													className: "w-4 h-4 shrink-0 text-[#B68B64]",
+													"aria-hidden": "true"
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "truncate",
+													children: tab.label
+												})]
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-mono text-xs tabular-nums opacity-75",
+												children: tabCounts[tab.id].toLocaleString()
+											})]
+										}, tab.id);
+									})]
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "p-4 border-t border-[#EFE6DA] bg-[#FAF6F0]",
+								children: /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+									href: "https://www.usfans.com/register?ref=USHOP",
+									target: "_blank",
+									rel: "noopener noreferrer",
+									className: "btn-shine w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#FAF6F0] bg-[#4E3629] hover:bg-[#8F6341] rounded-2xl",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Gift, {
+										className: "w-4 h-4 text-[#DFB990]",
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Claim 500€ USFans Coupons" })]
+								})
+							})
+						]
 					})]
+				}) }),
+				/* @__PURE__ */ import_jsx_runtime.jsx("main", {
+					className: "flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 pb-24 lg:pb-10",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(AnimatePresence, {
+						mode: "wait",
+						initial: false,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(motion.div, {
+							initial: {
+								opacity: 0,
+								y: 10
+							},
+							animate: {
+								opacity: 1,
+								y: 0
+							},
+							exit: {
+								opacity: 0,
+								y: -8
+							},
+							transition: {
+								duration: .22,
+								ease: VIEW_EASE
+							},
+							children: isSearchingGlobally ? /* @__PURE__ */ import_jsx_runtime.jsx(GlobalSearchResultsView, {
+								query: globalSearchQuery.trim(),
+								products,
+								onClearSearch: () => setGlobalSearchQuery(""),
+								onSelectCategoryTab: (tabId) => navigateToView(tabId),
+								onQuickView: (item) => setQuickViewItem(item),
+								onOpenQcVault: (item) => setQcVaultItem(item)
+							}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+								activeView === "home" && /* @__PURE__ */ import_jsx_runtime.jsx(HomeView, {
+									products,
+									onSelectCategoryTab: (tabId) => navigateToView(tabId),
+									onOpenDictionary: () => navigateToView("dictionary"),
+									onQuickSearch: handleQuickSearch,
+									onQuickView: (item) => setQuickViewItem(item),
+									onOpenQcVault: (item) => setQcVaultItem(item)
+								}),
+								activeView === "dictionary" && /* @__PURE__ */ import_jsx_runtime.jsx(DictionaryView, {
+									products,
+									onSelectCategoryTab: (tabId) => navigateToView(tabId),
+									onQuickView: (item) => setQuickViewItem(item),
+									onOpenQcVault: (item) => setQcVaultItem(item)
+								}),
+								isCategoryView && /* @__PURE__ */ import_jsx_runtime.jsx(SpreadsheetView, {
+									activeCategory: activeView,
+									products,
+									onSelectCategory: (tabId) => navigateToView(tabId),
+									onQuickView: (item) => setQuickViewItem(item),
+									onOpenQcVault: (item) => setQcVaultItem(item)
+								})
+							] })
+						}, viewKey)
+					})
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("footer", {
+					className: "hidden lg:block mt-8 border-t border-[#E8DEC9] bg-[#FFFDF9]",
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "max-w-[1440px] mx-auto px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6B5344]",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-4",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(BrandLogo, { size: "sm" }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-[#D6C5B3]",
+									"aria-hidden": "true",
+									children: "|"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "font-mono tabular-nums text-[#8E7666]",
+									children: [products.length.toLocaleString(), " verified items"]
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "flex flex-wrap items-center justify-center gap-5",
+							children: CATEGORY_TABS.map((tab) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => navigateToView(tab.id),
+								className: "hover:text-[#2C1E16] font-medium transition-colors cursor-pointer",
+								children: getCategoryMeta(tab.id).label
+							}, tab.id))
+						})]
+					})
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("nav", {
+					"aria-label": "Mobile quick navigation",
+					className: "lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF9]/94 backdrop-blur-xl border-t border-[#E8DEC9] pb-safe shadow-[0_-6px_24px_rgba(44,30,22,0.06)]",
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "grid grid-cols-4 h-[60px] max-w-md mx-auto px-1",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => navigateToView("home"),
+								className: `relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10.5px] font-semibold transition-colors cursor-pointer ${!isSearchingGlobally && activeView === "home" ? "text-[#4E3629]" : "text-[#8E7666]"}`,
+								children: [
+									!isSearchingGlobally && activeView === "home" && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "absolute top-0 w-8 h-[2.5px] rounded-full bg-[#B68B64]",
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx(House, {
+										className: "w-[20px] h-[20px]",
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Home" })
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => {
+									setMobileSearchOpen(false);
+									setMobileMenuOpen(true);
+								},
+								className: `relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10.5px] font-semibold transition-colors cursor-pointer ${!isSearchingGlobally && isCategoryView ? "text-[#4E3629]" : "text-[#8E7666]"}`,
+								children: [
+									!isSearchingGlobally && isCategoryView && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "absolute top-0 w-8 h-[2.5px] rounded-full bg-[#B68B64]",
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx(LayoutGrid, {
+										className: "w-[20px] h-[20px]",
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Categories" })
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => {
+									setMobileMenuOpen(false);
+									setMobileSearchOpen(true);
+									window.scrollTo({
+										top: 0,
+										behavior: "smooth"
+									});
+								},
+								className: `relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10.5px] font-semibold transition-colors cursor-pointer ${mobileSearchOpen || isSearchingGlobally ? "text-[#4E3629]" : "text-[#8E7666]"}`,
+								children: [
+									(mobileSearchOpen || isSearchingGlobally) && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "absolute top-0 w-8 h-[2.5px] rounded-full bg-[#B68B64]",
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx(Search, {
+										className: "w-[20px] h-[20px]",
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Search" })
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => navigateToView("dictionary"),
+								className: `relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10.5px] font-semibold transition-colors cursor-pointer ${!isSearchingGlobally && activeView === "dictionary" ? "text-[#4E3629]" : "text-[#8E7666]"}`,
+								children: [
+									!isSearchingGlobally && activeView === "dictionary" && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "absolute top-0 w-8 h-[2.5px] rounded-full bg-[#B68B64]",
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, {
+										className: "w-[20px] h-[20px]",
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "A–Z Index" })
+								]
+							})
+						]
+					})
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ProductQuickViewModal, {
+					item: quickViewItem,
+					onClose: () => setQuickViewItem(null),
+					onOpenQcVault: (item) => setQcVaultItem(item),
+					onSelectCategory: (tabId) => navigateToView(tabId)
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx(QcVaultModal, {
 					item: qcVaultItem,
@@ -25336,4 +27934,4 @@ var AppErrorBoundary = class extends import_react$1.Component {
 	}
 };
 import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ import_jsx_runtime.jsx(AppErrorBoundary, { children: /* @__PURE__ */ import_jsx_runtime.jsx(App, {}) }));
-export { clamp as $, notifyLayoutAnimationStart as A, getSpringOptions as B, getValueTransition as C, compositorLayers as D, transformProps as E, px as F, circOut as G, calcGeneratorDuration as H, isCSSVariableToken as I, SubscriptionManager as J, millisecondsToSeconds as K, cancelFrame as L, analyseComplexValue as M, buildTransformer as N, isRepainting as O, percent as P, isObject as Q, frame as R, startValueAnimation as S, getTransformComposition as T, time as U, spring as V, frameData as W, pipe as X, progress as Y, noop as Z, addToScope as _, extractEventInfo as a, addValueToWillChange as b, addDomEvent as c, microtask as d, addUniqueItem as et, measureViewportBox as f, createDelta as g, createBox as h, addPointerInfo as i, mixNumber as j, transformGroups as k, resolveMotionValue as l, convertBoxToBoundingBox as m, Feature as n, require_jsx_runtime as nt, isPrimaryPointer as o, convertBoundingBoxToBox as p, secondsToMilliseconds as q, isDragging as r, require_react as rt, rootProjectionNode as s, earlyPress as t, removeItem as tt, scaleCorrectors as u, bindToScope as v, motionValue as w, getVariableValue as x, getOptimisedAppearId as y, frameSteps as z };
+export { noop as $, isRepainting as A, frame as B, getVariableValue as C, getTransformComposition as D, motionValue as E, buildTransformer as F, time as G, getSpringOptions as H, percent as I, millisecondsToSeconds as J, frameData as K, px as L, notifyLayoutAnimationStart as M, mixNumber as N, transformProps as O, analyseComplexValue as P, pipe as Q, isCSSVariableToken as R, addValueToWillChange as S, getValueTransition as T, spring as U, frameSteps as V, calcGeneratorDuration as W, SubscriptionManager as X, secondsToMilliseconds as Y, progress as Z, createDelta as _, extractEventInfo as a, __toESM as at, isSVGElement as b, addDomEvent as c, scaleCorrectors as d, clamp as et, microtask as f, createBox as g, convertBoxToBoundingBox as h, addPointerInfo as i, require_react as it, transformGroups as j, compositorLayers as k, asNumber as l, convertBoundingBoxToBox as m, Feature as n, removeItem as nt, isPrimaryPointer as o, measureViewportBox as p, circOut as q, isDragging as r, require_jsx_runtime as rt, rootProjectionNode as s, earlyPress as t, addUniqueItem as tt, resolveMotionValue as u, addToScope as v, startValueAnimation as w, getOptimisedAppearId as x, bindToScope as y, cancelFrame as z };
