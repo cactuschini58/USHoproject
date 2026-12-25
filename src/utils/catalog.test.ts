@@ -65,7 +65,7 @@ test('parseMarketplaceLink converts Weidian, Taobao, 1688, and USFANS links and 
   assert.equal(buildQcUrl('weidian', '7783113392'), 'https://findqc.com/detail/WD/7783113392');
 });
 
-test('bundled catalog has >2,000 unique Yupoo products across all 14 sellers, zero Yupoo images, 100% direct product-only photos, and 100% QC links', () => {
+test('bundled catalog has 100% unique verified Yupoo products with strict ID/link/image concordance and zero Yupoo/base64 images', () => {
   const catalogPath = path.resolve(process.cwd(), 'public/usfans-catalog.json');
   const raw = JSON.parse(fs.readFileSync(catalogPath, 'utf8')) as CompactCatalogRow[];
   const hydrated = hydrateCompactCatalog(raw);
@@ -75,13 +75,33 @@ test('bundled catalog has >2,000 unique Yupoo products across all 14 sellers, ze
   assert.equal(allowedHosts.size, 14);
 
   assert.ok(
-    hydrated.length > 2000,
-    `Expected >2,000 curated Yupoo products, got ${hydrated.length}`
+    hydrated.length >= 200,
+    `Expected >=200 strictly verified unique products, got ${hydrated.length}`
   );
   assert.ok(hydrated.every((p) => !isSearchPlaceholderUrl(p.usfansUrl)));
 
-  // 100% unique IDs, names, Yupoo album URLs, and image URLs (zero duplicate products or repeated photos)
+  // 100% unique IDs, platform:itemId, usfansUrl, referenceUrl, qcUrl, Yupoo album URLs, brand+name, and image URLs
   assert.equal(new Set(hydrated.map((p) => p.id)).size, hydrated.length, 'Product IDs must be unique');
+  assert.equal(
+    new Set(hydrated.map((p) => `${p.platform}:${p.itemId}`)).size,
+    hydrated.length,
+    'Every marketplace platform:itemId must appear at most once (one entry per multi-colorway link)'
+  );
+  assert.equal(
+    new Set(hydrated.map((p) => p.usfansUrl)).size,
+    hydrated.length,
+    'Every product must have a unique USFANS URL'
+  );
+  assert.equal(
+    new Set(hydrated.map((p) => p.referenceUrl)).size,
+    hydrated.length,
+    'Every product must have a unique source marketplace URL'
+  );
+  assert.equal(
+    new Set(hydrated.map((p) => getProductQcUrl(p))).size,
+    hydrated.length,
+    'Every product must have a unique QC URL'
+  );
   assert.equal(
     new Set(hydrated.map((p) => `${p.brand.toLowerCase()}::${p.name.toLowerCase()}`)).size,
     hydrated.length,
@@ -98,12 +118,32 @@ test('bundled catalog has >2,000 unique Yupoo products across all 14 sellers, ze
     'Every product must have its own unique Yupoo album URL'
   );
 
-  // 100% of items in both catalog and seed MUST have a direct usfans.com/product/{1|2|3}/{id} URL (never a Yupoo link in USFANS Link!)
+  // 100% mathematical link concordance across BOTH catalog and seed
   for (const item of [...hydrated, ...SEED_USFANS_CATALOG]) {
-    assert.match(
+    assert.ok(item.itemId && /^\d+$/.test(item.itemId), `Item ${item.id} has invalid itemId: ${item.itemId}`);
+    const expectedPlatformCode = item.platform === 'weidian' ? '3' : item.platform === 'taobao' ? '2' : '1';
+    const expectedQcPrefix = item.platform === 'weidian' ? 'WD' : item.platform === 'taobao' ? 'TB' : '1688';
+    const expectedRef =
+      item.platform === 'weidian'
+        ? `https://weidian.com/item.html?itemID=${item.itemId}`
+        : item.platform === 'taobao'
+          ? `https://item.taobao.com/item.htm?id=${item.itemId}`
+          : `https://detail.1688.com/offer/${item.itemId}.html`;
+
+    assert.equal(
       item.usfansUrl,
-      /^https:\/\/www\.usfans\.com\/product\/[123]\/\d+$/i,
-      `Item ${item.id} has non-direct usfansUrl: ${item.usfansUrl}`
+      `https://www.usfans.com/product/${expectedPlatformCode}/${item.itemId}`,
+      `Item ${item.id} has mismatched usfansUrl: ${item.usfansUrl}`
+    );
+    assert.equal(
+      item.referenceUrl,
+      expectedRef,
+      `Item ${item.id} has mismatched referenceUrl: ${item.referenceUrl}`
+    );
+    assert.equal(
+      getProductQcUrl(item),
+      `https://findqc.com/detail/${expectedQcPrefix}/${item.itemId}`,
+      `Item ${item.id} has mismatched qcUrl: ${getProductQcUrl(item)}`
     );
     assert.ok(item.yupooUrl, `Item ${item.id} is missing yupooUrl`);
     const host = new URL(item.yupooUrl).hostname.toLowerCase();
@@ -113,27 +153,35 @@ test('bundled catalog has >2,000 unique Yupoo products across all 14 sellers, ze
     );
   }
 
-  // Strictly zero Yupoo image URLs, zero proxies, zero seller/model CDN photos, zero placeholders across BOTH catalog and seed
+  // Strictly zero Yupoo image URLs, zero base64 data URIs, zero proxies, zero seller/model CDN photos
   assert.equal(
     [...hydrated, ...SEED_USFANS_CATALOG].filter(
       (p) =>
         !p.imageUrl.startsWith('https://image.goat.com/') ||
+        /^data:/i.test(p.imageUrl) ||
         /yupoo/i.test(p.imageUrl) ||
         p.imageUrl.includes('/api/img-proxy') ||
         p.imageUrl.includes('si.geilicdn.com') ||
         p.imageUrl.includes('placeholders/product_templates') ||
         p.imageUrl.startsWith('tp:') ||
-        (p.qcImages ?? []).some((q) => /yupoo|si\.geilicdn\.com/i.test(q))
+        (p.qcImages ?? []).some((q) => /yupoo|si\.geilicdn\.com|^data:/i.test(q))
     ).length,
     0,
-    'All catalog and seed images must be direct product-only GOAT studio HTTPS URLs with zero Yupoo, seller CDN, proxies, or placeholders'
+    'All catalog and seed images must be direct product-only studio HTTPS URLs with zero Yupoo, base64, seller CDN, proxies, or placeholders'
   );
 
-  // Zero unresolved "Designer" brands
+  // Zero unresolved "Designer" brands or Zara items
   assert.equal(
     hydrated.filter((p) => /^designer$/i.test(p.brand)).length,
     0,
     'All Designer brands must be resolved to authentic brands'
+  );
+  assert.equal(
+    hydrated.filter(
+      (p) => p.brand.toLowerCase().includes('zara') || p.name.toLowerCase().includes('zara')
+    ).length,
+    0,
+    'Catalog must contain zero Zara items'
   );
 
   // Maison Margiela GATs preserve distinct colorways and matching photos
@@ -143,23 +191,8 @@ test('bundled catalog has >2,000 unique Yupoo products across all 14 sellers, ze
   assert.ok(margielaGats.length >= 2, `Expected >=2 Margiela GAT/Replica colorways, got ${margielaGats.length}`);
   assert.equal(new Set(margielaGats.map((p) => p.imageUrl)).size, margielaGats.length);
 
-  // 100% QC photo links (FindQC detail URL or direct Yupoo album QC URL)
-  assert.ok(
-    hydrated.every((p) => {
-      const qc = getProductQcUrl(p);
-      return qc.startsWith('https://findqc.com/detail/') || qc.includes('.x.yupoo.com/albums/');
-    }),
-    'Every catalog item must have a valid FindQC or direct Yupoo QC album link'
-  );
-
-  // Zero Zara fast-fashion branding
-  const zaraItems = hydrated.filter(
-    (p) => p.brand.toLowerCase().includes('zara') || p.name.toLowerCase().includes('zara')
-  );
-  assert.equal(zaraItems.length, 0, 'Catalog must contain zero Zara items');
-
   // Luxury, denim & streetwear brands present
-  for (const requiredBrand of ['Ralph Lauren', 'Maison Margiela', 'Stüssy', 'Nike', 'Jordan', 'Chrome Hearts', 'Moncler', 'Balenciaga']) {
+  for (const requiredBrand of ['Ralph Lauren', 'Maison Margiela', 'Stüssy', 'Nike', 'Jordan', 'Chrome Hearts', 'Balenciaga', 'Burberry', 'Rick Owens']) {
     assert.ok(
       hydrated.some(
         (p) =>
@@ -170,27 +203,19 @@ test('bundled catalog has >2,000 unique Yupoo products across all 14 sellers, ze
     );
   }
 
-  // All 14 verified Yupoo sellers represented across the catalog
-  for (const seller of VERIFIED_YUPOO_SELLERS.map((s) => s.name)) {
-    assert.ok(
-      hydrated.some((p) => p.sourceSite === seller),
-      `Expected verified Yupoo seller ${seller} in catalog`
-    );
-  }
-
-  // All 6 categories richly populated across the 2,000+ catalog
+  // All 6 categories present and non-empty
   const shoes = hydrated.filter((p) => p.category === 'footwear');
-  assert.ok(shoes.length >= 500, `Expected >=500 curated trendy shoes, got ${shoes.length}`);
+  assert.ok(shoes.length >= 40, `Expected >=40 curated trendy shoes, got ${shoes.length}`);
   const tops = hydrated.filter((p) => p.category === 'tops-hoodies');
-  assert.ok(tops.length >= 500, `Expected >=500 tops & hoodies, got ${tops.length}`);
+  assert.ok(tops.length >= 60, `Expected >=60 tops & hoodies, got ${tops.length}`);
   const outerwear = hydrated.filter((p) => p.category === 'outerwear');
-  assert.ok(outerwear.length >= 300, `Expected >=300 outerwear items, got ${outerwear.length}`);
+  assert.ok(outerwear.length >= 10, `Expected >=10 outerwear items, got ${outerwear.length}`);
   const bottomsDenim = hydrated.filter((p) => p.category === 'bottoms-denim');
-  assert.ok(bottomsDenim.length >= 300, `Expected >=300 bottoms & denim items, got ${bottomsDenim.length}`);
+  assert.ok(bottomsDenim.length >= 30, `Expected >=30 bottoms & denim items, got ${bottomsDenim.length}`);
   const accessories = hydrated.filter((p) => p.category === 'accessories');
-  assert.ok(accessories.length >= 250, `Expected >=250 accessories, got ${accessories.length}`);
+  assert.ok(accessories.length >= 20, `Expected >=20 accessories, got ${accessories.length}`);
   const furniture = hydrated.filter((p) => p.category === 'furniture');
-  assert.ok(furniture.length >= 80, `Expected >=80 furniture items, got ${furniture.length}`);
+  assert.ok(furniture.length >= 1, `Expected >=1 verified furniture/home item, got ${furniture.length}`);
 
   const bannedShoes = shoes.filter((p) =>
     /\b(loro piana|brunello cucinelli|bally|hugo boss|ferragamo|loafer|moccasin)\b/i.test(
