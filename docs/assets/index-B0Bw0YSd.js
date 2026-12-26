@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-DQA7mklI.js","./measure-DrZNJvBj.js","./drag-measure-sjLQjxya.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-gqdZ8R-z.js","./measure-C0cOhryq.js","./drag-measure-DX62rHAg.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -21868,7 +21868,7 @@ var __vitePreloadThunk = (factory, deps, importerUrl) => __vitePreload(factory, 
 var featureLoaders = {
 	layout: {
 		keys: ["layout"],
-		load: () => __vitePreloadThunk(() => import("./layout-fetched-DQA7mklI.js").then((m) => () => m.layout), __vite__mapDeps([0,1]), import.meta.url)
+		load: () => __vitePreloadThunk(() => import("./layout-fetched-gqdZ8R-z.js").then((m) => () => m.layout), __vite__mapDeps([0,1]), import.meta.url)
 	},
 	drag: {
 		keys: ["drag", "pan"],
@@ -21876,7 +21876,7 @@ var featureLoaders = {
 		* A press made before the code arrives starts a drag once it does.
 		*/
 		whileLoading: watchEarlyPresses,
-		load: () => __vitePreloadThunk(() => import("./drag-measure-sjLQjxya.js").then((m) => () => m.dragMeasure), __vite__mapDeps([2,1]), import.meta.url)
+		load: () => __vitePreloadThunk(() => import("./drag-measure-DX62rHAg.js").then((m) => () => m.dragMeasure), __vite__mapDeps([2,1]), import.meta.url)
 	}
 };
 // node_modules/framer-motion/dist/es/render/components/motion-async/proxy.mjs
@@ -27371,7 +27371,7 @@ function App() {
 	});
 	import_react$1.useEffect(() => {
 		let cancelled = false;
-		fetch(`./usfans-catalog.json?v=verified-v18`).then((res) => res.ok ? res.json() : null).then((catalogRows) => {
+		fetch(`./usfans-catalog.json?v=verified-v21`).then((res) => res.ok ? res.json() : null).then((catalogRows) => {
 			if (cancelled) return;
 			if (Array.isArray(catalogRows) && catalogRows.length > 0) setProducts(hydrateCompactCatalog(catalogRows));
 		}).catch(() => {}).finally(() => {

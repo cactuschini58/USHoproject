@@ -75,8 +75,8 @@ test('bundled catalog has 100% unique verified Yupoo products with strict ID/lin
   assert.equal(allowedHosts.size, 14);
 
   assert.ok(
-    hydrated.length >= 1050,
-    `Expected >=1050 visually-verified unique marketplace products, got ${hydrated.length}`
+    hydrated.length >= 2050,
+    `Expected >=2050 visually-verified unique marketplace products, got ${hydrated.length}`
   );
   assert.ok(hydrated.every((p) => !isSearchPlaceholderUrl(p.usfansUrl)));
 
@@ -215,7 +215,7 @@ test('bundled catalog has 100% unique verified Yupoo products with strict ID/lin
   const accessories = hydrated.filter((p) => p.category === 'accessories');
   assert.ok(accessories.length >= 10, `Expected >=10 accessories, got ${accessories.length}`);
   const furniture = hydrated.filter((p) => p.category === 'furniture');
-  assert.ok(furniture.length >= 1, `Expected >=1 verified furniture/home item, got ${furniture.length}`);
+  assert.ok(furniture.length >= 6, `Expected >=6 verified furniture/home items, got ${furniture.length}`);
 
   const bannedShoes = shoes.filter((p) =>
     /\b(bally|hugo boss)\b/i.test(`${p.brand} ${p.name}`)
