@@ -9,7 +9,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import type { CategoryTabId, ProductItem } from '../types/catalog';
-import { CATEGORY_TABS, formatCurrency, getTopBrands } from '../utils/catalog';
+import { CATEGORY_TABS, VERIFIED_YUPOO_SELLERS, formatCurrency, getTopBrands } from '../utils/catalog';
 import { ProductCard } from './ProductCard';
 
 const USFANS_COUPON_URL = 'https://www.usfans.com/register?ref=USHOP';
@@ -181,7 +181,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             {/* Clean unboxed editorial kicker with delicate light-brown hairline */}
             <div className="flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs font-medium tracking-[0.13em] uppercase text-[#8F6341]">
               <span className="w-6 sm:w-7 h-px bg-[#C7A17B]" aria-hidden="true" />
-              <span>Curated Catalog · 14 Verified Sellers</span>
+              <span>Curated Catalog · {VERIFIED_YUPOO_SELLERS.length} Verified Sellers</span>
             </div>
 
             <div className="space-y-2.5 sm:space-y-3.5">

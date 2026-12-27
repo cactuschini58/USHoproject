@@ -1,0 +1,112 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: deny all unmatched paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSessionId(id) {
+      return id is string && id.size() >= 8 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSiteMetric(data) {
+      return data.keys().hasAll(['totalVisits', 'uniqueVisitors', 'updatedAt'])
+        && data.keys().hasOnly(['totalVisits', 'uniqueVisitors', 'updatedAt'])
+        && data.totalVisits is int
+        && data.totalVisits >= 1
+        && data.uniqueVisitors is int
+        && data.uniqueVisitors >= 0
+        && data.uniqueVisitors <= data.totalVisits
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidActiveSession(data, sessionId) {
+      return data.keys().hasAll(['sessionId', 'active', 'currentSection', 'deviceType', 'startedAt', 'lastSeenAt'])
+        && data.keys().hasOnly(['sessionId', 'active', 'currentSection', 'deviceType', 'startedAt', 'lastSeenAt'])
+        && data.sessionId is string
+        && data.sessionId == sessionId
+        && data.sessionId.size() >= 8
+        && data.sessionId.size() <= 64
+        && data.sessionId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.active is bool
+        && data.currentSection is string
+        && data.currentSection.size() >= 1
+        && data.currentSection.size() <= 40
+        && data.currentSection.matches('^[a-z0-9\\-]+$')
+        && data.deviceType is string
+        && data.deviceType.size() >= 6
+        && data.deviceType.size() <= 7
+        && (data.deviceType == 'desktop' || data.deviceType == 'mobile')
+        && data.startedAt is timestamp
+        && data.lastSeenAt is timestamp;
+    }
+
+    // Singleton global traffic counters (zero PII, strictly monotonic +1 increments)
+    match /site_metrics/{metricId} {
+      allow get: if isValidId(metricId) && metricId == 'global';
+      allow list: if false;
+
+      allow create: if isValidId(metricId)
+        && metricId == 'global'
+        && isValidSiteMetric(incoming())
+        && incoming().totalVisits == 1
+        && (incoming().uniqueVisitors == 0 || incoming().uniqueVisitors == 1)
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(metricId)
+        && metricId == 'global'
+        && isValidSiteMetric(incoming())
+        && (
+          // Action: RecordVisit
+          incoming().diff(existing()).affectedKeys().hasOnly(['totalVisits', 'uniqueVisitors', 'updatedAt'])
+          && incoming().totalVisits == existing().totalVisits + 1
+          && (
+            incoming().uniqueVisitors == existing().uniqueVisitors
+            || incoming().uniqueVisitors == existing().uniqueVisitors + 1
+          )
+          && incoming().updatedAt == request.time
+        );
+
+      allow delete: if false;
+    }
+
+    // Anonymous active presence heartbeats (zero PII, strict schema & server timestamps)
+    match /active_sessions/{sessionId} {
+      allow get: if isValidSessionId(sessionId);
+      allow list: if resource.data.active == true;
+
+      allow create: if isValidSessionId(sessionId)
+        && isValidActiveSession(incoming(), sessionId)
+        && incoming().active == true
+        && incoming().startedAt == request.time
+        && incoming().lastSeenAt == request.time;
+
+      allow update: if isValidSessionId(sessionId)
+        && isValidActiveSession(incoming(), sessionId)
+        && incoming().sessionId == existing().sessionId
+        && incoming().deviceType == existing().deviceType
+        && incoming().startedAt == existing().startedAt
+        && incoming().lastSeenAt == request.time
+        && (
+          // Action: HeartbeatOrExit
+          incoming().diff(existing()).affectedKeys().hasOnly(['active', 'currentSection', 'lastSeenAt'])
+        );
+
+      allow delete: if isValidSessionId(sessionId);
+    }
+  }
+}

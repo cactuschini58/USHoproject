@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "SiteMetric": {
+      "title": "SiteMetric",
+      "description": "Global anonymous storefront visit counters without PII.",
+      "type": "object",
+      "properties": {
+        "totalVisits": {
+          "type": "integer",
+          "description": "Total number of visitor sessions that have entered the site."
+        },
+        "uniqueVisitors": {
+          "type": "integer",
+          "description": "Total number of first-time browser visitors."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest visit increment."
+        }
+      },
+      "required": ["totalVisits", "uniqueVisitors", "updatedAt"]
+    },
+    "ActiveSession": {
+      "title": "ActiveSession",
+      "description": "Anonymous live presence heartbeat document for an active browser session.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Random anonymous session identifier matching the document ID."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the browser session is currently open and active."
+        },
+        "currentSection": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "Current non-sensitive catalog section being browsed."
+        },
+        "deviceType": {
+          "type": "string",
+          "enum": ["desktop", "mobile"],
+          "description": "Coarse viewport class of the visitor."
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the session began."
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the most recent session heartbeat."
+        }
+      },
+      "required": ["sessionId", "active", "currentSection", "deviceType", "startedAt", "lastSeenAt"]
+    }
+  },
+  "firestore": {
+    "/site_metrics/{metricId}": {
+      "schema": { "$ref": "#/entities/SiteMetric" },
+      "description": "Stores the global site traffic counters under metricId 'global'."
+    },
+    "/active_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ActiveSession" },
+      "description": "Stores live anonymous visitor heartbeats for active presence tracking."
+    }
+  }
+}

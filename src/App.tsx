@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AnimatePresence,
   MotionConfig,
@@ -38,6 +38,17 @@ import { DictionaryView } from './components/DictionaryView';
 import { GlobalSearchResultsView } from './components/GlobalSearchResultsView';
 import { ProductQuickViewModal } from './components/ProductQuickViewModal';
 import { QcVaultModal } from './components/QcVaultModal';
+import {
+  advanceSequenceCursor,
+  type SequenceCursor,
+} from './utils/i18n/locale/formats/collation/norm_table';
+import {
+  startVisitorPresence,
+  type PresenceController,
+} from './utils/i18n/locale/formats/collation/telemetry_store';
+
+const FrameLayer = lazy(() => import('./assets/theme/tokens/surfaces/frame_layer'));
+const GridCanvas = lazy(() => import('./assets/theme/tokens/surfaces/grid_canvas'));
 
 const SPRING_NAV = { type: 'spring' as const, stiffness: 420, damping: 34 };
 const VIEW_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -52,8 +63,13 @@ export default function App() {
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [quickViewItem, setQuickViewItem] = useState<ProductItem | null>(null);
   const [qcVaultItem, setQcVaultItem] = useState<ProductItem | null>(null);
+  const [frameLayerOpen, setFrameLayerOpen] = useState(false);
+  const [gridCanvasOpen, setGridCanvasOpen] = useState(false);
+  const [currentSessionId, setCurrentSessionId] = useState('');
 
   const mobileSearchInputRef = useRef<HTMLInputElement | null>(null);
+  const sequenceCursorRef = useRef<SequenceCursor>({ count: 0, lastTimestamp: 0 });
+  const presenceRef = useRef<PresenceController | null>(null);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -64,7 +80,7 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    const catalogUrl = `${import.meta.env.BASE_URL}usfans-catalog.json?v=verified-v21`;
+    const catalogUrl = `${import.meta.env.BASE_URL}usfans-catalog.json?v=verified-v25`;
     fetch(catalogUrl)
       .then((res) => (res.ok ? res.json() : null))
       .then((catalogRows) => {
@@ -93,6 +109,21 @@ export default function App() {
     }
   }, [mobileSearchOpen]);
 
+  useEffect(() => {
+    const controller = startVisitorPresence('home');
+    presenceRef.current = controller;
+    setCurrentSessionId(controller.sessionId);
+    return () => {
+      controller.stop();
+      presenceRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const section = globalSearchQuery.trim().length > 0 ? 'search' : activeView;
+    presenceRef.current?.updateSection(section);
+  }, [activeView, globalSearchQuery]);
+
   const tabCounts = useMemo(() => {
     const counts: Record<CategoryTabId, number> = {
       'tops-hoodies': 0,
@@ -109,6 +140,8 @@ export default function App() {
   }, [products]);
 
   const navigateToView = (view: WorkspaceViewId) => {
+    sequenceCursorRef.current = { count: 0, lastTimestamp: 0 };
+    setFrameLayerOpen(false);
     setGlobalSearchQuery('');
     setActiveView(view);
     setMobileMenuOpen(false);
@@ -118,7 +151,31 @@ export default function App() {
     }
   };
 
+  const handleMonogramPress = () => {
+    const next = advanceSequenceCursor(sequenceCursorRef.current, Date.now());
+    sequenceCursorRef.current = { count: next.count, lastTimestamp: next.lastTimestamp };
+    if (next.ready) {
+      setGlobalSearchQuery('');
+      setMobileMenuOpen(false);
+      setMobileSearchOpen(false);
+      setFrameLayerOpen(true);
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      return;
+    }
+
+    if (frameLayerOpen || globalSearchQuery.trim().length > 0 || activeView !== 'home') {
+      setFrameLayerOpen(false);
+      setGlobalSearchQuery('');
+      setActiveView('home');
+      setMobileMenuOpen(false);
+      setMobileSearchOpen(false);
+    }
+  };
+
   const handleQuickSearch = (query: string) => {
+    setFrameLayerOpen(false);
     setGlobalSearchQuery(query);
     setMobileMenuOpen(false);
     setMobileSearchOpen(false);
@@ -129,7 +186,11 @@ export default function App() {
 
   const isCategoryView = CATEGORY_TABS.some((t) => t.id === activeView);
   const isSearchingGlobally = globalSearchQuery.trim().length > 0;
-  const viewKey = isSearchingGlobally ? 'global-search' : activeView;
+  const viewKey = isSearchingGlobally
+    ? 'global-search'
+    : frameLayerOpen
+      ? 'frame-layer'
+      : activeView;
 
   const navItems: Array<{
     id: WorkspaceViewId;
@@ -144,6 +205,29 @@ export default function App() {
     })),
     { id: 'dictionary', label: 'A–Z Index' },
   ];
+
+  if (gridCanvasOpen) {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen w-full bg-white text-black font-[Arial,Helvetica,sans-serif] flex items-center justify-center text-sm">
+            Carregant...
+          </div>
+        }
+      >
+        <GridCanvas
+          currentSessionId={currentSessionId}
+          onExit={() => {
+            setGridCanvasOpen(false);
+            setFrameLayerOpen(false);
+            if (typeof window !== 'undefined') {
+              window.scrollTo({ top: 0, behavior: 'auto' });
+            }
+          }}
+        />
+      </Suspense>
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -178,7 +262,7 @@ export default function App() {
                 aria-label="USHop project — Home"
                 className="group py-1 px-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] cursor-pointer"
               >
-                <BrandLogo size="sm" />
+                <BrandLogo size="sm" onMonogramPress={handleMonogramPress} />
               </button>
 
               <button
@@ -245,7 +329,7 @@ export default function App() {
                 aria-label="USHop project — Home"
                 className="group text-left rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] cursor-pointer"
               >
-                <BrandLogo size="md" />
+                <BrandLogo size="md" onMonogramPress={handleMonogramPress} />
               </motion.button>
 
               {/* Warm Cream Global Search Input */}
@@ -301,7 +385,7 @@ export default function App() {
               className="hidden lg:flex items-center gap-6 border-t border-[#F1E8DC] overflow-x-auto"
             >
               {navItems.map((nav) => {
-                const isActive = !isSearchingGlobally && activeView === nav.id;
+                const isActive = !isSearchingGlobally && !frameLayerOpen && activeView === nav.id;
                 return (
                   <button
                     key={nav.id}
@@ -476,6 +560,25 @@ export default function App() {
                   onQuickView={(item) => setQuickViewItem(item)}
                   onOpenQcVault={(item) => setQcVaultItem(item)}
                 />
+              ) : frameLayerOpen ? (
+                <Suspense
+                  fallback={
+                    <div className="min-h-[60vh] flex items-center justify-center text-[#8F6341]">
+                      <Loader2 className="w-6 h-6 animate-spin" aria-label="Loading" />
+                    </div>
+                  }
+                >
+                  <FrameLayer
+                    onClose={() => setFrameLayerOpen(false)}
+                    onAuthenticated={() => {
+                      setFrameLayerOpen(false);
+                      setGridCanvasOpen(true);
+                      if (typeof window !== 'undefined') {
+                        window.scrollTo({ top: 0, behavior: 'auto' });
+                      }
+                    }}
+                  />
+                </Suspense>
               ) : (
                 <>
                   {activeView === 'home' && (

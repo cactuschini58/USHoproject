@@ -18,6 +18,7 @@ import {
   getTopBrands,
   hydrateCompactCatalog,
   isSearchPlaceholderUrl,
+  isTransparentCutoutImage,
   paginateItems,
   parseMarketplaceLink,
   parseSheetRowsToProducts,
@@ -70,13 +71,13 @@ test('bundled catalog has 100% unique verified Yupoo products with strict ID/lin
   const raw = JSON.parse(fs.readFileSync(catalogPath, 'utf8')) as CompactCatalogRow[];
   const hydrated = hydrateCompactCatalog(raw);
 
-  assert.equal(VERIFIED_YUPOO_SELLERS.length, 14, 'Expected exactly 14 verified Yupoo sellers');
+  assert.equal(VERIFIED_YUPOO_SELLERS.length, 25, 'Expected exactly 25 verified Yupoo sellers');
   const allowedHosts = new Set(VERIFIED_YUPOO_SELLERS.map((s) => new URL(s.url).hostname.toLowerCase()));
-  assert.equal(allowedHosts.size, 14);
+  assert.equal(allowedHosts.size, 25);
 
   assert.ok(
-    hydrated.length >= 2050,
-    `Expected >=2050 visually-verified unique marketplace products, got ${hydrated.length}`
+    hydrated.length >= 2360,
+    `Expected >=2360 visually-verified unique marketplace products, got ${hydrated.length}`
   );
   assert.ok(hydrated.every((p) => !isSearchPlaceholderUrl(p.usfansUrl)));
 
@@ -153,11 +154,24 @@ test('bundled catalog has 100% unique verified Yupoo products with strict ID/lin
     );
   }
 
-  // Strictly zero Yupoo image URLs, zero base64 data URIs, zero proxies, zero seller/model CDN photos
+  // Strictly zero Yupoo image URLs, zero base64 data URIs, zero proxies, zero seller/model CDN photos, zero legacy slow/blocked watch CDNs
+  const isVerifiedStudioUrl = (url: string) =>
+    url.startsWith('https://image.goat.com/') ||
+    url.startsWith('https://media.rolex.com/') ||
+    url.startsWith('https://media.tudorwatch.com/') ||
+    url.startsWith('https://watchbox-cdn.imgix.net/posted-product-images/') ||
+    url.startsWith('https://content.thewosgroup.com/productimage/');
+
+  assert.equal(isTransparentCutoutImage('https://media.rolex.com/image/upload/test.png'), true);
+  assert.equal(isTransparentCutoutImage('https://media.tudorwatch.com/image/upload/test.png'), true);
+  assert.equal(isTransparentCutoutImage('https://image.goat.com/transform/v1/attachments/test.png'), true);
+  assert.equal(isTransparentCutoutImage('https://watchbox-cdn.imgix.net/posted-product-images/test.png?w=650&fm=webp'), false);
+  assert.equal(isTransparentCutoutImage('https://content.thewosgroup.com/productimage/17351311/17351311_1.jpg'), false);
+
   assert.equal(
     [...hydrated, ...SEED_USFANS_CATALOG].filter(
       (p) =>
-        !p.imageUrl.startsWith('https://image.goat.com/') ||
+        !isVerifiedStudioUrl(p.imageUrl) ||
         /^data:/i.test(p.imageUrl) ||
         /yupoo/i.test(p.imageUrl) ||
         p.imageUrl.includes('/api/img-proxy') ||
@@ -203,19 +217,38 @@ test('bundled catalog has 100% unique verified Yupoo products with strict ID/lin
     );
   }
 
-  // All 6 categories present and non-empty
+  // All 6 categories present with expanded jackets, pants, underwear, socks, scarves & accessories
   const shoes = hydrated.filter((p) => p.category === 'footwear');
   assert.ok(shoes.length >= 40, `Expected >=40 curated trendy shoes, got ${shoes.length}`);
   const tops = hydrated.filter((p) => p.category === 'tops-hoodies');
   assert.ok(tops.length >= 30, `Expected >=30 tops & hoodies, got ${tops.length}`);
   const outerwear = hydrated.filter((p) => p.category === 'outerwear');
-  assert.ok(outerwear.length >= 6, `Expected >=6 outerwear items, got ${outerwear.length}`);
+  assert.ok(outerwear.length >= 300, `Expected >=300 outerwear items, got ${outerwear.length}`);
   const bottomsDenim = hydrated.filter((p) => p.category === 'bottoms-denim');
-  assert.ok(bottomsDenim.length >= 10, `Expected >=10 bottoms & denim items, got ${bottomsDenim.length}`);
+  assert.ok(bottomsDenim.length >= 390, `Expected >=390 bottoms & denim items, got ${bottomsDenim.length}`);
   const accessories = hydrated.filter((p) => p.category === 'accessories');
-  assert.ok(accessories.length >= 10, `Expected >=10 accessories, got ${accessories.length}`);
+  assert.ok(accessories.length >= 300, `Expected >=300 accessories, got ${accessories.length}`);
   const furniture = hydrated.filter((p) => p.category === 'furniture');
   assert.ok(furniture.length >= 6, `Expected >=6 verified furniture/home items, got ${furniture.length}`);
+
+  // All 10 newly integrated Yupoo sellers are represented in the catalog
+  for (const newSeller of [
+    'BaymaxSocks',
+    'LeeMade',
+    'Steven-1989',
+    'RepKingdom',
+    'Godfather-Studio',
+    'KDI220',
+    'AlienStudio',
+    'OGWave',
+    'AmiParis',
+    'SurvivalSource',
+  ]) {
+    assert.ok(
+      hydrated.some((p) => p.sourceSite === newSeller),
+      `Expected products from new verified seller ${newSeller}`
+    );
+  }
 
   const bannedShoes = shoes.filter((p) =>
     /\b(bally|hugo boss)\b/i.test(`${p.brand} ${p.name}`)

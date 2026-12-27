@@ -47,7 +47,7 @@ export const CATEGORY_TABS: CategoryMeta[] = [
     label: 'Accessories',
     sheetTitle: 'Accessories',
     group: 'Clothing',
-    description: 'Bags, backpacks, caps, belts, eyewear, watches, and jewelry.',
+    description: 'Underwear, socks, scarves, bags, caps, beanies, belts, watches, and 925 silver jewelry.',
   },
   {
     id: 'furniture',
@@ -61,7 +61,7 @@ export const CATEGORY_TABS: CategoryMeta[] = [
 export interface VerifiedYupooSeller {
   id: string;
   name: string;
-  specialty: 'Shoes' | 'Clothing' | 'Shoes & Clothing';
+  specialty: 'Shoes' | 'Clothing' | 'Shoes & Clothing' | 'Watches' | 'Accessories' | 'Jewelry' | 'Clothing & Accessories';
   url: string;
   password?: string;
   highlights: string;
@@ -166,6 +166,83 @@ export const VERIFIED_YUPOO_SELLERS: VerifiedYupooSeller[] = [
     url: 'https://aaaajersey.x.yupoo.com/categories',
     password: 'aaaajersey',
     highlights: 'Retro & 2025/26 football jerseys (Yupoo password: aaaajersey)',
+  },
+  {
+    id: 'Fan88888888',
+    name: 'Fan88888888',
+    specialty: 'Watches',
+    url: 'https://fan88888888.x.yupoo.com/categories',
+    highlights: 'Luxury Swiss & French timepieces: Rolex, Omega, Cartier, Patek Philippe, AP, Tudor, IWC, JLC, Breitling & Panerai',
+  },
+  {
+    id: 'BaymaxSocks',
+    name: 'BaymaxSocks',
+    specialty: 'Accessories',
+    url: 'https://baymaxsocks.x.yupoo.com/categories',
+    highlights: 'Boxer briefs, crew socks, beanies, scarves, balaclavas & everyday essentials (Supreme, Calvin Klein, Nike, Chrome Hearts, MM6)',
+  },
+  {
+    id: 'LeeMade',
+    name: 'LeeMade',
+    specialty: 'Clothing & Accessories',
+    url: 'https://leemade.x.yupoo.com/categories',
+    highlights: 'Luxury outerwear & cashmere scarves: Moncler, Burberry, Prada, Stone Island, Palm Angels & Acne Studios',
+  },
+  {
+    id: 'Steven-1989',
+    name: 'Steven-1989',
+    specialty: 'Clothing & Accessories',
+    url: 'https://steven-1989.x.yupoo.com/albums/',
+    highlights: 'Moncler, Canada Goose, Enfants Riches Déprimés, Supreme, Stüssy, BAPE & TNF jackets, pants & backpacks',
+  },
+  {
+    id: 'RepKingdom',
+    name: 'RepKingdom',
+    specialty: 'Clothing & Accessories',
+    url: 'https://repkingdom.x.yupoo.com/categories',
+    highlights: 'Polo Ralph Lauren down jackets, puffers, sweatpants, wool scarves, bear beanies, belts & socks',
+  },
+  {
+    id: 'Godfather-Studio',
+    name: 'Godfather-Studio',
+    specialty: 'Clothing',
+    url: 'https://godfather-studio.x.yupoo.com/categories',
+    highlights: 'Carhartt WIP Detroit jackets, double-knee carpenter pants, bombers, heavyweight denim & ERD',
+  },
+  {
+    id: 'KDI220',
+    name: 'KDI220',
+    specialty: 'Clothing',
+    url: 'https://kdi220.x.yupoo.com/categories',
+    highlights: 'Lacoste & Ralph Lauren varsity/down/track jackets, fleece pants & knitwear',
+  },
+  {
+    id: 'AlienStudio',
+    name: 'AlienStudio',
+    specialty: 'Clothing',
+    url: 'https://alienstudio.x.yupoo.com/categories',
+    highlights: 'Balenciaga, Enfants Riches Déprimés, Stone Island & designer outerwear, denim & wide-leg trousers',
+  },
+  {
+    id: 'OGWave',
+    name: 'OGWave',
+    specialty: 'Accessories',
+    url: 'https://ogwave.x.yupoo.com/categories',
+    highlights: 'Burberry & Prada headwear, Corteiz & luxury scarves, belts & Nike/Supreme socks',
+  },
+  {
+    id: 'AmiParis',
+    name: 'AmiParis',
+    specialty: 'Clothing & Accessories',
+    url: 'https://amiparis.x.yupoo.com/categories',
+    highlights: 'AMI Paris teddy & worker jackets, wool overshirts, embroidered caps & knit hoodies',
+  },
+  {
+    id: 'SurvivalSource',
+    name: 'SurvivalSource',
+    specialty: 'Jewelry',
+    url: 'https://survivalsource.x.yupoo.com/categories',
+    highlights: '925 sterling silver Chrome Hearts necklaces, paper chains, cross pendants & spiked hoop earrings',
   },
 ];
 
@@ -458,6 +535,16 @@ export function isValidHttpUrl(value: string): boolean {
   } catch {
     return false;
   }
+}
+
+export function isTransparentCutoutImage(url?: string): boolean {
+  if (!url) return false;
+  const lower = url.toLowerCase();
+  return (
+    lower.startsWith('https://image.goat.com/') ||
+    lower.startsWith('https://media.rolex.com/') ||
+    lower.startsWith('https://media.tudorwatch.com/')
+  );
 }
 
 export function validateProductDraft(draft: {

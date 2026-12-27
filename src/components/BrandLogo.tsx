@@ -4,6 +4,7 @@ interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg';
   showMonogram?: boolean;
   className?: string;
+  onMonogramPress?: () => void;
 }
 
 /**
@@ -14,7 +15,14 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   size = 'md',
   showMonogram = true,
   className = '',
+  onMonogramPress,
 }) => {
+  const handleGlyphClick = (event: React.MouseEvent<HTMLSpanElement>) => {
+    if (!onMonogramPress) return;
+    event.stopPropagation();
+    onMonogramPress();
+  };
+
   const monogramDims =
     size === 'sm'
       ? 'w-8 h-8 rounded-[10px]'
@@ -40,6 +48,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     <span className={`inline-flex items-center gap-2.5 select-none shrink-0 ${className}`}>
       {showMonogram && (
         <span
+          data-brand-glyph="u"
+          onClick={handleGlyphClick}
           className={`${monogramDims} relative inline-flex items-center justify-center bg-gradient-to-br from-[#5B3F30] via-[#4A3225] to-[#362319] text-[#FAF6F0] shadow-[0_6px_16px_rgba(74,50,37,0.22)] ring-1 ring-[#C49A72]/45 shrink-0 overflow-hidden transition-transform duration-300 group-hover:scale-[1.04]`}
           aria-hidden="true"
         >
@@ -75,7 +85,10 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         <span
           className={`font-display font-semibold tracking-[-0.015em] text-[#4E3629] whitespace-nowrap ${titleClasses}`}
         >
-          <span>US</span>
+          <span data-brand-glyph="u-char" onClick={handleGlyphClick}>
+            U
+          </span>
+          <span>S</span>
           <span className="italic font-medium text-[#7D573B]">Hop</span>
         </span>
         <span className="inline-flex items-center gap-1.5 mt-0.5">

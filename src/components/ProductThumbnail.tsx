@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Image as ImageIcon } from 'lucide-react';
+import { isTransparentCutoutImage } from '../utils/catalog';
 
 interface ProductThumbnailProps {
   src?: string;
@@ -17,9 +18,15 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+
+  const resolvedSrc =
+    src && retryCount > 0 ? `${src}${src.includes('?') ? '&' : '?'}r=${retryCount}` : src;
+  const isTransparent = isTransparentCutoutImage(src);
 
   useLayoutEffect(() => {
     setFailed(false);
+    setRetryCount(0);
     const el = imgRef.current;
     if (el && el.complete && el.naturalWidth > 0) {
       setLoaded(true);
@@ -36,11 +43,11 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
         : 'w-12 h-12';
 
   const hasValidImg = Boolean(
-    src &&
-      (src.startsWith('http') ||
-        src.startsWith('/') ||
-        src.startsWith('./') ||
-        src.startsWith('data:image/')) &&
+    resolvedSrc &&
+      (resolvedSrc.startsWith('http') ||
+        resolvedSrc.startsWith('/') ||
+        resolvedSrc.startsWith('./') ||
+        resolvedSrc.startsWith('data:image/')) &&
       !failed
   );
 
@@ -49,15 +56,21 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
       {!loaded && <div className="absolute inset-0 bg-[#EFE6DA] animate-skeleton" />}
       <img
         ref={imgRef}
-        src={src}
+        src={resolvedSrc}
         alt={alt}
         loading="lazy"
         referrerPolicy="no-referrer"
         onLoad={() => setLoaded(true)}
-        onError={() => setFailed(true)}
+        onError={() => {
+          if (retryCount < 1) {
+            setRetryCount((c) => c + 1);
+          } else {
+            setFailed(true);
+          }
+        }}
         className={`w-full h-full object-contain mix-blend-multiply p-1.5 transition-all duration-300 group-hover:scale-110 ${
-          loaded ? 'opacity-100' : 'opacity-0'
-        }`}
+          isTransparent ? '' : 'brightness-[1.03] contrast-[1.03]'
+        } ${loaded ? 'opacity-100' : 'opacity-0'}`}
       />
     </div>
   ) : (

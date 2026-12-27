@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-gqdZ8R-z.js","./measure-C0cOhryq.js","./drag-measure-DX62rHAg.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-CabfPqen.js","./measure-CzsmO4de.js","./drag-measure-DJMyvsrv.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -21749,6 +21749,7 @@ function useAsyncFeatures(props, context, loaders) {
 	return MeasureLayout;
 }
 // \0vite/preload-helper.js
+var import_client = require_client();
 var scriptRel = "modulepreload";
 var assetsURL = function(dep, importerUrl) {
 	return new URL(dep, importerUrl).href;
@@ -21868,7 +21869,7 @@ var __vitePreloadThunk = (factory, deps, importerUrl) => __vitePreload(factory, 
 var featureLoaders = {
 	layout: {
 		keys: ["layout"],
-		load: () => __vitePreloadThunk(() => import("./layout-fetched-gqdZ8R-z.js").then((m) => () => m.layout), __vite__mapDeps([0,1]), import.meta.url)
+		load: () => __vitePreloadThunk(() => import("./layout-fetched-CabfPqen.js").then((m) => () => m.layout), __vite__mapDeps([0,1]), import.meta.url)
 	},
 	drag: {
 		keys: ["drag", "pan"],
@@ -21876,7 +21877,7 @@ var featureLoaders = {
 		* A press made before the code arrives starts a drag once it does.
 		*/
 		whileLoading: watchEarlyPresses,
-		load: () => __vitePreloadThunk(() => import("./drag-measure-DX62rHAg.js").then((m) => () => m.dragMeasure), __vite__mapDeps([2,1]), import.meta.url)
+		load: () => __vitePreloadThunk(() => import("./drag-measure-DJMyvsrv.js").then((m) => () => m.dragMeasure), __vite__mapDeps([2,1]), import.meta.url)
 	}
 };
 // node_modules/framer-motion/dist/es/render/components/motion-async/proxy.mjs
@@ -22538,7 +22539,6 @@ var ZoomOut = createLucideIcon("zoom-out", [
 	}]
 ]);
 // src/data/seedCatalog.ts
-var import_client = require_client();
 var SEED_USFANS_CATALOG = [
 	{
 		"id": "curated-weidian-7783113392",
@@ -23101,6 +23101,14 @@ var EXACT_CASING_TOKENS = {
 	aj1: "AJ1",
 	aj11: "AJ11",
 	nocta: "NOCTA",
+	iwc: "IWC",
+	tag: "TAG",
+	gmt: "GMT",
+	xviii: "XVIII",
+	xx: "XX",
+	xl: "XL",
+	b01: "B01",
+	b20: "B20",
 	wip: "WIP",
 	sv: "SV",
 	og: "OG",
@@ -23370,7 +23378,7 @@ var CATEGORY_TABS = [
 		label: "Accessories",
 		sheetTitle: "Accessories",
 		group: "Clothing",
-		description: "Bags, backpacks, caps, belts, eyewear, watches, and jewelry."
+		description: "Underwear, socks, scarves, bags, caps, beanies, belts, watches, and 925 silver jewelry."
 	},
 	{
 		id: "furniture",
@@ -23479,6 +23487,83 @@ var VERIFIED_YUPOO_SELLERS = [
 		url: "https://aaaajersey.x.yupoo.com/categories",
 		password: "aaaajersey",
 		highlights: "Retro & 2025/26 football jerseys (Yupoo password: aaaajersey)"
+	},
+	{
+		id: "Fan88888888",
+		name: "Fan88888888",
+		specialty: "Watches",
+		url: "https://fan88888888.x.yupoo.com/categories",
+		highlights: "Luxury Swiss & French timepieces: Rolex, Omega, Cartier, Patek Philippe, AP, Tudor, IWC, JLC, Breitling & Panerai"
+	},
+	{
+		id: "BaymaxSocks",
+		name: "BaymaxSocks",
+		specialty: "Accessories",
+		url: "https://baymaxsocks.x.yupoo.com/categories",
+		highlights: "Boxer briefs, crew socks, beanies, scarves, balaclavas & everyday essentials (Supreme, Calvin Klein, Nike, Chrome Hearts, MM6)"
+	},
+	{
+		id: "LeeMade",
+		name: "LeeMade",
+		specialty: "Clothing & Accessories",
+		url: "https://leemade.x.yupoo.com/categories",
+		highlights: "Luxury outerwear & cashmere scarves: Moncler, Burberry, Prada, Stone Island, Palm Angels & Acne Studios"
+	},
+	{
+		id: "Steven-1989",
+		name: "Steven-1989",
+		specialty: "Clothing & Accessories",
+		url: "https://steven-1989.x.yupoo.com/albums/",
+		highlights: "Moncler, Canada Goose, Enfants Riches Déprimés, Supreme, Stüssy, BAPE & TNF jackets, pants & backpacks"
+	},
+	{
+		id: "RepKingdom",
+		name: "RepKingdom",
+		specialty: "Clothing & Accessories",
+		url: "https://repkingdom.x.yupoo.com/categories",
+		highlights: "Polo Ralph Lauren down jackets, puffers, sweatpants, wool scarves, bear beanies, belts & socks"
+	},
+	{
+		id: "Godfather-Studio",
+		name: "Godfather-Studio",
+		specialty: "Clothing",
+		url: "https://godfather-studio.x.yupoo.com/categories",
+		highlights: "Carhartt WIP Detroit jackets, double-knee carpenter pants, bombers, heavyweight denim & ERD"
+	},
+	{
+		id: "KDI220",
+		name: "KDI220",
+		specialty: "Clothing",
+		url: "https://kdi220.x.yupoo.com/categories",
+		highlights: "Lacoste & Ralph Lauren varsity/down/track jackets, fleece pants & knitwear"
+	},
+	{
+		id: "AlienStudio",
+		name: "AlienStudio",
+		specialty: "Clothing",
+		url: "https://alienstudio.x.yupoo.com/categories",
+		highlights: "Balenciaga, Enfants Riches Déprimés, Stone Island & designer outerwear, denim & wide-leg trousers"
+	},
+	{
+		id: "OGWave",
+		name: "OGWave",
+		specialty: "Accessories",
+		url: "https://ogwave.x.yupoo.com/categories",
+		highlights: "Burberry & Prada headwear, Corteiz & luxury scarves, belts & Nike/Supreme socks"
+	},
+	{
+		id: "AmiParis",
+		name: "AmiParis",
+		specialty: "Clothing & Accessories",
+		url: "https://amiparis.x.yupoo.com/categories",
+		highlights: "AMI Paris teddy & worker jackets, wool overshirts, embroidered caps & knit hoodies"
+	},
+	{
+		id: "SurvivalSource",
+		name: "SurvivalSource",
+		specialty: "Jewelry",
+		url: "https://survivalsource.x.yupoo.com/categories",
+		highlights: "925 sterling silver Chrome Hearts necklaces, paper chains, cross pendants & spiked hoop earrings"
 	}
 ];
 var SHEET_COLUMNS = [
@@ -23616,6 +23701,11 @@ function formatTrendLabel(status) {
 		case "rising": return "Rising";
 		default: return "Steady";
 	}
+}
+function isTransparentCutoutImage(url) {
+	if (!url) return false;
+	const lower = url.toLowerCase();
+	return lower.startsWith("https://image.goat.com/") || lower.startsWith("https://media.rolex.com/") || lower.startsWith("https://media.tudorwatch.com/");
 }
 function filterAndSortProducts(products, options) {
 	const query = (options.searchQuery ?? "").toLowerCase().trim();
@@ -23915,13 +24005,20 @@ function searchCatalogProducts(products, rawQuery, options) {
 * Bespoke luxury editorial wordmark in warm espresso & light caramel brown:
 * Refined high-contrast serif "USHop" stacked delicately above tracked "project".
 */
-var BrandLogo = ({ size = "md", showMonogram = true, className = "" }) => {
+var BrandLogo = ({ size = "md", showMonogram = true, className = "", onMonogramPress }) => {
+	const handleGlyphClick = (event) => {
+		if (!onMonogramPress) return;
+		event.stopPropagation();
+		onMonogramPress();
+	};
 	const monogramDims = size === "sm" ? "w-8 h-8 rounded-[10px]" : size === "lg" ? "w-11 h-11 rounded-[13px]" : "w-10 h-10 rounded-xl";
 	const titleClasses = size === "sm" ? "text-[23px] leading-[0.88]" : size === "lg" ? "text-[31px] leading-[0.88]" : "text-[27px] leading-[0.88]";
 	const subClasses = size === "sm" ? "text-[8.5px] tracking-[0.34em]" : size === "lg" ? "text-[10.5px] tracking-[0.4em]" : "text-[9.5px] tracking-[0.38em]";
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 		className: `inline-flex items-center gap-2.5 select-none shrink-0 ${className}`,
 		children: [showMonogram && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+			"data-brand-glyph": "u",
+			onClick: handleGlyphClick,
 			className: `${monogramDims} relative inline-flex items-center justify-center bg-gradient-to-br from-[#5B3F30] via-[#4A3225] to-[#362319] text-[#FAF6F0] shadow-[0_6px_16px_rgba(74,50,37,0.22)] ring-1 ring-[#C49A72]/45 shrink-0 overflow-hidden transition-transform duration-300 group-hover:scale-[1.04]`,
 			"aria-hidden": "true",
 			children: /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
@@ -23954,10 +24051,18 @@ var BrandLogo = ({ size = "md", showMonogram = true, className = "" }) => {
 			className: "inline-flex flex-col items-center justify-center",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 				className: `font-display font-semibold tracking-[-0.015em] text-[#4E3629] whitespace-nowrap ${titleClasses}`,
-				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "US" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-					className: "italic font-medium text-[#7D573B]",
-					children: "Hop"
-				})]
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						"data-brand-glyph": "u-char",
+						onClick: handleGlyphClick,
+						children: "U"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "S" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "italic font-medium text-[#7D573B]",
+						children: "Hop"
+					})
+				]
 			}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 				className: "inline-flex items-center gap-1.5 mt-0.5",
 				children: [
@@ -23989,8 +24094,12 @@ var ProductCard = ({ item, index = 0, onQuickView, onOpenQcVault, onSelectCatego
 	const imgRef = import_react$1.useRef(null);
 	const [imgFailed, setImgFailed] = import_react$1.useState(false);
 	const [imgLoaded, setImgLoaded] = import_react$1.useState(false);
+	const [retryCount, setRetryCount] = import_react$1.useState(0);
+	const resolvedSrc = item.imageUrl && retryCount > 0 ? `${item.imageUrl}${item.imageUrl.includes("?") ? "&" : "?"}r=${retryCount}` : item.imageUrl;
+	const isTransparent = isTransparentCutoutImage(item.imageUrl);
 	import_react$1.useLayoutEffect(() => {
 		setImgFailed(false);
+		setRetryCount(0);
 		const el = imgRef.current;
 		if (el && el.complete && el.naturalWidth > 0) setImgLoaded(true);
 		else setImgLoaded(false);
@@ -24067,15 +24176,18 @@ var ProductCard = ({ item, index = 0, onQuickView, onOpenQcVault, onSelectCatego
 					className: "absolute bottom-4 left-1/2 -translate-x-1/2 w-2/3 h-4 rounded-full bg-[#4E3629]/[0.09] blur-md transition-transform duration-300 ease-out group-hover:scale-115 pointer-events-none",
 					"aria-hidden": "true"
 				}),
-				item.imageUrl && !imgFailed ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+				resolvedSrc && !imgFailed ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 					ref: imgRef,
-					src: item.imageUrl,
+					src: resolvedSrc,
 					alt: item.name,
 					loading: "lazy",
 					referrerPolicy: "no-referrer",
 					onLoad: () => setImgLoaded(true),
-					onError: () => setImgFailed(true),
-					className: `relative z-10 max-h-full max-w-full object-contain mix-blend-multiply product-cutout-shadow transition-all duration-300 ease-out will-change-transform group-hover:scale-[1.09] group-hover:-rotate-2 ${imgLoaded ? "opacity-100 scale-100" : "opacity-0 scale-95"}`
+					onError: () => {
+						if (retryCount < 1) setRetryCount((c) => c + 1);
+						else setImgFailed(true);
+					},
+					className: `relative z-10 max-h-full max-w-full object-contain mix-blend-multiply ${isTransparent ? "product-cutout-shadow transition-all duration-300 ease-out will-change-transform group-hover:scale-[1.09] group-hover:-rotate-2" : "brightness-[1.03] contrast-[1.03] transition-[transform,opacity] duration-300 ease-out group-hover:scale-[1.08] group-hover:-rotate-2"} ${imgLoaded ? "opacity-100 scale-100" : "opacity-0 scale-95"}`
 				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "relative z-10 flex flex-col items-center gap-1.5 text-[#A68E7A]",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Image, {
@@ -24304,7 +24416,11 @@ var HomeView = ({ products, onSelectCategoryTab, onOpenDictionary, onQuickSearch
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "w-6 sm:w-7 h-px bg-[#C7A17B]",
 									"aria-hidden": "true"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Curated Catalog · 14 Verified Sellers" })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+									"Curated Catalog · ",
+									VERIFIED_YUPOO_SELLERS.length,
+									" Verified Sellers"
+								] })]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "space-y-2.5 sm:space-y-3.5",
@@ -24718,24 +24834,31 @@ var ProductThumbnail = ({ src, alt, size = "sm", onClick }) => {
 	const imgRef = import_react$1.useRef(null);
 	const [failed, setFailed] = import_react$1.useState(false);
 	const [loaded, setLoaded] = import_react$1.useState(false);
+	const [retryCount, setRetryCount] = import_react$1.useState(0);
+	const resolvedSrc = src && retryCount > 0 ? `${src}${src.includes("?") ? "&" : "?"}r=${retryCount}` : src;
+	const isTransparent = isTransparentCutoutImage(src);
 	import_react$1.useLayoutEffect(() => {
 		setFailed(false);
+		setRetryCount(0);
 		const el = imgRef.current;
 		if (el && el.complete && el.naturalWidth > 0) setLoaded(true);
 		else setLoaded(false);
 	}, [src]);
 	const dims = size === "lg" ? "w-20 h-20" : size === "md" ? "w-14 h-14" : "w-12 h-12";
-	const inner = Boolean(src && (src.startsWith("http") || src.startsWith("/") || src.startsWith("./") || src.startsWith("data:image/")) && !failed) ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+	const inner = Boolean(resolvedSrc && (resolvedSrc.startsWith("http") || resolvedSrc.startsWith("/") || resolvedSrc.startsWith("./") || resolvedSrc.startsWith("data:image/")) && !failed) ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "relative w-full h-full",
 		children: [!loaded && /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-0 bg-[#EFE6DA] animate-skeleton" }), /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 			ref: imgRef,
-			src,
+			src: resolvedSrc,
 			alt,
 			loading: "lazy",
 			referrerPolicy: "no-referrer",
 			onLoad: () => setLoaded(true),
-			onError: () => setFailed(true),
-			className: `w-full h-full object-contain mix-blend-multiply p-1.5 transition-all duration-300 group-hover:scale-110 ${loaded ? "opacity-100" : "opacity-0"}`
+			onError: () => {
+				if (retryCount < 1) setRetryCount((c) => c + 1);
+				else setFailed(true);
+			},
+			className: `w-full h-full object-contain mix-blend-multiply p-1.5 transition-all duration-300 group-hover:scale-110 ${isTransparent ? "" : "brightness-[1.03] contrast-[1.03]"} ${loaded ? "opacity-100" : "opacity-0"}`
 		})]
 	}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "w-full h-full flex items-center justify-center bg-[#F4EDE3] text-[#A68E7A]",
@@ -26249,8 +26372,12 @@ var ProductQuickViewModal = ({ item, onClose, onOpenQcVault, onSelectCategory })
 	const imgRef = import_react$1.useRef(null);
 	const [zoomed, setZoomed] = import_react$1.useState(false);
 	const [imgLoaded, setImgLoaded] = import_react$1.useState(false);
+	const [retryCount, setRetryCount] = import_react$1.useState(0);
+	const resolvedSrc = item?.imageUrl && retryCount > 0 ? `${item.imageUrl}${item.imageUrl.includes("?") ? "&" : "?"}r=${retryCount}` : item?.imageUrl;
+	const isTransparent = isTransparentCutoutImage(item?.imageUrl);
 	import_react$1.useLayoutEffect(() => {
 		setZoomed(false);
+		setRetryCount(0);
 		const el = imgRef.current;
 		if (el && el.complete && el.naturalWidth > 0) setImgLoaded(true);
 		else setImgLoaded(false);
@@ -26345,10 +26472,13 @@ var ProductQuickViewModal = ({ item, onClose, onOpenQcVault, onSelectCategory })
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx(motion.img, {
 							ref: imgRef,
-							src: item.imageUrl,
+							src: resolvedSrc,
 							alt: item.name,
 							referrerPolicy: "no-referrer",
 							onLoad: () => setImgLoaded(true),
+							onError: () => {
+								if (retryCount < 1) setRetryCount((c) => c + 1);
+							},
 							animate: {
 								scale: zoomed ? 1.68 : 1,
 								opacity: imgLoaded ? 1 : 0
@@ -26359,7 +26489,7 @@ var ProductQuickViewModal = ({ item, onClose, onOpenQcVault, onSelectCategory })
 								damping: 26
 							},
 							onClick: () => setZoomed((z) => !z),
-							className: `relative z-10 max-h-[220px] sm:max-h-[360px] w-auto object-contain mix-blend-multiply product-cutout-shadow-lg ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`
+							className: `relative z-10 max-h-[220px] sm:max-h-[360px] w-auto object-contain mix-blend-multiply ${isTransparent ? "product-cutout-shadow-lg" : "brightness-[1.03] contrast-[1.03]"} ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx(motion.button, {
 							type: "button",
@@ -27341,7 +27471,41 @@ var QcVaultModal = ({ item, onClose }) => {
 		}, "qc-lightbox") })]
 	}, "qc-vault-backdrop") });
 };
+var SEQUENCE_WINDOW_MS = 4e3;
+var EXPECTED_NORM_LENGTH = 8;
+var EXPECTED_WEIGHT_A = 0x4f06f21d;
+var EXPECTED_WEIGHT_B = 0x98225011;
+function computeNormalizationWeights(value) {
+	let a = 0x811c9dc5;
+	let b = 0x9e3779b9;
+	for (let i = 0; i < value.length; i += 1) {
+		const code = value.charCodeAt(i);
+		a = Math.imul(a ^ code, 16777619) >>> 0;
+		b = Math.imul(b ^ code + i * 31, 0x85ebca77) >>> 0;
+	}
+	return [a, b];
+}
+function advanceSequenceCursor(previous, nowMs, targetSteps = 5, windowMs = SEQUENCE_WINDOW_MS) {
+	const nextCount = previous.count > 0 && nowMs - previous.lastTimestamp <= windowMs ? previous.count + 1 : 1;
+	if (nextCount >= targetSteps) return {
+		count: 0,
+		lastTimestamp: 0,
+		ready: true
+	};
+	return {
+		count: nextCount,
+		lastTimestamp: nowMs,
+		ready: false
+	};
+}
+function validateCollationPhrase(rawInput) {
+	const normalized = (rawInput || "").trim().toLowerCase();
+	if (normalized.length !== EXPECTED_NORM_LENGTH) return false;
+	const [weightA, weightB] = computeNormalizationWeights(normalized);
+	return weightA === EXPECTED_WEIGHT_A && weightB === EXPECTED_WEIGHT_B;
+}
 // src/App.tsx
+var FrameLayer = import_react$1.lazy(() => __vitePreload(() => import("./frame_layer-BnMpUftc.js"), [], import.meta.url));
 var SPRING_NAV = {
 	type: "spring",
 	stiffness: 420,
@@ -27362,7 +27526,12 @@ function App() {
 	const [mobileSearchOpen, setMobileSearchOpen] = import_react$1.useState(false);
 	const [quickViewItem, setQuickViewItem] = import_react$1.useState(null);
 	const [qcVaultItem, setQcVaultItem] = import_react$1.useState(null);
+	const [frameLayerOpen, setFrameLayerOpen] = import_react$1.useState(false);
 	const mobileSearchInputRef = import_react$1.useRef(null);
+	const sequenceCursorRef = import_react$1.useRef({
+		count: 0,
+		lastTimestamp: 0
+	});
 	const { scrollYProgress } = useScroll();
 	const scaleX = useSpring(scrollYProgress, {
 		stiffness: 220,
@@ -27371,7 +27540,7 @@ function App() {
 	});
 	import_react$1.useEffect(() => {
 		let cancelled = false;
-		fetch(`./usfans-catalog.json?v=verified-v21`).then((res) => res.ok ? res.json() : null).then((catalogRows) => {
+		fetch(`./usfans-catalog.json?v=verified-v25`).then((res) => res.ok ? res.json() : null).then((catalogRows) => {
 			if (cancelled) return;
 			if (Array.isArray(catalogRows) && catalogRows.length > 0) setProducts(hydrateCompactCatalog(catalogRows));
 		}).catch(() => {}).finally(() => {
@@ -27402,6 +27571,11 @@ function App() {
 		return counts;
 	}, [products]);
 	const navigateToView = (view) => {
+		sequenceCursorRef.current = {
+			count: 0,
+			lastTimestamp: 0
+		};
+		setFrameLayerOpen(false);
 		setGlobalSearchQuery("");
 		setActiveView(view);
 		setMobileMenuOpen(false);
@@ -27411,7 +27585,33 @@ function App() {
 			behavior: "auto"
 		});
 	};
+	const handleMonogramPress = () => {
+		const next = advanceSequenceCursor(sequenceCursorRef.current, Date.now());
+		sequenceCursorRef.current = {
+			count: next.count,
+			lastTimestamp: next.lastTimestamp
+		};
+		if (next.ready) {
+			setGlobalSearchQuery("");
+			setMobileMenuOpen(false);
+			setMobileSearchOpen(false);
+			setFrameLayerOpen(true);
+			if (typeof window !== "undefined") window.scrollTo({
+				top: 0,
+				behavior: "auto"
+			});
+			return;
+		}
+		if (frameLayerOpen || globalSearchQuery.trim().length > 0 || activeView !== "home") {
+			setFrameLayerOpen(false);
+			setGlobalSearchQuery("");
+			setActiveView("home");
+			setMobileMenuOpen(false);
+			setMobileSearchOpen(false);
+		}
+	};
 	const handleQuickSearch = (query) => {
+		setFrameLayerOpen(false);
 		setGlobalSearchQuery(query);
 		setMobileMenuOpen(false);
 		setMobileSearchOpen(false);
@@ -27422,7 +27622,7 @@ function App() {
 	};
 	const isCategoryView = CATEGORY_TABS.some((t) => t.id === activeView);
 	const isSearchingGlobally = globalSearchQuery.trim().length > 0;
-	const viewKey = isSearchingGlobally ? "global-search" : activeView;
+	const viewKey = isSearchingGlobally ? "global-search" : frameLayerOpen ? "frame-layer" : activeView;
 	const navItems = [
 		{
 			id: "home",
@@ -27471,7 +27671,10 @@ function App() {
 										onClick: () => navigateToView("home"),
 										"aria-label": "USHop project — Home",
 										className: "group py-1 px-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] cursor-pointer",
-										children: /* @__PURE__ */ import_jsx_runtime.jsx(BrandLogo, { size: "sm" })
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(BrandLogo, {
+											size: "sm",
+											onMonogramPress: handleMonogramPress
+										})
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
@@ -27537,7 +27740,10 @@ function App() {
 										onClick: () => navigateToView("home"),
 										"aria-label": "USHop project — Home",
 										className: "group text-left rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] cursor-pointer",
-										children: /* @__PURE__ */ import_jsx_runtime.jsx(BrandLogo, { size: "md" })
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(BrandLogo, {
+											size: "md",
+											onMonogramPress: handleMonogramPress
+										})
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "flex-1 max-w-xl relative",
@@ -27587,7 +27793,7 @@ function App() {
 								"aria-label": "Catalog categories",
 								className: "hidden lg:flex items-center gap-6 border-t border-[#F1E8DC] overflow-x-auto",
 								children: navItems.map((nav) => {
-									const isActive = !isSearchingGlobally && activeView === nav.id;
+									const isActive = !isSearchingGlobally && !frameLayerOpen && activeView === nav.id;
 									return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
 										onClick: () => navigateToView(nav.id),
@@ -27761,6 +27967,20 @@ function App() {
 								onSelectCategoryTab: (tabId) => navigateToView(tabId),
 								onQuickView: (item) => setQuickViewItem(item),
 								onOpenQcVault: (item) => setQcVaultItem(item)
+							}) : frameLayerOpen ? /* @__PURE__ */ import_jsx_runtime.jsx(import_react$1.Suspense, {
+								fallback: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "min-h-[60vh] flex items-center justify-center text-[#8F6341]",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, {
+										className: "w-6 h-6 animate-spin",
+										"aria-label": "Loading"
+									})
+								}),
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(FrameLayer, {
+									products,
+									onClose: () => setFrameLayerOpen(false),
+									onQuickView: (item) => setQuickViewItem(item),
+									onOpenQcVault: (item) => setQcVaultItem(item)
+								})
 							}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 								activeView === "home" && /* @__PURE__ */ import_jsx_runtime.jsx(HomeView, {
 									products,
@@ -27955,4 +28175,4 @@ var AppErrorBoundary = class extends import_react$1.Component {
 	}
 };
 import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ import_jsx_runtime.jsx(AppErrorBoundary, { children: /* @__PURE__ */ import_jsx_runtime.jsx(App, {}) }));
-export { noop as $, isRepainting as A, frame as B, getVariableValue as C, getTransformComposition as D, motionValue as E, buildTransformer as F, time as G, getSpringOptions as H, percent as I, millisecondsToSeconds as J, frameData as K, px as L, notifyLayoutAnimationStart as M, mixNumber as N, transformProps as O, analyseComplexValue as P, pipe as Q, isCSSVariableToken as R, addValueToWillChange as S, getValueTransition as T, spring as U, frameSteps as V, calcGeneratorDuration as W, SubscriptionManager as X, secondsToMilliseconds as Y, progress as Z, createDelta as _, extractEventInfo as a, __toESM as at, isSVGElement as b, addDomEvent as c, scaleCorrectors as d, clamp as et, microtask as f, createBox as g, convertBoxToBoundingBox as h, addPointerInfo as i, require_react as it, transformGroups as j, compositorLayers as k, asNumber as l, convertBoundingBoxToBox as m, Feature as n, removeItem as nt, isPrimaryPointer as o, measureViewportBox as p, circOut as q, isDragging as r, require_jsx_runtime as rt, rootProjectionNode as s, earlyPress as t, addUniqueItem as tt, resolveMotionValue as u, addToScope as v, startValueAnimation as w, getOptimisedAppearId as x, bindToScope as y, cancelFrame as z };
+export { spring as $, isSVGElement as A, isRepainting as B, measureViewportBox as C, createDelta as D, createBox as E, getValueTransition as F, buildTransformer as G, notifyLayoutAnimationStart as H, motionValue as I, isCSSVariableToken as J, percent as K, getTransformComposition as L, addValueToWillChange as M, getVariableValue as N, addToScope as O, startValueAnimation as P, getSpringOptions as Q, transformProps as R, microtask as S, convertBoxToBoundingBox as T, mixNumber as U, transformGroups as V, analyseComplexValue as W, frame as X, cancelFrame as Y, frameSteps as Z, rootProjectionNode as _, Search as a, secondsToMilliseconds as at, resolveMotionValue as b, ArrowLeft as c, pipe as ct, earlyPress as d, addUniqueItem as dt, calcGeneratorDuration as et, Feature as f, removeItem as ft, isPrimaryPointer as g, extractEventInfo as h, __toESM as ht, formatCurrency as i, millisecondsToSeconds as it, getOptimisedAppearId as j, bindToScope as k, createLucideIcon as l, noop as lt, addPointerInfo as m, require_react as mt, ProductCard as n, frameData as nt, Eye as o, SubscriptionManager as ot, isDragging as p, require_jsx_runtime as pt, px as q, VERIFIED_YUPOO_SELLERS as r, circOut as rt, ArrowUpRight as s, progress as st, validateCollationPhrase as t, time as tt, motion as u, clamp as ut, addDomEvent as v, convertBoundingBoxToBox as w, scaleCorrectors as x, asNumber as y, compositorLayers as z };

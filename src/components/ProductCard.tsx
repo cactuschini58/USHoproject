@@ -9,7 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { CategoryTabId, ProductItem } from '../types/catalog';
-import { formatCurrency, getCategoryMeta } from '../utils/catalog';
+import { formatCurrency, getCategoryMeta, isTransparentCutoutImage } from '../utils/catalog';
 
 interface ProductCardProps {
   item: ProductItem;
@@ -35,9 +35,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [imgFailed, setImgFailed] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+
+  const resolvedSrc =
+    item.imageUrl && retryCount > 0
+      ? `${item.imageUrl}${item.imageUrl.includes('?') ? '&' : '?'}r=${retryCount}`
+      : item.imageUrl;
+
+  const isTransparent = isTransparentCutoutImage(item.imageUrl);
 
   useLayoutEffect(() => {
     setImgFailed(false);
+    setRetryCount(0);
     const el = imgRef.current;
     if (el && el.complete && el.naturalWidth > 0) {
       setImgLoaded(true);
@@ -122,18 +131,26 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           aria-hidden="true"
         />
 
-        {item.imageUrl && !imgFailed ? (
+        {resolvedSrc && !imgFailed ? (
           <img
             ref={imgRef}
-            src={item.imageUrl}
+            src={resolvedSrc}
             alt={item.name}
             loading="lazy"
             referrerPolicy="no-referrer"
             onLoad={() => setImgLoaded(true)}
-            onError={() => setImgFailed(true)}
-            className={`relative z-10 max-h-full max-w-full object-contain mix-blend-multiply product-cutout-shadow transition-all duration-300 ease-out will-change-transform group-hover:scale-[1.09] group-hover:-rotate-2 ${
-              imgLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-            }`}
+            onError={() => {
+              if (retryCount < 1) {
+                setRetryCount((c) => c + 1);
+              } else {
+                setImgFailed(true);
+              }
+            }}
+            className={`relative z-10 max-h-full max-w-full object-contain mix-blend-multiply ${
+              isTransparent
+                ? 'product-cutout-shadow transition-all duration-300 ease-out will-change-transform group-hover:scale-[1.09] group-hover:-rotate-2'
+                : 'brightness-[1.03] contrast-[1.03] transition-[transform,opacity] duration-300 ease-out group-hover:scale-[1.08] group-hover:-rotate-2'
+            } ${imgLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
           />
         ) : (
           <div className="relative z-10 flex flex-col items-center gap-1.5 text-[#A68E7A]">

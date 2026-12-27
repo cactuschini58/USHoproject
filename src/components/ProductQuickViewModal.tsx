@@ -17,6 +17,7 @@ import {
   formatCurrency,
   formatPlatformLabel,
   getCategoryMeta,
+  isTransparentCutoutImage,
 } from '../utils/catalog';
 
 interface ProductQuickViewModalProps {
@@ -37,9 +38,17 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [zoomed, setZoomed] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+
+  const resolvedSrc =
+    item?.imageUrl && retryCount > 0
+      ? `${item.imageUrl}${item.imageUrl.includes('?') ? '&' : '?'}r=${retryCount}`
+      : item?.imageUrl;
+  const isTransparent = isTransparentCutoutImage(item?.imageUrl);
 
   useLayoutEffect(() => {
     setZoomed(false);
+    setRetryCount(0);
     const el = imgRef.current;
     if (el && el.complete && el.naturalWidth > 0) {
       setImgLoaded(true);
@@ -140,16 +149,19 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({
 
               <motion.img
                 ref={imgRef}
-                src={item.imageUrl}
+                src={resolvedSrc}
                 alt={item.name}
                 referrerPolicy="no-referrer"
                 onLoad={() => setImgLoaded(true)}
+                onError={() => {
+                  if (retryCount < 1) setRetryCount((c) => c + 1);
+                }}
                 animate={{ scale: zoomed ? 1.68 : 1, opacity: imgLoaded ? 1 : 0 }}
                 transition={{ type: 'spring', stiffness: 280, damping: 26 }}
                 onClick={() => setZoomed((z) => !z)}
-                className={`relative z-10 max-h-[220px] sm:max-h-[360px] w-auto object-contain mix-blend-multiply product-cutout-shadow-lg ${
-                  zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
-                }`}
+                className={`relative z-10 max-h-[220px] sm:max-h-[360px] w-auto object-contain mix-blend-multiply ${
+                  isTransparent ? 'product-cutout-shadow-lg' : 'brightness-[1.03] contrast-[1.03]'
+                } ${zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
               />
 
               <motion.button
