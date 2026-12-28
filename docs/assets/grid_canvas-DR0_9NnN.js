@@ -1,4 +1,4 @@
-import { _t as require_react, gt as require_jsx_runtime, i as subscribeControlRoomMetrics, n as logoutControlRoom, o as filterFreshActiveSessions, s as formatRelativeActivity, vt as __toESM } from "./index-By_iv6Zo.js";
+import { _t as require_react, gt as require_jsx_runtime, i as subscribeControlRoomMetrics, n as logoutControlRoom, o as filterFreshActiveSessions, s as formatRelativeActivity, vt as __toESM } from "./index-p8q7EmKl.js";
 // src/assets/theme/tokens/surfaces/grid_canvas.tsx
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var import_jsx_runtime = require_jsx_runtime();

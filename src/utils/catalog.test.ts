@@ -29,6 +29,7 @@ import {
   selectFeaturedNewArrivals,
   selectHeroNewArrivals,
   selectNewArrivals,
+  selectPopularRightNow,
   VERIFIED_YUPOO_SELLERS,
   validateProductDraft,
 } from './catalog';
@@ -585,5 +586,28 @@ test('selectNewArrivals, selectFeaturedNewArrivals, and selectHeroNewArrivals su
   });
   assert.equal(reversedFromCatalog[0].id, hydrated[hydrated.length - 1].id);
 });
+
+test('selectPopularRightNow curates diverse popular sneakers, clothing, and accessories with strict category filtering', () => {
+  const catalogPath = path.resolve(process.cwd(), 'public/usfans-catalog.json');
+  const raw = JSON.parse(fs.readFileSync(catalogPath, 'utf8')) as CompactCatalogRow[];
+  const hydrated = hydrateCompactCatalog(raw);
+
+  const popularAll = selectPopularRightNow(hydrated, { category: 'all', limit: 7 });
+  assert.equal(popularAll.length, 7);
+  // Distinct items and distinct brands in the top showcase
+  assert.equal(new Set(popularAll.map((p) => p.id)).size, 7);
+  assert.ok(new Set(popularAll.map((p) => p.brand.toLowerCase())).size >= 6);
+  // Balances footwear (sneakers) and clothing/outerwear
+  assert.ok(popularAll.some((p) => p.category === 'footwear'));
+  assert.ok(popularAll.some((p) => p.category === 'outerwear'));
+  assert.ok(popularAll.some((p) => p.category === 'tops-hoodies'));
+  assert.ok(popularAll.every((p) => Boolean(p.imageUrl)));
+
+  const popularShoes = selectPopularRightNow(hydrated, { category: 'footwear', limit: 5 });
+  assert.equal(popularShoes.length, 5);
+  assert.ok(popularShoes.every((p) => p.category === 'footwear'));
+  assert.ok(new Set(popularShoes.map((p) => p.brand.toLowerCase())).size >= 4);
+});
+
 
 

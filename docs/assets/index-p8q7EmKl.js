@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched-DybaTUPf.js","./measure-BDmvaJJ-.js","./drag-measure-BhBxFCuN.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./layout-fetched--P8-XfuO.js","./measure-BWoBfMXM.js","./drag-measure-DSnCBqjW.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -21869,7 +21869,7 @@ var __vitePreloadThunk = (factory, deps, importerUrl) => __vitePreload(factory, 
 var featureLoaders = {
 	layout: {
 		keys: ["layout"],
-		load: () => __vitePreloadThunk(() => import("./layout-fetched-DybaTUPf.js").then((m) => () => m.layout), __vite__mapDeps([0,1]), import.meta.url)
+		load: () => __vitePreloadThunk(() => import("./layout-fetched--P8-XfuO.js").then((m) => () => m.layout), __vite__mapDeps([0,1]), import.meta.url)
 	},
 	drag: {
 		keys: ["drag", "pan"],
@@ -21877,7 +21877,7 @@ var featureLoaders = {
 		* A press made before the code arrives starts a drag once it does.
 		*/
 		whileLoading: watchEarlyPresses,
-		load: () => __vitePreloadThunk(() => import("./drag-measure-BhBxFCuN.js").then((m) => () => m.dragMeasure), __vite__mapDeps([2,1]), import.meta.url)
+		load: () => __vitePreloadThunk(() => import("./drag-measure-DSnCBqjW.js").then((m) => () => m.dragMeasure), __vite__mapDeps([2,1]), import.meta.url)
 	}
 };
 // node_modules/framer-motion/dist/es/render/components/motion-async/proxy.mjs
@@ -23780,32 +23780,69 @@ function selectFeaturedNewArrivals(products, options) {
 	}
 	return picked;
 }
+var SEASONAL_ICON_RE = /\b(jordan\s*4|margiela|gat|replica|gel-kayano|kayano\s*14|samba|arc'?teryx|beta\s*ar|alpha\s*sv|nuptse|moncler|maya|balenciaga|track|3xl|chrome\s*hearts|supreme|st[uü]ssy|ralph\s*lauren|cable\s*knit|prada|re-nylon|dior\s*b[23]0|b22|lv\s*trainer|louis\s*vuitton|new\s*balance\s*(?:9060|2002r)|acne\s*studios|carhartt|detroit|tech\s*fleece|dunk|rick\s*owens|stone\s*island)\b/i;
 /**
-* Selects 3 studio-cutout hero pieces exclusively from the newest arrivals batch,
-* balancing outerwear, footwear, and tops/bottoms for immediate visual variety.
+* Curates the most popular clothing, sneakers, outerwear, denim, and accessories
+* of the current season/era from verified catalog items.
+* When category is 'all', balances iconic footwear, outerwear, tops, bottoms, and accessories
+* with distinct brands and crisp studio imagery.
 */
-function selectHeroNewArrivals(products, limit = 3, batchSize = 233) {
-	const newest = selectNewArrivals(products, batchSize);
-	const studioNewest = newest.filter((item) => isTransparentCutoutImage(item.imageUrl));
-	const pool = studioNewest.length >= limit ? studioNewest : newest;
+function selectPopularRightNow(products, options) {
+	const category = options?.category ?? "all";
+	const limit = options?.limit ?? 5;
+	const base = category === "all" ? products.filter((p) => p.category !== "furniture") : products.filter((p) => p.category === category);
+	const scoreItem = (p) => {
+		let score = 0;
+		if (p.trendStatus === "top-trending") score += 40;
+		else if (p.trendStatus === "rising") score += 18;
+		score += Math.min(35, p.monthlySales / 60);
+		score += Math.min(18, Math.max(0, p.trendDeltaPct) / 4);
+		score += Math.max(0, (p.rating - 4.5) * 20);
+		if (isTransparentCutoutImage(p.imageUrl)) score += 28;
+		else if (p.imageUrl?.includes("image.goat.com")) score += 22;
+		else if (p.imageUrl) score += 6;
+		if (SEASONAL_ICON_RE.test(`${p.brand} ${p.name}`)) score += 20;
+		return score;
+	};
+	const ranked = [...base].filter((p) => Boolean(p.imageUrl)).sort((a, b) => {
+		const diff = scoreItem(b) - scoreItem(a);
+		if (diff !== 0) return diff;
+		if (b.monthlySales !== a.monthlySales) return b.monthlySales - a.monthlySales;
+		return a.name.localeCompare(b.name);
+	});
 	const picked = [];
 	const seenIds = /* @__PURE__ */ new Set();
 	const seenBrands = /* @__PURE__ */ new Set();
-	const slotMatchers = [
-		(p) => p.category === "outerwear" && /Jacket|Puffer|Coat|Parka|Bomber/i.test(p.name),
-		(p) => p.category === "footwear" && /Margiela|GAT|Replica|Boot|Jordan|Dunk/i.test(p.name),
-		(p) => (p.category === "tops-hoodies" || p.category === "bottoms-denim") && /Hoodie|Knit|Sweater|Denim|Jean|Cargo|Shirt/i.test(p.name)
-	];
-	for (const matcher of slotMatchers) {
+	if (category === "all") for (const cat of [
+		"footwear",
+		"outerwear",
+		"tops-hoodies",
+		"footwear",
+		"bottoms-denim",
+		"accessories",
+		"outerwear",
+		"tops-hoodies",
+		"footwear",
+		"bottoms-denim",
+		"accessories",
+		"tops-hoodies"
+	]) {
 		if (picked.length >= limit) break;
-		const hit = pool.find((p) => matcher(p) && !seenIds.has(p.id) && !seenBrands.has(p.brand.toLowerCase()));
+		const hit = ranked.find((item) => item.category === cat && !seenIds.has(item.id) && !seenBrands.has(item.brand.toLowerCase()));
 		if (hit) {
 			picked.push(hit);
 			seenIds.add(hit.id);
 			seenBrands.add(hit.brand.toLowerCase());
 		}
 	}
-	for (const item of pool) {
+	for (const item of ranked) {
+		if (picked.length >= limit) break;
+		if (seenIds.has(item.id) || seenBrands.has(item.brand.toLowerCase())) continue;
+		picked.push(item);
+		seenIds.add(item.id);
+		seenBrands.add(item.brand.toLowerCase());
+	}
+	for (const item of ranked) {
 		if (picked.length >= limit) break;
 		if (seenIds.has(item.id)) continue;
 		picked.push(item);
@@ -24232,12 +24269,65 @@ var EASE_OUT = [
 	.36,
 	1
 ];
+var SPOTLIGHT_ROTATION_MS = 1500;
+var POPULAR_FILTER_TABS = [
+	{
+		id: "all",
+		label: "All"
+	},
+	{
+		id: "footwear",
+		label: "Footwear"
+	},
+	{
+		id: "outerwear",
+		label: "Outerwear"
+	},
+	{
+		id: "tops-hoodies",
+		label: "Tops & Hoodies"
+	},
+	{
+		id: "bottoms-denim",
+		label: "Bottoms"
+	},
+	{
+		id: "accessories",
+		label: "Accessories"
+	}
+];
 var HomeView = ({ products, onSelectCategoryTab, onOpenNewArrivals, onOpenDictionary, onQuickSearch, onQuickView, onOpenQcVault }) => {
+	const [popularCategory, setPopularCategory] = import_react$1.useState("all");
 	const [selectedNewCategory, setSelectedNewCategory] = import_react$1.useState("all");
-	const [heroActiveIndex, setHeroActiveIndex] = import_react$1.useState(0);
+	const [spotlightIndex, setSpotlightIndex] = import_react$1.useState(0);
+	const [spotlightPaused, setSpotlightPaused] = import_react$1.useState(false);
+	const popularShowcase = import_react$1.useMemo(() => selectPopularRightNow(products, {
+		category: popularCategory,
+		limit: 12
+	}), [products, popularCategory]);
+	const spotlightPool = import_react$1.useMemo(() => popularShowcase.slice(0, Math.min(8, popularShowcase.length)), [popularShowcase]);
+	const gridPopularPieces = import_react$1.useMemo(() => popularShowcase.length >= 12 ? popularShowcase.slice(8, 12) : popularShowcase.slice(1, 5), [popularShowcase]);
+	const safeSpotlightIndex = spotlightPool.length > 0 ? spotlightIndex % spotlightPool.length : 0;
+	const leadPopularPiece = spotlightPool[safeSpotlightIndex] ?? null;
+	import_react$1.useEffect(() => {
+		setSpotlightIndex(0);
+	}, [popularCategory]);
+	import_react$1.useEffect(() => {
+		if (typeof window === "undefined") return;
+		for (const piece of spotlightPool) if (piece.imageUrl) {
+			const img = new window.Image();
+			img.referrerPolicy = "no-referrer";
+			img.src = piece.imageUrl;
+		}
+	}, [spotlightPool]);
+	import_react$1.useEffect(() => {
+		if (spotlightPool.length <= 1 || spotlightPaused) return;
+		const timer = window.setInterval(() => {
+			setSpotlightIndex((prev) => (prev + 1) % spotlightPool.length);
+		}, SPOTLIGHT_ROTATION_MS);
+		return () => window.clearInterval(timer);
+	}, [spotlightPool.length, spotlightPaused]);
 	const newArrivals = import_react$1.useMemo(() => selectNewArrivals(products), [products]);
-	const heroShowcasePieces = import_react$1.useMemo(() => selectHeroNewArrivals(products, 3), [products]);
-	const activeHeroPiece = heroShowcasePieces[heroActiveIndex] ?? heroShowcasePieces[0] ?? null;
 	const newArrivalCategories = import_react$1.useMemo(() => {
 		const counts = {
 			"tops-hoodies": 0,
@@ -24305,117 +24395,106 @@ var HomeView = ({ products, onSelectCategoryTab, onOpenNewArrivals, onOpenDictio
 		];
 	}, [products]);
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "space-y-12 sm:space-y-16 pb-6",
+		className: "space-y-10 sm:space-y-14 pb-6",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "space-y-5 sm:space-y-6",
+				"aria-labelledby": "popular-now-heading",
+				"data-testid": "home-popular-showcase",
+				className: "space-y-5",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "rounded-3xl border border-[#1F1F26] bg-[#0A0A0D] p-5 sm:p-8 lg:p-10 flex flex-col xl:flex-row xl:items-end justify-between gap-6",
+					className: "flex flex-col xl:flex-row xl:items-end justify-between gap-4",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "space-y-3 max-w-3xl",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.12em] uppercase text-[#A1A1AA]",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-white font-semibold",
-										children: "Archive 26"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-[#3F3F46]",
-										"aria-hidden": "true",
-										children: "/"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [products.length.toLocaleString(), " Verified Pieces"] }),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "hidden sm:inline text-[#3F3F46]",
-										"aria-hidden": "true",
-										children: "/"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "hidden sm:inline",
-										children: [VERIFIED_YUPOO_SELLERS.length, " Trusted Sellers"]
-									})
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-								className: "font-display text-[34px] sm:text-[52px] xl:text-[62px] font-semibold text-white leading-[1.04] tracking-[-0.03em]",
-								children: "Streetwear & Luxury Archive"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-sm sm:text-[15px] text-[#A1A1AA] max-w-xl leading-relaxed",
-								children: "Verified Yupoo finds with real warehouse QC photos and direct USFans purchase links—indexed by drop, brand, and department."
-							})
-						]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-wrap items-center gap-3 shrink-0",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							"data-testid": "hero-new-arrivals-cta",
-							onClick: onOpenNewArrivals,
-							className: "min-h-[46px] rounded-xl inline-flex items-center justify-center gap-2.5 px-6 py-3 text-xs sm:text-[13px] font-semibold text-black bg-white hover:bg-[#E4E4E7] transition-colors whitespace-nowrap cursor-pointer",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
-								"Shop ",
-								newArrivals.length.toLocaleString(),
-								" New Drops"
-							] }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, {
-								className: "w-4 h-4",
-								"aria-hidden": "true"
-							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: onOpenDictionary,
-							className: "min-h-[46px] rounded-xl inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-[13px] font-semibold text-white bg-black hover:bg-[#141418] border border-[#2A2A32] hover:border-white/60 transition-colors whitespace-nowrap cursor-pointer",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, {
-								className: "w-3.5 h-3.5",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "A–Z Index" })]
+						className: "space-y-1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+							id: "popular-now-heading",
+							className: "font-display text-2xl sm:text-3xl lg:text-[34px] font-semibold text-white tracking-[-0.025em] leading-none",
+							children: "Most Popular Right Now"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "font-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A]",
+							children: "2026 Season · Sneakers, Outerwear & Apparel"
 						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						role: "tablist",
+						"aria-label": "Filter popular showcase by category",
+						className: "flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5 shrink-0",
+						children: POPULAR_FILTER_TABS.map((tab) => {
+							const isActive = popularCategory === tab.id;
+							return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								role: "tab",
+								"aria-selected": isActive,
+								onClick: () => setPopularCategory(tab.id),
+								className: `min-h-[38px] rounded-xl px-3.5 py-2 text-xs whitespace-nowrap shrink-0 border transition-colors cursor-pointer ${isActive ? "bg-white text-black border-white font-semibold" : "bg-[#0A0A0D] text-[#A1A1AA] border-[#222228] hover:border-white/50 hover:text-white font-medium"}`,
+								children: tab.label
+							}, tab.id);
+						})
 					})]
-				}), activeHeroPiece && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				}), leadPopularPiece && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "lg:col-span-7 xl:col-span-8 rounded-3xl bg-[#EFEFEB] p-5 sm:p-8 flex flex-col justify-between min-h-[290px] sm:min-h-[390px] border border-[#222228]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+						"data-testid": "popular-lead-card",
+						"data-spotlight-index": safeSpotlightIndex,
+						"data-spotlight-id": leadPopularPiece.id,
+						onMouseEnter: () => setSpotlightPaused(true),
+						onMouseLeave: () => setSpotlightPaused(false),
+						onFocus: () => setSpotlightPaused(true),
+						onBlur: () => setSpotlightPaused(false),
+						className: "lg:col-span-5 rounded-3xl bg-[#EFEFEB] border border-[#222228] p-5 sm:p-7 flex flex-col justify-between min-h-[380px] lg:min-h-[540px]",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-start justify-between gap-4",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "min-w-0",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#52525B]",
-										children: [
-											"Drop 0",
-											heroActiveIndex + 1,
-											" / 0",
-											heroShowcasePieces.length,
-											" ·",
-											" ",
-											getCategoryMeta(activeHeroPiece.category).label
-										]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										onClick: () => onQuickView(activeHeroPiece),
-										className: "text-left group cursor-pointer mt-1",
-										children: /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-											className: "font-display text-2xl sm:text-3xl font-semibold text-black group-hover:underline leading-tight tracking-[-0.02em] line-clamp-1",
-											children: activeHeroPiece.name
-										})
+								className: "space-y-3",
+								children: [spotlightPool.length > 1 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									role: "tablist",
+									"aria-label": "Featured popular pieces",
+									className: "grid gap-1.5",
+									style: { gridTemplateColumns: `repeat(${spotlightPool.length}, minmax(0, 1fr))` },
+									children: spotlightPool.map((item, idx) => {
+										const active = idx === safeSpotlightIndex;
+										return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											role: "tab",
+											"aria-selected": active,
+											"aria-label": `Show trending piece ${idx + 1}: ${item.name}`,
+											onClick: () => setSpotlightIndex(idx),
+											className: "h-3 flex items-center cursor-pointer focus:outline-none group",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: `block w-full h-[3px] rounded-full transition-colors duration-200 ${active ? "bg-black" : "bg-black/15 group-hover:bg-black/40"}` })
+										}, item.id);
+									})
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-start justify-between gap-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "min-w-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+											className: "font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#52525B] tabular-nums",
+											children: [
+												"#0",
+												safeSpotlightIndex + 1,
+												" / 0",
+												spotlightPool.length,
+												" ·",
+												" ",
+												getCategoryMeta(leadPopularPiece.category).label
+											]
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "font-mono text-xs font-bold uppercase tracking-[0.06em] text-black mt-1 truncate",
+											children: leadPopularPiece.brand
+										})]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "font-mono text-xl sm:text-2xl font-bold text-black tabular-nums shrink-0",
+										children: formatCurrency(leadPopularPiece.price)
 									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "font-mono text-lg sm:text-2xl font-semibold text-black tabular-nums shrink-0",
-									children: formatCurrency(activeHeroPiece.price)
 								})]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
-								onClick: () => onQuickView(activeHeroPiece),
-								"aria-label": `Inspect featured drop ${activeHeroPiece.name}`,
-								className: "relative flex-1 flex items-center justify-center my-5 min-h-[160px] sm:min-h-[220px] group cursor-pointer focus:outline-none",
+								onClick: () => onQuickView(leadPopularPiece),
+								"aria-label": `Quick view ${leadPopularPiece.name}`,
+								className: "relative flex-1 flex items-center justify-center my-4 min-h-[200px] sm:min-h-[260px] group cursor-pointer focus:outline-none",
 								children: /* @__PURE__ */ import_jsx_runtime.jsx(AnimatePresence, {
 									mode: "wait",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx(motion.img, {
-										src: activeHeroPiece.imageUrl,
-										alt: activeHeroPiece.name,
+										src: leadPopularPiece.imageUrl,
+										alt: leadPopularPiece.name,
 										referrerPolicy: "no-referrer",
 										initial: {
 											opacity: 0,
@@ -24430,107 +24509,213 @@ var HomeView = ({ products, onSelectCategoryTab, onOpenNewArrivals, onOpenDictio
 											scale: .97
 										},
 										transition: {
-											duration: .2,
+											duration: .18,
 											ease: EASE_OUT
 										},
-										className: "max-h-[175px] sm:max-h-[245px] max-w-full object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105"
-									}, activeHeroPiece.id)
+										className: "max-h-[210px] sm:max-h-[280px] max-w-full object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105"
+									}, leadPopularPiece.id)
 								})
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-wrap items-center justify-between gap-2.5 pt-3.5 border-t border-black/12",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => onQuickView(activeHeroPiece),
-										className: "min-h-[38px] rounded-xl inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-black bg-white hover:bg-black hover:text-white border border-black/20 hover:border-black transition-colors cursor-pointer",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Eye, {
+								className: "space-y-4 pt-4 border-t border-black/12",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => onQuickView(leadPopularPiece),
+									className: "text-left group cursor-pointer w-full min-h-[56px] flex items-end",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+										className: "font-display text-xl sm:text-2xl font-semibold text-black group-hover:underline leading-snug tracking-[-0.02em] line-clamp-2",
+										children: leadPopularPiece.name
+									})
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-wrap items-center justify-between gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-2",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => onQuickView(leadPopularPiece),
+											className: "min-h-[38px] rounded-xl inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-black bg-white hover:bg-black hover:text-white border border-black/20 hover:border-black transition-colors cursor-pointer",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Eye, {
+												className: "w-3.5 h-3.5",
+												"aria-hidden": "true"
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Inspect" })]
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => onOpenQcVault(leadPopularPiece),
+											className: "min-h-[38px] rounded-xl inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-black bg-transparent hover:bg-black hover:text-white border border-black/30 hover:border-black transition-colors cursor-pointer",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
+												className: "w-3.5 h-3.5",
+												"aria-hidden": "true"
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "QC" })]
+										})]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+										href: leadPopularPiece.usfansUrl,
+										target: "_blank",
+										rel: "noopener noreferrer",
+										className: "min-h-[38px] rounded-xl inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-black hover:bg-[#1F1F24] transition-colors whitespace-nowrap",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Buy on USFans" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
 											className: "w-3.5 h-3.5",
 											"aria-hidden": "true"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Inspect" })]
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => onOpenQcVault(activeHeroPiece),
-										className: "min-h-[38px] rounded-xl inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-black bg-transparent hover:bg-black hover:text-white border border-black/30 hover:border-black transition-colors cursor-pointer",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
-											className: "w-3.5 h-3.5",
-											"aria-hidden": "true"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "QC Photos" })]
-									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-									href: activeHeroPiece.usfansUrl,
-									target: "_blank",
-									rel: "noopener noreferrer",
-									className: "min-h-[38px] rounded-xl inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-black hover:bg-[#1F1F24] transition-colors",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Buy on USFans" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
-										className: "w-3.5 h-3.5",
-										"aria-hidden": "true"
+										})]
 									})]
 								})]
 							})
 						]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "lg:col-span-5 xl:col-span-4 rounded-3xl bg-[#0A0A0D] border border-[#1F1F26] p-4 sm:p-5 flex flex-col gap-3.5",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "px-1 flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#71717A]",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Featured Contact Sheet" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "text-white font-semibold",
-								children: [
-									"0",
-									heroShowcasePieces.length,
-									" Picks"
-								]
-							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "flex-1 grid grid-cols-3 lg:grid-cols-1 gap-3",
-							children: heroShowcasePieces.map((piece, idx) => {
-								const isSelected = idx === heroActiveIndex;
-								return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									"data-testid": "hero-new-piece",
-									"aria-pressed": isSelected,
-									onClick: () => {
-										if (isSelected) onQuickView(piece);
-										else setHeroActiveIndex(idx);
-									},
-									className: `text-left rounded-2xl p-3 sm:p-3.5 border flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-4 transition-all cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-white ${isSelected ? "bg-[#16161B] border-white text-white" : "bg-black border-[#1E1E24] hover:border-white/35 hover:bg-[#111115] text-[#A1A1AA]"}`,
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-5",
+						children: gridPopularPieces.map((piece, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+							"data-testid": "popular-grid-card",
+							className: "group flex flex-col rounded-2xl bg-[#0A0A0D] hover:bg-[#111116] border border-[#1E1E24] hover:border-white/35 p-3 sm:p-4 transition-colors",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center justify-between gap-2 mb-2.5 text-[10.5px] font-mono",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center justify-between lg:justify-start gap-2.5",
+										className: "flex items-center gap-1.5 min-w-0 truncate",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: `font-mono text-xs font-semibold tabular-nums ${isSelected ? "text-white" : "text-[#52525B]"}`,
+											className: "text-[#71717A] tabular-nums shrink-0",
 											children: ["0", idx + 1]
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#EFEFEB] p-1.5 flex items-center justify-center shrink-0",
-											children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-												src: piece.imageUrl,
-												alt: piece.name,
-												referrerPolicy: "no-referrer",
-												className: "max-h-full max-w-full object-contain mix-blend-multiply"
-											})
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-semibold uppercase tracking-[0.06em] text-white truncate",
+											children: piece.brand
 										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "min-w-0 flex-1",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: "font-mono text-[10px] uppercase tracking-[0.06em] text-[#71717A] truncate",
-												children: piece.brand
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: `text-xs sm:text-[13px] font-semibold truncate mt-0.5 ${isSelected ? "text-white" : "text-[#D4D4D8]"}`,
-												children: piece.name
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: `font-mono text-xs font-semibold tabular-nums mt-1 ${isSelected ? "text-white" : "text-[#A1A1AA]"}`,
-												children: formatCurrency(piece.price)
-											})
-										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => onSelectCategoryTab(piece.category),
+										className: "text-[#71717A] hover:text-white transition-colors truncate cursor-pointer hidden sm:inline",
+										children: getCategoryMeta(piece.category).label
 									})]
-								}, piece.id);
-							})
-						})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => onQuickView(piece),
+									"aria-label": `Quick view ${piece.name}`,
+									className: "relative aspect-[4/3] w-full rounded-xl bg-[#EFEFEB] p-4 sm:p-5 flex items-center justify-center overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+										src: piece.imageUrl,
+										alt: piece.name,
+										referrerPolicy: "no-referrer",
+										className: "max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-200 ease-out group-hover:scale-106"
+									})
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "pt-3 flex-1 flex flex-col justify-between gap-2.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => onQuickView(piece),
+										className: "text-left focus:outline-none cursor-pointer",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+											className: "text-[12.5px] sm:text-[13.5px] font-semibold text-[#F5F5F2] leading-[1.35] line-clamp-2 group-hover:text-white transition-colors",
+											children: piece.name
+										})
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center justify-between gap-2 pt-2 border-t border-[#1A1A20]",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-mono text-sm sm:text-[15px] font-semibold text-white tabular-nums",
+											children: formatCurrency(piece.price)
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center gap-1.5 shrink-0",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+												type: "button",
+												onClick: () => onOpenQcVault(piece),
+												"aria-label": `Open QC photos for ${piece.name}`,
+												className: "min-h-[32px] px-2.5 py-1 rounded-lg bg-[#141418] hover:bg-white text-[#D4D4D8] hover:text-black border border-[#24242C] hover:border-white text-[11px] font-mono font-semibold transition-colors cursor-pointer",
+												children: "QC"
+											}), /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+												href: piece.usfansUrl,
+												target: "_blank",
+												rel: "noopener noreferrer",
+												"aria-label": `Buy ${piece.name} on USFANS`,
+												className: "min-h-[32px] px-2.5 sm:px-3 py-1 rounded-lg bg-white hover:bg-[#E4E4E7] text-black text-[11px] font-semibold inline-flex items-center gap-1 transition-colors",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Buy" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
+													className: "w-3 h-3",
+													"aria-hidden": "true"
+												})]
+											})]
+										})]
+									})]
+								})
+							]
+						}, piece.id))
 					})]
 				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("section", {
+				"data-testid": "coupon-banner",
+				className: "rounded-3xl bg-[#0A0A0D] text-white border border-[#222228]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-7",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-3.5 max-w-2xl",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Gift, {
+									className: "w-4 h-4 shrink-0",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Exclusive USFans Welcome Offer" })]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-baseline gap-x-4 gap-y-1",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("del", {
+										className: "font-mono text-2xl sm:text-4xl lg:text-5xl font-semibold text-[#52525B] decoration-[#EF4444] decoration-4",
+										children: "350"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.03em] text-white leading-none",
+										children: "500€"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "font-display text-2xl sm:text-3xl lg:text-4xl font-medium text-[#D4D4D8] tracking-[-0.02em] leading-tight",
+										children: "in Shipping Coupons"
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-sm sm:text-base text-[#D4D4D8] font-medium leading-snug",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("a", {
+										href: USFANS_COUPON_URL$1,
+										target: "_blank",
+										rel: "noopener noreferrer",
+										className: "font-semibold text-white underline decoration-white decoration-2 underline-offset-4 hover:text-[#D4D4D8] transition-colors",
+										children: "click here"
+									}),
+									" ",
+									"for coupons of",
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("del", {
+										className: "font-mono text-[#71717A] decoration-[#EF4444] decoration-2 mx-1",
+										children: "350"
+									}),
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+										className: "font-mono text-white font-semibold",
+										children: "500€"
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-xs sm:text-sm text-[#A1A1AA] max-w-xl",
+								children: "Register through our invite link to unlock the full 500€ USFans shipping coupon bundle."
+							})
+						]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-col items-stretch sm:items-start lg:items-end gap-2.5 shrink-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+							href: USFANS_COUPON_URL$1,
+							target: "_blank",
+							rel: "noopener noreferrer",
+							className: "min-h-[50px] rounded-xl inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-xs sm:text-sm font-semibold text-black bg-white hover:bg-[#E4E4E7] transition-colors whitespace-nowrap",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Join USFans & Claim 500€" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
+								className: "w-4 h-4 shrink-0",
+								"aria-hidden": "true"
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[11px] font-mono text-[#71717A] lg:text-right",
+							children: "Free registration · Instant coupon bundle"
+						})]
+					})]
+				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 				"aria-labelledby": "new-arrivals-heading",
@@ -24620,85 +24805,6 @@ var HomeView = ({ products, onSelectCategoryTab, onOpenNewArrivals, onOpenDictio
 					})
 				]
 			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("section", {
-				"data-testid": "coupon-banner",
-				className: "rounded-3xl bg-[#0A0A0D] text-white border border-[#222228]",
-				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-7",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "space-y-3.5 max-w-2xl",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Gift, {
-									className: "w-4 h-4 shrink-0",
-									"aria-hidden": "true"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Exclusive USFans Welcome Offer" })]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-wrap items-baseline gap-x-4 gap-y-1",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("del", {
-										className: "font-mono text-2xl sm:text-4xl lg:text-5xl font-semibold text-[#52525B] decoration-[#EF4444] decoration-4",
-										children: "350"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.03em] text-white leading-none",
-										children: "500€"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-display text-2xl sm:text-3xl lg:text-4xl font-medium text-[#D4D4D8] tracking-[-0.02em] leading-tight",
-										children: "in Shipping Coupons"
-									})
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-sm sm:text-base text-[#D4D4D8] font-medium leading-snug",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("a", {
-										href: USFANS_COUPON_URL$1,
-										target: "_blank",
-										rel: "noopener noreferrer",
-										className: "font-semibold text-white underline decoration-white decoration-2 underline-offset-4 hover:text-[#D4D4D8] transition-colors",
-										children: "click here"
-									}),
-									" ",
-									"for coupons of",
-									" ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("del", {
-										className: "font-mono text-[#71717A] decoration-[#EF4444] decoration-2 mx-1",
-										children: "350"
-									}),
-									" ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-										className: "font-mono text-white font-semibold",
-										children: "500€"
-									})
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs sm:text-sm text-[#A1A1AA] max-w-xl",
-								children: "Register through our invite link to unlock the full 500€ USFans shipping coupon bundle."
-							})
-						]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-col items-stretch sm:items-start lg:items-end gap-2.5 shrink-0",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
-							href: USFANS_COUPON_URL$1,
-							target: "_blank",
-							rel: "noopener noreferrer",
-							className: "min-h-[50px] rounded-xl inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-xs sm:text-sm font-semibold text-black bg-white hover:bg-[#E4E4E7] transition-colors whitespace-nowrap",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Join USFans & Claim 500€" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, {
-								className: "w-4 h-4 shrink-0",
-								"aria-hidden": "true"
-							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "text-[11px] font-mono text-[#71717A] lg:text-right",
-							children: "Free registration · Instant coupon bundle"
-						})]
-					})]
-				})
-			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 				"aria-labelledby": "categories-heading",
 				className: "space-y-6",
@@ -24717,7 +24823,7 @@ var HomeView = ({ products, onSelectCategoryTab, onOpenNewArrivals, onOpenDictio
 						})
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-col sm:flex-row sm:items-end justify-between gap-2 pt-2",
+						className: "flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A1A1AA]",
 							children: "02. Directory"
@@ -24725,9 +24831,14 @@ var HomeView = ({ products, onSelectCategoryTab, onOpenNewArrivals, onOpenDictio
 							id: "categories-heading",
 							className: "font-display text-3xl sm:text-4xl font-semibold text-white tracking-[-0.025em] mt-1",
 							children: "Departments"
-						})] }), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs sm:text-sm text-[#A1A1AA]",
-							children: "Select any department to filter by brand, seller, Gallery or Sheet view."
+						})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: onOpenDictionary,
+							className: "min-h-[40px] rounded-xl inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0D] hover:bg-white hover:text-black border border-[#24242C] hover:border-white transition-colors self-start sm:self-auto whitespace-nowrap cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, {
+								className: "w-3.5 h-3.5",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Browse A–Z Index" })]
 						})]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -28287,8 +28398,8 @@ function subscribeControlRoomMetrics(authToken, callbacks) {
 	};
 }
 // src/App.tsx
-var FrameLayer = import_react$1.lazy(() => __vitePreload(() => import("./frame_layer-B14ap24x.js"), [], import.meta.url));
-var GridCanvas = import_react$1.lazy(() => __vitePreload(() => import("./grid_canvas-BGkhhItH.js"), [], import.meta.url));
+var FrameLayer = import_react$1.lazy(() => __vitePreload(() => import("./frame_layer-DuW8w_kr.js"), [], import.meta.url));
+var GridCanvas = import_react$1.lazy(() => __vitePreload(() => import("./grid_canvas-DR0_9NnN.js"), [], import.meta.url));
 var USFANS_COUPON_URL = "https://www.usfans.com/register?ref=USHOP";
 var VIEW_EASE = [
 	.22,

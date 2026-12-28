@@ -868,6 +868,106 @@ export function selectHeroNewArrivals(
   return picked;
 }
 
+const SEASONAL_ICON_RE =
+  /\b(jordan\s*4|margiela|gat|replica|gel-kayano|kayano\s*14|samba|arc'?teryx|beta\s*ar|alpha\s*sv|nuptse|moncler|maya|balenciaga|track|3xl|chrome\s*hearts|supreme|st[uü]ssy|ralph\s*lauren|cable\s*knit|prada|re-nylon|dior\s*b[23]0|b22|lv\s*trainer|louis\s*vuitton|new\s*balance\s*(?:9060|2002r)|acne\s*studios|carhartt|detroit|tech\s*fleece|dunk|rick\s*owens|stone\s*island)\b/i;
+
+/**
+ * Curates the most popular clothing, sneakers, outerwear, denim, and accessories
+ * of the current season/era from verified catalog items.
+ * When category is 'all', balances iconic footwear, outerwear, tops, bottoms, and accessories
+ * with distinct brands and crisp studio imagery.
+ */
+export function selectPopularRightNow(
+  products: ProductItem[],
+  options?: {
+    category?: CategoryTabId | 'all';
+    limit?: number;
+  }
+): ProductItem[] {
+  const category = options?.category ?? 'all';
+  const limit = options?.limit ?? 5;
+
+  const base =
+    category === 'all'
+      ? products.filter((p) => p.category !== 'furniture')
+      : products.filter((p) => p.category === category);
+
+  const scoreItem = (p: ProductItem): number => {
+    let score = 0;
+    if (p.trendStatus === 'top-trending') score += 40;
+    else if (p.trendStatus === 'rising') score += 18;
+    score += Math.min(35, p.monthlySales / 60);
+    score += Math.min(18, Math.max(0, p.trendDeltaPct) / 4);
+    score += Math.max(0, (p.rating - 4.5) * 20);
+    if (isTransparentCutoutImage(p.imageUrl)) score += 28;
+    else if (p.imageUrl?.includes('image.goat.com')) score += 22;
+    else if (p.imageUrl) score += 6;
+    if (SEASONAL_ICON_RE.test(`${p.brand} ${p.name}`)) score += 20;
+    return score;
+  };
+
+  const ranked = [...base]
+    .filter((p) => Boolean(p.imageUrl))
+    .sort((a, b) => {
+      const diff = scoreItem(b) - scoreItem(a);
+      if (diff !== 0) return diff;
+      if (b.monthlySales !== a.monthlySales) return b.monthlySales - a.monthlySales;
+      return a.name.localeCompare(b.name);
+    });
+
+  const picked: ProductItem[] = [];
+  const seenIds = new Set<string>();
+  const seenBrands = new Set<string>();
+
+  if (category === 'all') {
+    const slotOrder: CategoryTabId[] = [
+      'footwear',
+      'outerwear',
+      'tops-hoodies',
+      'footwear',
+      'bottoms-denim',
+      'accessories',
+      'outerwear',
+      'tops-hoodies',
+      'footwear',
+      'bottoms-denim',
+      'accessories',
+      'tops-hoodies',
+    ];
+    for (const cat of slotOrder) {
+      if (picked.length >= limit) break;
+      const hit = ranked.find(
+        (item) =>
+          item.category === cat &&
+          !seenIds.has(item.id) &&
+          !seenBrands.has(item.brand.toLowerCase())
+      );
+      if (hit) {
+        picked.push(hit);
+        seenIds.add(hit.id);
+        seenBrands.add(hit.brand.toLowerCase());
+      }
+    }
+  }
+
+  for (const item of ranked) {
+    if (picked.length >= limit) break;
+    if (seenIds.has(item.id) || seenBrands.has(item.brand.toLowerCase())) continue;
+    picked.push(item);
+    seenIds.add(item.id);
+    seenBrands.add(item.brand.toLowerCase());
+  }
+
+  for (const item of ranked) {
+    if (picked.length >= limit) break;
+    if (seenIds.has(item.id)) continue;
+    picked.push(item);
+    seenIds.add(item.id);
+  }
+
+  return picked;
+}
+
 export function computeBestSellers(products: ProductItem[], limit = 15): ProductItem[] {
   return [...products]
     .sort((a, b) => {

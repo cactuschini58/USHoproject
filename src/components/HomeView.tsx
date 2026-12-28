@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
@@ -11,18 +11,27 @@ import {
 import type { CategoryTabId, ProductItem } from '../types/catalog';
 import {
   CATEGORY_TABS,
-  VERIFIED_YUPOO_SELLERS,
   formatCurrency,
   getCategoryMeta,
   getTopBrands,
   selectFeaturedNewArrivals,
-  selectHeroNewArrivals,
   selectNewArrivals,
+  selectPopularRightNow,
 } from '../utils/catalog';
 import { ProductCard } from './ProductCard';
 
 const USFANS_COUPON_URL = 'https://www.usfans.com/register?ref=USHOP';
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const SPOTLIGHT_ROTATION_MS = 1500;
+
+const POPULAR_FILTER_TABS: Array<{ id: CategoryTabId | 'all'; label: string }> = [
+  { id: 'all', label: 'All' },
+  { id: 'footwear', label: 'Footwear' },
+  { id: 'outerwear', label: 'Outerwear' },
+  { id: 'tops-hoodies', label: 'Tops & Hoodies' },
+  { id: 'bottoms-denim', label: 'Bottoms' },
+  { id: 'accessories', label: 'Accessories' },
+];
 
 interface HomeViewProps {
   products: ProductItem[];
@@ -43,12 +52,60 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onQuickView,
   onOpenQcVault,
 }) => {
+  const [popularCategory, setPopularCategory] = useState<CategoryTabId | 'all'>('all');
   const [selectedNewCategory, setSelectedNewCategory] = useState<CategoryTabId | 'all'>('all');
-  const [heroActiveIndex, setHeroActiveIndex] = useState(0);
+  const [spotlightIndex, setSpotlightIndex] = useState(0);
+  const [spotlightPaused, setSpotlightPaused] = useState(false);
+
+  const popularShowcase = useMemo(
+    () => selectPopularRightNow(products, { category: popularCategory, limit: 12 }),
+    [products, popularCategory]
+  );
+
+  const spotlightPool = useMemo(
+    () => popularShowcase.slice(0, Math.min(8, popularShowcase.length)),
+    [popularShowcase]
+  );
+
+  const gridPopularPieces = useMemo(
+    () =>
+      popularShowcase.length >= 12
+        ? popularShowcase.slice(8, 12)
+        : popularShowcase.slice(1, 5),
+    [popularShowcase]
+  );
+
+  const safeSpotlightIndex =
+    spotlightPool.length > 0 ? spotlightIndex % spotlightPool.length : 0;
+  const leadPopularPiece = spotlightPool[safeSpotlightIndex] ?? null;
+
+  // Reset rotation index whenever category filter changes
+  useEffect(() => {
+    setSpotlightIndex(0);
+  }, [popularCategory]);
+
+  // Preload rotating spotlight images so every 1.5s swap is instant and flicker-free
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    for (const piece of spotlightPool) {
+      if (piece.imageUrl) {
+        const img = new window.Image();
+        img.referrerPolicy = 'no-referrer';
+        img.src = piece.imageUrl;
+      }
+    }
+  }, [spotlightPool]);
+
+  // Auto-advance the opening showcase piece every 1.5 seconds (pauses on hover/focus)
+  useEffect(() => {
+    if (spotlightPool.length <= 1 || spotlightPaused) return;
+    const timer = window.setInterval(() => {
+      setSpotlightIndex((prev) => (prev + 1) % spotlightPool.length);
+    }, SPOTLIGHT_ROTATION_MS);
+    return () => window.clearInterval(timer);
+  }, [spotlightPool.length, spotlightPaused]);
 
   const newArrivals = useMemo(() => selectNewArrivals(products), [products]);
-  const heroShowcasePieces = useMemo(() => selectHeroNewArrivals(products, 3), [products]);
-  const activeHeroPiece = heroShowcasePieces[heroActiveIndex] ?? heroShowcasePieces[0] ?? null;
 
   const newArrivalCategories = useMemo(() => {
     const counts: Record<CategoryTabId, number> = {
@@ -135,213 +192,332 @@ export const HomeView: React.FC<HomeViewProps> = ({
   }, [products]);
 
   return (
-    <div className="space-y-12 sm:space-y-16 pb-6">
-      {/* 1. RUNWAY MASTHEAD & 3-PIECE CONTACT SHEET SHOWCASE (Pure Flat Black + Crisp White + Rounded) */}
-      <section className="space-y-5 sm:space-y-6">
-        {/* Top Editorial Masthead Card */}
-        <div className="rounded-3xl border border-[#1F1F26] bg-[#0A0A0D] p-5 sm:p-8 lg:p-10 flex flex-col xl:flex-row xl:items-end justify-between gap-6">
-          <div className="space-y-3 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.12em] uppercase text-[#A1A1AA]">
-              <span className="text-white font-semibold">Archive 26</span>
-              <span className="text-[#3F3F46]" aria-hidden="true">
-                /
-              </span>
-              <span>{products.length.toLocaleString()} Verified Pieces</span>
-              <span className="hidden sm:inline text-[#3F3F46]" aria-hidden="true">
-                /
-              </span>
-              <span className="hidden sm:inline">
-                {VERIFIED_YUPOO_SELLERS.length} Trusted Sellers
-              </span>
-            </div>
-
-            <h1 className="font-display text-[34px] sm:text-[52px] xl:text-[62px] font-semibold text-white leading-[1.04] tracking-[-0.03em]">
-              Streetwear &amp; Luxury Archive
+    <div className="space-y-10 sm:space-y-14 pb-6">
+      {/* 1. OPENING POPULAR SHOWCASE SCREEN — AUTO-ROTATES EVERY 1.5s */}
+      <section
+        aria-labelledby="popular-now-heading"
+        data-testid="home-popular-showcase"
+        className="space-y-5"
+      >
+        {/* Clean Header + Unclipped Category Switcher */}
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
+          <div className="space-y-1">
+            <h1
+              id="popular-now-heading"
+              className="font-display text-2xl sm:text-3xl lg:text-[34px] font-semibold text-white tracking-[-0.025em] leading-none"
+            >
+              Most Popular Right Now
             </h1>
-
-            <p className="text-sm sm:text-[15px] text-[#A1A1AA] max-w-xl leading-relaxed">
-              Verified Yupoo finds with real warehouse QC photos and direct USFans purchase links—indexed by drop, brand, and department.
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
+              2026 Season · Sneakers, Outerwear &amp; Apparel
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <button
-              type="button"
-              data-testid="hero-new-arrivals-cta"
-              onClick={onOpenNewArrivals}
-              className="min-h-[46px] rounded-xl inline-flex items-center justify-center gap-2.5 px-6 py-3 text-xs sm:text-[13px] font-semibold text-black bg-white hover:bg-[#E4E4E7] transition-colors whitespace-nowrap cursor-pointer"
-            >
-              <span>Shop {newArrivals.length.toLocaleString()} New Drops</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenDictionary}
-              className="min-h-[46px] rounded-xl inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-[13px] font-semibold text-white bg-black hover:bg-[#141418] border border-[#2A2A32] hover:border-white/60 transition-colors whitespace-nowrap cursor-pointer"
-            >
-              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>A–Z Index</span>
-            </button>
+          <div
+            role="tablist"
+            aria-label="Filter popular showcase by category"
+            className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5 shrink-0"
+          >
+            {POPULAR_FILTER_TABS.map((tab) => {
+              const isActive = popularCategory === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setPopularCategory(tab.id)}
+                  className={`min-h-[38px] rounded-xl px-3.5 py-2 text-xs whitespace-nowrap shrink-0 border transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-white text-black border-white font-semibold'
+                      : 'bg-[#0A0A0D] text-[#A1A1AA] border-[#222228] hover:border-white/50 hover:text-white font-medium'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Lower Lookbook Split: Rounded Matte Chalk Stage + Spaced Contact Sheet Selector */}
-        {activeHeroPiece && (
+        {/* Visual Opening Screen: Auto-Rotating Spotlight (1.5s) + 4 Separated Popular Pieces */}
+        {leadPopularPiece && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
-            {/* Active Runway Spotlight Stage */}
-            <div className="lg:col-span-7 xl:col-span-8 rounded-3xl bg-[#EFEFEB] p-5 sm:p-8 flex flex-col justify-between min-h-[290px] sm:min-h-[390px] border border-[#222228]">
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#52525B]">
-                    Drop 0{heroActiveIndex + 1} / 0{heroShowcasePieces.length} ·{' '}
-                    {getCategoryMeta(activeHeroPiece.category).label}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onQuickView(activeHeroPiece)}
-                    className="text-left group cursor-pointer mt-1"
+            {/* Left Dominant Auto-Rotating Stage */}
+            <article
+              data-testid="popular-lead-card"
+              data-spotlight-index={safeSpotlightIndex}
+              data-spotlight-id={leadPopularPiece.id}
+              onMouseEnter={() => setSpotlightPaused(true)}
+              onMouseLeave={() => setSpotlightPaused(false)}
+              onFocus={() => setSpotlightPaused(true)}
+              onBlur={() => setSpotlightPaused(false)}
+              className="lg:col-span-5 rounded-3xl bg-[#EFEFEB] border border-[#222228] p-5 sm:p-7 flex flex-col justify-between min-h-[380px] lg:min-h-[540px]"
+            >
+              <div className="space-y-3">
+                {/* Interactive thin segment indicators showing live rotation */}
+                {spotlightPool.length > 1 && (
+                  <div
+                    role="tablist"
+                    aria-label="Featured popular pieces"
+                    className="grid gap-1.5"
+                    style={{
+                      gridTemplateColumns: `repeat(${spotlightPool.length}, minmax(0, 1fr))`,
+                    }}
                   >
-                    <h2 className="font-display text-2xl sm:text-3xl font-semibold text-black group-hover:underline leading-tight tracking-[-0.02em] line-clamp-1">
-                      {activeHeroPiece.name}
-                    </h2>
-                  </button>
-                </div>
+                    {spotlightPool.map((item, idx) => {
+                      const active = idx === safeSpotlightIndex;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          aria-label={`Show trending piece ${idx + 1}: ${item.name}`}
+                          onClick={() => setSpotlightIndex(idx)}
+                          className="h-3 flex items-center cursor-pointer focus:outline-none group"
+                        >
+                          <span
+                            className={`block w-full h-[3px] rounded-full transition-colors duration-200 ${
+                              active
+                                ? 'bg-black'
+                                : 'bg-black/15 group-hover:bg-black/40'
+                            }`}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
 
-                <span className="font-mono text-lg sm:text-2xl font-semibold text-black tabular-nums shrink-0">
-                  {formatCurrency(activeHeroPiece.price)}
-                </span>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#52525B] tabular-nums">
+                      #0{safeSpotlightIndex + 1} / 0{spotlightPool.length} ·{' '}
+                      {getCategoryMeta(leadPopularPiece.category).label}
+                    </p>
+                    <p className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-black mt-1 truncate">
+                      {leadPopularPiece.brand}
+                    </p>
+                  </div>
+
+                  <span className="font-mono text-xl sm:text-2xl font-bold text-black tabular-nums shrink-0">
+                    {formatCurrency(leadPopularPiece.price)}
+                  </span>
+                </div>
               </div>
 
               <button
                 type="button"
-                onClick={() => onQuickView(activeHeroPiece)}
-                aria-label={`Inspect featured drop ${activeHeroPiece.name}`}
-                className="relative flex-1 flex items-center justify-center my-5 min-h-[160px] sm:min-h-[220px] group cursor-pointer focus:outline-none"
+                onClick={() => onQuickView(leadPopularPiece)}
+                aria-label={`Quick view ${leadPopularPiece.name}`}
+                className="relative flex-1 flex items-center justify-center my-4 min-h-[200px] sm:min-h-[260px] group cursor-pointer focus:outline-none"
               >
                 <AnimatePresence mode="wait">
                   <motion.img
-                    key={activeHeroPiece.id}
-                    src={activeHeroPiece.imageUrl}
-                    alt={activeHeroPiece.name}
+                    key={leadPopularPiece.id}
+                    src={leadPopularPiece.imageUrl}
+                    alt={leadPopularPiece.name}
                     referrerPolicy="no-referrer"
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.2, ease: EASE_OUT }}
-                    className="max-h-[175px] sm:max-h-[245px] max-w-full object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105"
+                    transition={{ duration: 0.18, ease: EASE_OUT }}
+                    className="max-h-[210px] sm:max-h-[280px] max-w-full object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105"
                   />
                 </AnimatePresence>
               </button>
 
-              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3.5 border-t border-black/12">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onQuickView(activeHeroPiece)}
-                    className="min-h-[38px] rounded-xl inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-black bg-white hover:bg-black hover:text-white border border-black/20 hover:border-black transition-colors cursor-pointer"
-                  >
-                    <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Inspect</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onOpenQcVault(activeHeroPiece)}
-                    className="min-h-[38px] rounded-xl inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-black bg-transparent hover:bg-black hover:text-white border border-black/30 hover:border-black transition-colors cursor-pointer"
-                  >
-                    <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>QC Photos</span>
-                  </button>
-                </div>
-
-                <a
-                  href={activeHeroPiece.usfansUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[38px] rounded-xl inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-black hover:bg-[#1F1F24] transition-colors"
+              <div className="space-y-4 pt-4 border-t border-black/12">
+                <button
+                  type="button"
+                  onClick={() => onQuickView(leadPopularPiece)}
+                  className="text-left group cursor-pointer w-full min-h-[56px] flex items-end"
                 >
-                  <span>Buy on USFans</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
+                  <h2 className="font-display text-xl sm:text-2xl font-semibold text-black group-hover:underline leading-snug tracking-[-0.02em] line-clamp-2">
+                    {leadPopularPiece.name}
+                  </h2>
+                </button>
 
-            {/* Right: Separated Rounded 3-Piece Contact Sheet Selector */}
-            <div className="lg:col-span-5 xl:col-span-4 rounded-3xl bg-[#0A0A0D] border border-[#1F1F26] p-4 sm:p-5 flex flex-col gap-3.5">
-              <div className="px-1 flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#71717A]">
-                <span>Featured Contact Sheet</span>
-                <span className="text-white font-semibold">0{heroShowcasePieces.length} Picks</span>
-              </div>
-
-              <div className="flex-1 grid grid-cols-3 lg:grid-cols-1 gap-3">
-                {heroShowcasePieces.map((piece, idx) => {
-                  const isSelected = idx === heroActiveIndex;
-                  return (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
                     <button
-                      key={piece.id}
                       type="button"
-                      data-testid="hero-new-piece"
-                      aria-pressed={isSelected}
-                      onClick={() => {
-                        if (isSelected) {
-                          onQuickView(piece);
-                        } else {
-                          setHeroActiveIndex(idx);
-                        }
-                      }}
-                      className={`text-left rounded-2xl p-3 sm:p-3.5 border flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-4 transition-all cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-white ${
-                        isSelected
-                          ? 'bg-[#16161B] border-white text-white'
-                          : 'bg-black border-[#1E1E24] hover:border-white/35 hover:bg-[#111115] text-[#A1A1AA]'
-                      }`}
+                      onClick={() => onQuickView(leadPopularPiece)}
+                      className="min-h-[38px] rounded-xl inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-black bg-white hover:bg-black hover:text-white border border-black/20 hover:border-black transition-colors cursor-pointer"
                     >
-                      <div className="flex items-center justify-between lg:justify-start gap-2.5">
-                        <span
-                          className={`font-mono text-xs font-semibold tabular-nums ${
-                            isSelected ? 'text-white' : 'text-[#52525B]'
-                          }`}
-                        >
-                          0{idx + 1}
-                        </span>
-                        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#EFEFEB] p-1.5 flex items-center justify-center shrink-0">
-                          <img
-                            src={piece.imageUrl}
-                            alt={piece.name}
-                            referrerPolicy="no-referrer"
-                            className="max-h-full max-w-full object-contain mix-blend-multiply"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="min-w-0 flex-1">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#71717A] truncate">
-                          {piece.brand}
-                        </p>
-                        <p
-                          className={`text-xs sm:text-[13px] font-semibold truncate mt-0.5 ${
-                            isSelected ? 'text-white' : 'text-[#D4D4D8]'
-                          }`}
-                        >
-                          {piece.name}
-                        </p>
-                        <p
-                          className={`font-mono text-xs font-semibold tabular-nums mt-1 ${
-                            isSelected ? 'text-white' : 'text-[#A1A1AA]'
-                          }`}
-                        >
-                          {formatCurrency(piece.price)}
-                        </p>
-                      </div>
+                      <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Inspect</span>
                     </button>
-                  );
-                })}
+                    <button
+                      type="button"
+                      onClick={() => onOpenQcVault(leadPopularPiece)}
+                      className="min-h-[38px] rounded-xl inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-black bg-transparent hover:bg-black hover:text-white border border-black/30 hover:border-black transition-colors cursor-pointer"
+                    >
+                      <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>QC</span>
+                    </button>
+                  </div>
+
+                  <a
+                    href={leadPopularPiece.usfansUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[38px] rounded-xl inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-black hover:bg-[#1F1F24] transition-colors whitespace-nowrap"
+                  >
+                    <span>Buy on USFans</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
+            </article>
+
+            {/* Right 2×2 Spaced Popular Showcase Cards (#02 – #05) */}
+            <div className="lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-5">
+              {gridPopularPieces.map((piece, idx) => (
+                <article
+                  key={piece.id}
+                  data-testid="popular-grid-card"
+                  className="group flex flex-col rounded-2xl bg-[#0A0A0D] hover:bg-[#111116] border border-[#1E1E24] hover:border-white/35 p-3 sm:p-4 transition-colors"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-2.5 text-[10.5px] font-mono">
+                    <div className="flex items-center gap-1.5 min-w-0 truncate">
+                      <span className="text-[#71717A] tabular-nums shrink-0">0{idx + 1}</span>
+                      <span className="font-semibold uppercase tracking-[0.06em] text-white truncate">
+                        {piece.brand}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onSelectCategoryTab(piece.category)}
+                      className="text-[#71717A] hover:text-white transition-colors truncate cursor-pointer hidden sm:inline"
+                    >
+                      {getCategoryMeta(piece.category).label}
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onQuickView(piece)}
+                    aria-label={`Quick view ${piece.name}`}
+                    className="relative aspect-[4/3] w-full rounded-xl bg-[#EFEFEB] p-4 sm:p-5 flex items-center justify-center overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <img
+                      src={piece.imageUrl}
+                      alt={piece.name}
+                      referrerPolicy="no-referrer"
+                      className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-200 ease-out group-hover:scale-106"
+                    />
+                  </button>
+
+                  <div className="pt-3 flex-1 flex flex-col justify-between gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => onQuickView(piece)}
+                      className="text-left focus:outline-none cursor-pointer"
+                    >
+                      <h3 className="text-[12.5px] sm:text-[13.5px] font-semibold text-[#F5F5F2] leading-[1.35] line-clamp-2 group-hover:text-white transition-colors">
+                        {piece.name}
+                      </h3>
+                    </button>
+
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#1A1A20]">
+                      <span className="font-mono text-sm sm:text-[15px] font-semibold text-white tabular-nums">
+                        {formatCurrency(piece.price)}
+                      </span>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => onOpenQcVault(piece)}
+                          aria-label={`Open QC photos for ${piece.name}`}
+                          className="min-h-[32px] px-2.5 py-1 rounded-lg bg-[#141418] hover:bg-white text-[#D4D4D8] hover:text-black border border-[#24242C] hover:border-white text-[11px] font-mono font-semibold transition-colors cursor-pointer"
+                        >
+                          QC
+                        </button>
+                        <a
+                          href={piece.usfansUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Buy ${piece.name} on USFANS`}
+                          className="min-h-[32px] px-2.5 sm:px-3 py-1 rounded-lg bg-white hover:bg-[#E4E4E7] text-black text-[11px] font-semibold inline-flex items-center gap-1 transition-colors"
+                        >
+                          <span>Buy</span>
+                          <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         )}
       </section>
 
-      {/* 2. GENEROUSLY SEPARATED ROUNDED NEW ARRIVALS GRID */}
+      {/* 2. PURE FLAT ROUNDED 500€ USFANS COUPON BLOCK — DIRECTLY UNDERNEATH THE OPENING SCREEN */}
+      <section
+        data-testid="coupon-banner"
+        className="rounded-3xl bg-[#0A0A0D] text-white border border-[#222228]"
+      >
+        <div className="p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+          <div className="space-y-3.5 max-w-2xl">
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+              <Gift className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Exclusive USFans Welcome Offer</span>
+            </div>
+
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <del className="font-mono text-2xl sm:text-4xl lg:text-5xl font-semibold text-[#52525B] decoration-[#EF4444] decoration-4">
+                350
+              </del>
+              <span className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.03em] text-white leading-none">
+                500€
+              </span>
+              <span className="font-display text-2xl sm:text-3xl lg:text-4xl font-medium text-[#D4D4D8] tracking-[-0.02em] leading-tight">
+                in Shipping Coupons
+              </span>
+            </div>
+
+            <p className="text-sm sm:text-base text-[#D4D4D8] font-medium leading-snug">
+              <a
+                href={USFANS_COUPON_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-white underline decoration-white decoration-2 underline-offset-4 hover:text-[#D4D4D8] transition-colors"
+              >
+                click here
+              </a>{' '}
+              for coupons of{' '}
+              <del className="font-mono text-[#71717A] decoration-[#EF4444] decoration-2 mx-1">
+                350
+              </del>{' '}
+              <strong className="font-mono text-white font-semibold">500€</strong>
+            </p>
+
+            <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-xl">
+              Register through our invite link to unlock the full 500€ USFans shipping coupon bundle.
+            </p>
+          </div>
+
+          <div className="flex flex-col items-stretch sm:items-start lg:items-end gap-2.5 shrink-0">
+            <a
+              href={USFANS_COUPON_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[50px] rounded-xl inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-xs sm:text-sm font-semibold text-black bg-white hover:bg-[#E4E4E7] transition-colors whitespace-nowrap"
+            >
+              <span>Join USFans &amp; Claim 500€</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </a>
+            <span className="text-[11px] font-mono text-[#71717A] lg:text-right">
+              Free registration · Instant coupon bundle
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. GENEROUSLY SEPARATED ROUNDED NEW ARRIVALS GRID */}
       <section
         aria-labelledby="new-arrivals-heading"
         data-testid="home-new-arrivals-section"
@@ -454,68 +630,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 3. PURE FLAT ROUNDED 500€ USFANS COUPON BLOCK (ZERO GRADIENTS) */}
-      <section
-        data-testid="coupon-banner"
-        className="rounded-3xl bg-[#0A0A0D] text-white border border-[#222228]"
-      >
-        <div className="p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
-          <div className="space-y-3.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
-              <Gift className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Exclusive USFans Welcome Offer</span>
-            </div>
-
-            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <del className="font-mono text-2xl sm:text-4xl lg:text-5xl font-semibold text-[#52525B] decoration-[#EF4444] decoration-4">
-                350
-              </del>
-              <span className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.03em] text-white leading-none">
-                500€
-              </span>
-              <span className="font-display text-2xl sm:text-3xl lg:text-4xl font-medium text-[#D4D4D8] tracking-[-0.02em] leading-tight">
-                in Shipping Coupons
-              </span>
-            </div>
-
-            <p className="text-sm sm:text-base text-[#D4D4D8] font-medium leading-snug">
-              <a
-                href={USFANS_COUPON_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-white underline decoration-white decoration-2 underline-offset-4 hover:text-[#D4D4D8] transition-colors"
-              >
-                click here
-              </a>{' '}
-              for coupons of{' '}
-              <del className="font-mono text-[#71717A] decoration-[#EF4444] decoration-2 mx-1">
-                350
-              </del>{' '}
-              <strong className="font-mono text-white font-semibold">500€</strong>
-            </p>
-
-            <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-xl">
-              Register through our invite link to unlock the full 500€ USFans shipping coupon bundle.
-            </p>
-          </div>
-
-          <div className="flex flex-col items-stretch sm:items-start lg:items-end gap-2.5 shrink-0">
-            <a
-              href={USFANS_COUPON_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[50px] rounded-xl inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-xs sm:text-sm font-semibold text-black bg-white hover:bg-[#E4E4E7] transition-colors whitespace-nowrap"
-            >
-              <span>Join USFans &amp; Claim 500€</span>
-              <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </a>
-            <span className="text-[11px] font-mono text-[#71717A] lg:text-right">
-              Free registration · Instant coupon bundle
-            </span>
-          </div>
-        </div>
-      </section>
-
       {/* 4. ROUNDED BRAND TICKER & SEPARATED DEPARTMENT DIRECTORY */}
       <section aria-labelledby="categories-heading" className="space-y-6">
         {/* Flat Monochrome Rounded Brand Marquee */}
@@ -537,7 +651,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pt-2">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A1A1AA]">
               02. Directory
@@ -549,9 +663,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
               Departments
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#A1A1AA]">
-            Select any department to filter by brand, seller, Gallery or Sheet view.
-          </p>
+
+          <button
+            type="button"
+            onClick={onOpenDictionary}
+            className="min-h-[40px] rounded-xl inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0D] hover:bg-white hover:text-black border border-[#24242C] hover:border-white transition-colors self-start sm:self-auto whitespace-nowrap cursor-pointer"
+          >
+            <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Browse A–Z Index</span>
+          </button>
         </div>
 
         {/* Separated Rounded Editorial Department Cards */}
