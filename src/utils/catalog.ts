@@ -302,8 +302,24 @@ export function buildQcUrl(platform: SourcePlatform, itemId?: string): string {
   return `https://findqc.com/detail/${code}/${cleanId}`;
 }
 
+export function sanitizeExternalHttpUrl(rawUrl: string | undefined, fallback = ''): string {
+  if (typeof rawUrl !== 'string') return fallback;
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return fallback;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+    return fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export function getProductQcUrl(item: Pick<ProductItem, 'qcUrl' | 'platform' | 'itemId' | 'usfansUrl' | 'referenceUrl'>): string {
-  if (item.qcUrl && item.qcUrl.trim()) return item.qcUrl.trim();
+  const safeQc = sanitizeExternalHttpUrl(item.qcUrl);
+  if (safeQc) return safeQc;
   if (item.itemId) {
     const built = buildQcUrl(item.platform, item.itemId);
     if (built) return built;
@@ -400,10 +416,10 @@ export function hydrateCompactCatalog(rows: CompactCatalogRow[]): ProductItem[] 
       category: row.c,
       platform: row.p,
       itemId: row.itemId,
-      usfansUrl: row.u,
-      referenceUrl: row.r,
-      qcUrl: row.qc || buildQcUrl(row.p, row.itemId),
-      yupooUrl: row.y,
+      usfansUrl: sanitizeExternalHttpUrl(row.u, 'https://www.usfans.com/'),
+      referenceUrl: sanitizeExternalHttpUrl(row.r),
+      qcUrl: sanitizeExternalHttpUrl(row.qc) || buildQcUrl(row.p, row.itemId),
+      yupooUrl: sanitizeExternalHttpUrl(row.y) || undefined,
       imageUrl: row.i,
       qcImages: qcImages && qcImages.length > 0 ? qcImages : undefined,
       sourceSite: row.s || 'Yupoo Seller',

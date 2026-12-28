@@ -5,11 +5,13 @@ import {
   type ActiveSessionRecord,
 } from '../../../../utils/i18n/locale/formats/collation/presence_rules';
 import {
+  logoutControlRoom,
   subscribeControlRoomMetrics,
   type SiteMetricSnapshot,
 } from '../../../../utils/i18n/locale/formats/collation/telemetry_store';
 
 interface GridCanvasProps {
+  authToken: string;
   currentSessionId: string;
   onExit: () => void;
 }
@@ -27,14 +29,14 @@ const SECTION_LABELS: Record<string, string> = {
   search: 'Cerca',
 };
 
-export default function GridCanvas({ currentSessionId, onExit }: GridCanvasProps) {
+export default function GridCanvas({ authToken, currentSessionId, onExit }: GridCanvasProps) {
   const [metric, setMetric] = useState<SiteMetricSnapshot | null>(null);
   const [rawSessions, setRawSessions] = useState<ActiveSessionRecord[]>([]);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [syncError, setSyncError] = useState<string | null>(null);
 
   useEffect(() => {
-    const unsubscribe = subscribeControlRoomMetrics({
+    const unsubscribe = subscribeControlRoomMetrics(authToken, {
       onMetric: (nextMetric) => {
         setMetric(nextMetric);
         setSyncError(null);
@@ -46,6 +48,9 @@ export default function GridCanvas({ currentSessionId, onExit }: GridCanvasProps
       onError: (msg) => {
         setSyncError(msg);
       },
+      onUnauthorized: () => {
+        onExit();
+      },
     });
 
     const clockId = window.setInterval(() => {
@@ -56,7 +61,12 @@ export default function GridCanvas({ currentSessionId, onExit }: GridCanvasProps
       unsubscribe();
       window.clearInterval(clockId);
     };
-  }, []);
+  }, [authToken, onExit]);
+
+  const handleExit = () => {
+    void logoutControlRoom(authToken);
+    onExit();
+  };
 
   const activeSessions = useMemo(
     () => filterFreshActiveSessions(rawSessions, nowMs),
@@ -83,7 +93,7 @@ export default function GridCanvas({ currentSessionId, onExit }: GridCanvasProps
 
           <button
             type="button"
-            onClick={onExit}
+            onClick={handleExit}
             className="min-h-[42px] px-4 py-2 text-sm font-normal text-black bg-white hover:bg-neutral-100 border border-neutral-300 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
           >
             Tancar i sortir

@@ -67,6 +67,7 @@ export default function App() {
   const [qcVaultItem, setQcVaultItem] = useState<ProductItem | null>(null);
   const [frameLayerOpen, setFrameLayerOpen] = useState(false);
   const [gridCanvasOpen, setGridCanvasOpen] = useState(false);
+  const [controlAuthToken, setControlAuthToken] = useState<string | null>(null);
   const [currentSessionId, setCurrentSessionId] = useState('');
 
   const mobileSearchInputRef = useRef<HTMLInputElement | null>(null);
@@ -211,7 +212,7 @@ export default function App() {
     { id: 'dictionary', label: 'A–Z Index' },
   ];
 
-  if (gridCanvasOpen) {
+  if (gridCanvasOpen && controlAuthToken) {
     return (
       <Suspense
         fallback={
@@ -221,8 +222,10 @@ export default function App() {
         }
       >
         <GridCanvas
+          authToken={controlAuthToken}
           currentSessionId={currentSessionId}
           onExit={() => {
+            setControlAuthToken(null);
             setGridCanvasOpen(false);
             setFrameLayerOpen(false);
             if (typeof window !== 'undefined') {
@@ -592,7 +595,8 @@ export default function App() {
                 >
                   <FrameLayer
                     onClose={() => setFrameLayerOpen(false)}
-                    onAuthenticated={() => {
+                    onAuthenticated={(token) => {
+                      setControlAuthToken(token);
                       setFrameLayerOpen(false);
                       setGridCanvasOpen(true);
                       if (typeof window !== 'undefined') {

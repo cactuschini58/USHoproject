@@ -1,21 +1,3 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import {
-  Timestamp,
-  collection,
-  deleteDoc,
-  doc,
-  getDocFromServer,
-  getFirestore,
-  limit,
-  onSnapshot,
-  query,
-  runTransaction,
-  serverTimestamp,
-  updateDoc,
-  where,
-} from 'firebase/firestore';
-import firebaseConfig from '../../../../../../firebase-applet-config.json';
 import {
   HEARTBEAT_INTERVAL_MS,
   createAnonymousSessionKey,
@@ -23,96 +5,46 @@ import {
   type ActiveSessionRecord,
 } from './presence_rules';
 
-const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-export const auth = getAuth(app);
-
-export enum OperationType {
-  CREATE = 'create',
-  UPDATE = 'update',
-  DELETE = 'delete',
-  LIST = 'list',
-  GET = 'get',
-  WRITE = 'write',
-}
-
-export interface FirestoreErrorInfo {
-  error: string;
-  operationType: OperationType;
-  path: string | null;
-  authInfo: {
-    userId?: string | null;
-    email?: string | null;
-    emailVerified?: boolean | null;
-    isAnonymous?: boolean | null;
-    tenantId?: string | null;
-    providerInfo?: {
-      providerId?: string | null;
-      email?: string | null;
-    }[];
-  };
-}
-
-export function handleFirestoreError(
-  error: unknown,
-  operationType: OperationType,
-  path: string | null
-): never {
-  const errInfo: FirestoreErrorInfo = {
-    error: error instanceof Error ? error.message : String(error),
-    authInfo: {
-      userId: auth.currentUser?.uid,
-      email: auth.currentUser?.email,
-      emailVerified: auth.currentUser?.emailVerified,
-      isAnonymous: auth.currentUser?.isAnonymous,
-      tenantId: auth.currentUser?.tenantId,
-      providerInfo:
-        auth.currentUser?.providerData?.map((provider) => ({
-          providerId: provider.providerId,
-          email: provider.email,
-        })) || [],
-    },
-    operationType,
-    path,
-  };
-  console.error('Firestore Error: ', JSON.stringify(errInfo));
-  throw new Error(JSON.stringify(errInfo));
-}
-
-async function testConnection() {
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-    }
-  }
-}
-
-void testConnection();
-
 export interface SiteMetricSnapshot {
   totalVisits: number;
   uniqueVisitors: number;
   updatedAtMs: number;
 }
 
+export interface ControlAuthStatusResponse {
+  configured: boolean;
+  source: 'env' | 'claimed' | 'unconfigured';
+}
+
+export interface ControlUnlockResult {
+  ok: true;
+  token: string;
+  expiresAt: number;
+  source: 'env' | 'claimed';
+}
+
+export interface ControlUnlockError {
+  ok: false;
+  status: number;
+  code?: string;
+  error: string;
+  retryAfterSec?: number;
+}
+
 const SESSION_COUNTED_KEY = 'ushop_session_counted_v1';
 const UNIQUE_VISITOR_KEY = 'ushop_unique_visitor_v1';
 const ACTIVE_SESSION_STORAGE_KEY = 'ushop_active_sid_v1';
-
-function readTimestampMs(value: unknown): number {
-  if (value instanceof Timestamp) return value.toMillis();
-  if (value && typeof value === 'object' && 'toMillis' in value && typeof (value as { toMillis: () => number }).toMillis === 'function') {
-    return (value as { toMillis: () => number }).toMillis();
-  }
-  return 0;
-}
+const METRICS_POLL_INTERVAL_MS = 5_000;
 
 function getOrCreateTabSessionId(): string {
   try {
     const existing = window.sessionStorage.getItem(ACTIVE_SESSION_STORAGE_KEY);
-    if (existing && existing.length >= 8 && existing.length <= 64 && /^[a-zA-Z0-9_-]+$/.test(existing)) {
+    if (
+      existing &&
+      existing.length >= 8 &&
+      existing.length <= 64 &&
+      /^[a-zA-Z0-9_-]+$/.test(existing)
+    ) {
       return existing;
     }
     const fresh = createAnonymousSessionKey();
@@ -145,29 +77,13 @@ export async function recordSiteVisitOnce(): Promise<void> {
     isFirstTimeBrowser = false;
   }
 
-  const metricPath = 'site_metrics/global';
-  const metricRef = doc(db, 'site_metrics', 'global');
-
   try {
-    await runTransaction(db, async (tx) => {
-      const snap = await tx.get(metricRef);
-      if (!snap.exists()) {
-        tx.set(metricRef, {
-          totalVisits: 1,
-          uniqueVisitors: 1,
-          updatedAt: serverTimestamp(),
-        });
-      } else {
-        const data = snap.data();
-        const prevTotal = typeof data.totalVisits === 'number' ? data.totalVisits : 0;
-        const prevUnique = typeof data.uniqueVisitors === 'number' ? data.uniqueVisitors : 0;
-        tx.update(metricRef, {
-          totalVisits: prevTotal + 1,
-          uniqueVisitors: prevUnique + (isFirstTimeBrowser ? 1 : 0),
-          updatedAt: serverTimestamp(),
-        });
-      }
+    const res = await fetch('/api/telemetry/visit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ isFirstTimeBrowser }),
     });
+    if (!res.ok) return;
 
     try {
       window.sessionStorage.setItem(SESSION_COUNTED_KEY, '1');
@@ -177,12 +93,8 @@ export async function recordSiteVisitOnce(): Promise<void> {
     } catch {
       // Ignore storage write errors in restricted frames
     }
-  } catch (error) {
-    try {
-      handleFirestoreError(error, OperationType.WRITE, metricPath);
-    } catch {
-      // Non-fatal for storefront browsing
-    }
+  } catch {
+    // Non-fatal on static-only deployments
   }
 }
 
@@ -196,76 +108,49 @@ export function startVisitorPresence(initialSection: string): PresenceController
   const sessionId = getOrCreateTabSessionId();
   const deviceType = detectDeviceType();
   let currentSection = sanitizeSectionKey(initialSection);
-  let initialized = false;
   let stopped = false;
-  let registerInFlight: Promise<void> | null = null;
-
-  const sessionPath = `active_sessions/${sessionId}`;
-  const sessionRef = doc(db, 'active_sessions', sessionId);
-
-  const registerSession = async () => {
-    if (stopped) return;
-    if (registerInFlight) return registerInFlight;
-
-    registerInFlight = (async () => {
-      try {
-        await runTransaction(db, async (tx) => {
-          const snap = await tx.get(sessionRef);
-          if (!snap.exists()) {
-            tx.set(sessionRef, {
-              sessionId,
-              active: true,
-              currentSection,
-              deviceType,
-              startedAt: serverTimestamp(),
-              lastSeenAt: serverTimestamp(),
-            });
-          } else {
-            tx.update(sessionRef, {
-              active: true,
-              currentSection,
-              lastSeenAt: serverTimestamp(),
-            });
-          }
-        });
-        initialized = true;
-      } catch (error) {
-        try {
-          handleFirestoreError(error, OperationType.WRITE, sessionPath);
-        } catch {
-          // Non-fatal for storefront browsing
-        }
-      } finally {
-        registerInFlight = null;
-      }
-    })();
-
-    return registerInFlight;
-  };
 
   const sendHeartbeat = async (activeState = true) => {
     if (stopped && activeState) return;
-    if (!initialized) {
-      if (activeState) await registerSession();
-      return;
-    }
     try {
-      await updateDoc(sessionRef, {
-        active: activeState,
-        currentSection,
-        lastSeenAt: serverTimestamp(),
+      await fetch('/api/telemetry/heartbeat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sessionId,
+          currentSection,
+          deviceType,
+          active: activeState,
+        }),
+        keepalive: !activeState,
       });
     } catch {
-      // Re-create or re-sync session doc if it was removed
-      if (activeState && !stopped) {
-        initialized = false;
-        await registerSession();
-      }
+      // Non-fatal for storefront browsing
     }
   };
 
+  const sendLeave = () => {
+    const payload = JSON.stringify({ sessionId });
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+        const blob = new Blob([payload], { type: 'application/json' });
+        if (navigator.sendBeacon('/api/telemetry/leave', blob)) {
+          return;
+        }
+      }
+    } catch {
+      // Fall through to keepalive fetch
+    }
+    void fetch('/api/telemetry/leave', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload,
+      keepalive: true,
+    }).catch(() => {});
+  };
+
   void recordSiteVisitOnce();
-  void registerSession();
+  void sendHeartbeat(true);
 
   const intervalId = window.setInterval(() => {
     if (document.visibilityState === 'visible') {
@@ -281,9 +166,7 @@ export function startVisitorPresence(initialSection: string): PresenceController
 
   const handlePageExit = () => {
     stopped = true;
-    void deleteDoc(sessionRef).catch(() => {
-      // Ignore network cancellation on unload
-    });
+    sendLeave();
   };
 
   document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -295,7 +178,7 @@ export function startVisitorPresence(initialSection: string): PresenceController
       const normalized = sanitizeSectionKey(nextSection);
       if (normalized === currentSection) return;
       currentSection = normalized;
-      if (initialized && !stopped) {
+      if (!stopped) {
         void sendHeartbeat(true);
       }
     },
@@ -304,75 +187,178 @@ export function startVisitorPresence(initialSection: string): PresenceController
       window.clearInterval(intervalId);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('pagehide', handlePageExit);
-      void deleteDoc(sessionRef).catch(() => {});
+      sendLeave();
     },
   };
 }
 
-export function subscribeControlRoomMetrics(callbacks: {
-  onMetric: (metric: SiteMetricSnapshot) => void;
-  onSessions: (sessions: ActiveSessionRecord[]) => void;
-  onError: (message: string) => void;
-}): () => void {
-  const metricPath = 'site_metrics/global';
-  const sessionsPath = 'active_sessions';
+export async function fetchControlAuthStatus(): Promise<ControlAuthStatusResponse | null> {
+  try {
+    const res = await fetch('/api/control/status', {
+      method: 'GET',
+      cache: 'no-store',
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as ControlAuthStatusResponse;
+  } catch {
+    return null;
+  }
+}
 
-  const unsubMetric = onSnapshot(
-    doc(db, 'site_metrics', 'global'),
-    (snap) => {
-      if (!snap.exists()) {
-        callbacks.onMetric({ totalVisits: 0, uniqueVisitors: 0, updatedAtMs: 0 });
+export async function setupControlPasscode(
+  passcode: string
+): Promise<ControlUnlockResult | ControlUnlockError> {
+  try {
+    const res = await fetch('/api/control/setup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ passcode }),
+      cache: 'no-store',
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      token?: string;
+      expiresAt?: number;
+      source?: 'env' | 'claimed';
+      error?: string;
+      code?: string;
+    };
+    if (!res.ok || !data.token) {
+      return {
+        ok: false,
+        status: res.status,
+        code: data.code,
+        error: data.error || 'Could not configure access key.',
+      };
+    }
+    return {
+      ok: true,
+      token: data.token,
+      expiresAt: data.expiresAt ?? Date.now() + 7_200_000,
+      source: data.source ?? 'claimed',
+    };
+  } catch {
+    return {
+      ok: false,
+      status: 0,
+      error: 'Server unavailable. Private control requires the backend server.',
+    };
+  }
+}
+
+export async function unlockControlRoom(
+  passcode: string
+): Promise<ControlUnlockResult | ControlUnlockError> {
+  try {
+    const res = await fetch('/api/control/unlock', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ passcode }),
+      cache: 'no-store',
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      token?: string;
+      expiresAt?: number;
+      source?: 'env' | 'claimed';
+      error?: string;
+      code?: string;
+      retryAfterSec?: number;
+    };
+    if (!res.ok || !data.token) {
+      return {
+        ok: false,
+        status: res.status,
+        code: data.code,
+        error: data.error || 'Invalid access code. Please try again.',
+        retryAfterSec: data.retryAfterSec,
+      };
+    }
+    return {
+      ok: true,
+      token: data.token,
+      expiresAt: data.expiresAt ?? Date.now() + 7_200_000,
+      source: data.source ?? 'env',
+    };
+  } catch {
+    return {
+      ok: false,
+      status: 0,
+      error: 'Server unavailable. Private control requires the backend server.',
+    };
+  }
+}
+
+export async function logoutControlRoom(authToken: string): Promise<void> {
+  if (!authToken) return;
+  try {
+    await fetch('/api/control/logout', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${authToken}`,
+      },
+      cache: 'no-store',
+    });
+  } catch {
+    // Ignore network errors on logout
+  }
+}
+
+export function subscribeControlRoomMetrics(
+  authToken: string,
+  callbacks: {
+    onMetric: (metric: SiteMetricSnapshot) => void;
+    onSessions: (sessions: ActiveSessionRecord[]) => void;
+    onError: (message: string) => void;
+    onUnauthorized: () => void;
+  }
+): () => void {
+  let cancelled = false;
+
+  const poll = async () => {
+    if (cancelled) return;
+    try {
+      const res = await fetch('/api/control/metrics', {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${authToken}`,
+        },
+        cache: 'no-store',
+      });
+      if (cancelled) return;
+
+      if (res.status === 401 || res.status === 403) {
+        callbacks.onUnauthorized();
         return;
       }
-      const data = snap.data();
-      callbacks.onMetric({
-        totalVisits: typeof data.totalVisits === 'number' ? data.totalVisits : 0,
-        uniqueVisitors: typeof data.uniqueVisitors === 'number' ? data.uniqueVisitors : 0,
-        updatedAtMs: readTimestampMs(data.updatedAt),
-      });
-    },
-    (error) => {
-      try {
-        handleFirestoreError(error, OperationType.GET, metricPath);
-      } catch (err) {
-        callbacks.onError(err instanceof Error ? err.message : 'Error carregant visites.');
+      if (!res.ok) {
+        callbacks.onError('Error carregant dades en directe.');
+        return;
+      }
+
+      const data = (await res.json()) as {
+        metric?: SiteMetricSnapshot;
+        sessions?: ActiveSessionRecord[];
+      };
+
+      if (data.metric) {
+        callbacks.onMetric(data.metric);
+      }
+      if (Array.isArray(data.sessions)) {
+        callbacks.onSessions(data.sessions);
+      }
+    } catch {
+      if (!cancelled) {
+        callbacks.onError('Error de connexió amb les dades en directe.');
       }
     }
-  );
+  };
 
-  const activeQuery = query(
-    collection(db, sessionsPath),
-    where('active', '==', true),
-    limit(200)
-  );
-
-  const unsubSessions = onSnapshot(
-    activeQuery,
-    (snapshot) => {
-      const rows: ActiveSessionRecord[] = snapshot.docs.map((docSnap) => {
-        const d = docSnap.data();
-        return {
-          sessionId: typeof d.sessionId === 'string' ? d.sessionId : docSnap.id,
-          active: Boolean(d.active),
-          currentSection: typeof d.currentSection === 'string' ? d.currentSection : 'home',
-          deviceType: d.deviceType === 'mobile' ? 'mobile' : 'desktop',
-          startedAtMs: readTimestampMs(d.startedAt),
-          lastSeenAtMs: readTimestampMs(d.lastSeenAt),
-        };
-      });
-      callbacks.onSessions(rows);
-    },
-    (error) => {
-      try {
-        handleFirestoreError(error, OperationType.LIST, sessionsPath);
-      } catch (err) {
-        callbacks.onError(err instanceof Error ? err.message : 'Error carregant sessions actives.');
-      }
-    }
-  );
+  void poll();
+  const intervalId = window.setInterval(() => {
+    void poll();
+  }, METRICS_POLL_INTERVAL_MS);
 
   return () => {
-    unsubMetric();
-    unsubSessions();
+    cancelled = true;
+    window.clearInterval(intervalId);
   };
 }

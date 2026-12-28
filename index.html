@@ -42,11 +42,20 @@
             } else {
               var root = document.getElementById('root');
               if (root) {
-                root.innerHTML =
-                  '<div style="font-family:system-ui,-apple-system,sans-serif;max-width:520px;margin:72px auto;padding:24px;background:#FFFDF9;border:1px solid #E8DEC9;border-radius:16px;box-shadow:0 4px 20px rgba(44,30,22,0.06)">' +
-                  '<h1 style="font-size:18px;font-weight:700;color:#2C1E16;margin:0 0 8px">USHop project</h1>' +
-                  '<p style="font-size:14px;color:#6B5344;line-height:1.6;margin:0">Open GitHub repository <b>Settings → Pages → Build and deployment → Source</b> and select <b>GitHub Actions</b> (or Branch <b>main /docs</b>), then refresh this page.</p>' +
-                  '</div>';
+                root.textContent = '';
+                var card = document.createElement('div');
+                card.style.cssText =
+                  'font-family:system-ui,-apple-system,sans-serif;max-width:520px;margin:72px auto;padding:24px;background:#FFFDF9;border:1px solid #E8DEC9;border-radius:16px;box-shadow:0 4px 20px rgba(44,30,22,0.06)';
+                var heading = document.createElement('h1');
+                heading.style.cssText = 'font-size:18px;font-weight:700;color:#2C1E16;margin:0 0 8px';
+                heading.textContent = 'USHop project';
+                var body = document.createElement('p');
+                body.style.cssText = 'font-size:14px;color:#6B5344;line-height:1.6;margin:0';
+                body.textContent =
+                  'Open GitHub repository Settings -> Pages -> Build and deployment -> Source and select GitHub Actions (or Branch main /docs), then refresh this page.';
+                card.appendChild(heading);
+                card.appendChild(body);
+                root.appendChild(card);
               }
             }
           })

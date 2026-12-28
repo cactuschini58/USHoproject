@@ -4,8 +4,7 @@ import {
   SEQUENCE_TARGET_STEPS,
   SEQUENCE_WINDOW_MS,
   advanceSequenceCursor,
-  validateCollationPhrase,
-} from './norm_table';
+} from './norm_table.ts';
 
 test('advanceSequenceCursor triggers on exactly the 5th tap within the time window and resets', () => {
   let cursor = { count: 0, lastTimestamp: 0 };
@@ -36,15 +35,4 @@ test('advanceSequenceCursor resets the sequence when the gap exceeds the window'
   );
   assert.equal(stale.ready, false);
   assert.equal(stale.count, 1);
-});
-
-test('validateCollationPhrase accepts the expected phrase and rejects empty or wrong phrases', () => {
-  const sample = String.fromCharCode(77, 97, 114, 103, 105, 101, 108, 97);
-  assert.equal(validateCollationPhrase(sample), true);
-  assert.equal(validateCollationPhrase(`  ${sample.toLowerCase()}  `), true);
-  assert.equal(validateCollationPhrase(sample.toUpperCase()), true);
-  assert.equal(validateCollationPhrase(''), false);
-  assert.equal(validateCollationPhrase('   '), false);
-  assert.equal(validateCollationPhrase('wrongcode'), false);
-  assert.equal(validateCollationPhrase(`${sample}1`), false);
 });
