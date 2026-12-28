@@ -111,35 +111,34 @@ export default function FrameLayer({ onClose, onAuthenticated }: FrameLayerProps
     >
       <motion.div
         key={shakeTick}
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={
           shakeTick > 0
             ? { opacity: 1, y: 0, x: [0, -8, 8, -5, 5, 0] }
             : { opacity: 1, y: 0, x: 0 }
         }
-        transition={{ duration: shakeTick > 0 ? 0.28 : 0.24, ease: EASE_OUT }}
-        className="w-full max-w-lg bg-[#FFFDF9] border border-[#E6DAC7] rounded-[28px] p-6 sm:p-10 shadow-[0_24px_60px_rgba(44,30,22,0.07)]"
+        transition={{ duration: shakeTick > 0 ? 0.28 : 0.2, ease: EASE_OUT }}
+        className="w-full max-w-lg rounded-3xl bg-[#0A0A0D] border border-[#24242B] p-6 sm:p-10"
       >
-        <div className="flex items-center justify-between gap-4 pb-6 border-b border-[#EFE6DA]">
-          <div className="flex items-center gap-2.5 text-xs font-medium tracking-[0.14em] uppercase text-[#8F6341] whitespace-nowrap">
-            <span className="w-5 h-px bg-[#C7A17B] shrink-0" aria-hidden="true" />
+        <div className="flex items-center justify-between gap-4 pb-5 border-b border-[#1E1E24]">
+          <div className="flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-white whitespace-nowrap">
             <span>Private Access</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold text-[#6B5344] hover:text-[#2C1E16] hover:bg-[#F4EDE3] rounded-xl transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341]"
+            className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold uppercase text-[#A1A1AA] hover:text-black hover:bg-white border border-[#24242B] hover:border-white transition-colors cursor-pointer whitespace-nowrap"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Return to Catalog</span>
+            <span>Return</span>
           </button>
         </div>
 
-        <div className="pt-7 space-y-3">
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] tracking-[-0.02em] leading-[1.08]">
+        <div className="pt-6 space-y-2.5">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F5F5F2] leading-[1.06] tracking-[-0.02em]">
             {mode === 'setup' ? 'Configure Access Key' : 'Enter Access Code'}
           </h1>
-          <p className="text-sm text-[#6B5344] leading-relaxed">
+          <p className="text-sm text-[#A1A1AA] leading-relaxed">
             {mode === 'setup'
               ? 'No server access key is configured yet. Set a private access key (min. 8 characters) to claim control room access for this session, or set CONTROL_ROOM_ACCESS_KEY in your server environment.'
               : mode === 'offline'
@@ -150,14 +149,14 @@ export default function FrameLayer({ onClose, onAuthenticated }: FrameLayerProps
 
         <div
           aria-hidden="true"
-          className="mt-6 py-3.5 px-4 bg-[#FAF6F0] border border-[#EFE6DA] rounded-2xl grid grid-cols-8 gap-y-2 text-center font-mono text-[11px] tabular-nums text-[#A68E7A] select-none"
+          className="mt-5 py-3.5 px-4 rounded-2xl bg-black border border-[#1E1E24] grid grid-cols-8 gap-y-2 text-center font-mono text-[11px] tabular-nums text-[#52525B] select-none"
         >
           {ARCHIVE_NUMERALS.map((num) => (
             <span
               key={num}
               className={
                 num === 22
-                  ? 'inline-flex items-center justify-center w-5 h-5 mx-auto rounded-full border border-[#8F6341] text-[#4E3629] font-semibold'
+                  ? 'inline-flex items-center justify-center w-5 h-5 mx-auto rounded-md border border-white text-white font-bold'
                   : 'inline-flex items-center justify-center h-5'
               }
             >
@@ -167,12 +166,12 @@ export default function FrameLayer({ onClose, onAuthenticated }: FrameLayerProps
         </div>
 
         {mode === 'loading' ? (
-          <div className="mt-8 py-6 flex items-center justify-center gap-2 text-sm text-[#6B5344]">
-            <Loader2 className="w-4 h-4 animate-spin text-[#8F6341]" aria-hidden="true" />
+          <div className="mt-8 py-6 flex items-center justify-center gap-2 text-sm text-[#A1A1AA]">
+            <Loader2 className="w-4 h-4 animate-spin text-white" aria-hidden="true" />
             <span>Verifying server security status...</span>
           </div>
         ) : mode === 'offline' ? (
-          <div className="mt-6 p-4 rounded-2xl bg-[#FAF6F0] border border-[#DFD1BC] text-xs text-[#6B5344]">
+          <div className="mt-6 p-4 rounded-xl bg-black border border-[#1E1E24] text-xs text-[#A1A1AA]">
             No access keys are stored in the browser. Open the app through the backend server to authenticate securely.
           </div>
         ) : (
@@ -180,13 +179,13 @@ export default function FrameLayer({ onClose, onAuthenticated }: FrameLayerProps
             <div className="space-y-2">
               <label
                 htmlFor="atelier-access-code"
-                className="block text-xs font-semibold text-[#4E3629]"
+                className="block font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#D4D4D8]"
               >
                 {mode === 'setup' ? 'New Access Key' : 'Access Code'}
               </label>
               <div className="relative">
                 <KeyRound
-                  className="w-4 h-4 text-[#9C7350] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  className="w-4 h-4 text-[#71717A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
@@ -206,17 +205,17 @@ export default function FrameLayer({ onClose, onAuthenticated }: FrameLayerProps
                   disabled={submitting}
                   aria-invalid={Boolean(errorMessage)}
                   aria-describedby={errorMessage ? 'atelier-code-error' : undefined}
-                  className={`w-full min-h-[46px] pl-10 pr-11 py-2.5 text-sm bg-[#FAF6F0] focus:bg-[#FFFDF9] border rounded-2xl text-[#2C1E16] placeholder:text-[#A68E7A] focus:outline-none focus:ring-2 transition-colors ${
+                  className={`w-full min-h-[44px] pl-10 pr-11 py-2 rounded-xl text-sm bg-black focus:bg-[#111114] border text-[#F5F5F2] placeholder:text-[#71717A] focus:outline-none transition-colors ${
                     errorMessage
-                      ? 'border-[#B84A39] focus:border-[#B84A39] focus:ring-[#B84A39]/20'
-                      : 'border-[#DFD1BC] focus:border-[#8F6341] focus:ring-[#B68B64]/20'
+                      ? 'border-[#EF4444]'
+                      : 'border-[#24242B] focus:border-white'
                   }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowCode((v) => !v)}
                   aria-label={showCode ? 'Hide access code' : 'Show access code'}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center text-[#6B5344] hover:text-[#2C1E16] rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341]"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-[#A1A1AA] hover:text-white cursor-pointer"
                 >
                   {showCode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -227,7 +226,7 @@ export default function FrameLayer({ onClose, onAuthenticated }: FrameLayerProps
               <div className="space-y-2">
                 <label
                   htmlFor="atelier-access-code-confirm"
-                  className="block text-xs font-semibold text-[#4E3629]"
+                  className="block font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#D4D4D8]"
                 >
                   Confirm Access Key
                 </label>
@@ -244,7 +243,7 @@ export default function FrameLayer({ onClose, onAuthenticated }: FrameLayerProps
                   autoCorrect="off"
                   spellCheck={false}
                   disabled={submitting}
-                  className="w-full min-h-[46px] px-4 py-2.5 text-sm bg-[#FAF6F0] focus:bg-[#FFFDF9] border border-[#DFD1BC] focus:border-[#8F6341] focus:ring-2 focus:ring-[#B68B64]/20 rounded-2xl text-[#2C1E16] placeholder:text-[#A68E7A] focus:outline-none transition-colors"
+                  className="w-full min-h-[44px] px-4 py-2 rounded-xl text-sm bg-black focus:bg-[#111114] border border-[#24242B] focus:border-white text-[#F5F5F2] placeholder:text-[#71717A] focus:outline-none transition-colors"
                 />
               </div>
             )}
@@ -253,7 +252,7 @@ export default function FrameLayer({ onClose, onAuthenticated }: FrameLayerProps
               <p
                 id="atelier-code-error"
                 role="alert"
-                className="text-xs font-medium text-[#A63A2B] flex items-center gap-1.5"
+                className="text-xs font-medium text-[#EF4444] flex items-center gap-1.5"
               >
                 <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{errorMessage}</span>
@@ -263,14 +262,14 @@ export default function FrameLayer({ onClose, onAuthenticated }: FrameLayerProps
             <button
               type="submit"
               disabled={submitting}
-              className="btn-shine w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#FAF6F0] bg-[#4E3629] hover:bg-[#8F6341] disabled:opacity-60 rounded-2xl shadow-[0_10px_24px_rgba(78,54,41,0.18)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] focus-visible:ring-offset-2"
+              className="w-full min-h-[46px] rounded-xl inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-[0.08em] text-black bg-white hover:bg-[#E4E4E7] disabled:opacity-60 transition-colors cursor-pointer"
             >
               {submitting ? (
-                <Loader2 className="w-4 h-4 animate-spin text-[#DFB990]" aria-hidden="true" />
+                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
               ) : mode === 'setup' ? (
-                <ShieldCheck className="w-4 h-4 text-[#DFB990]" aria-hidden="true" />
+                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
               ) : (
-                <Unlock className="w-4 h-4 text-[#DFB990]" aria-hidden="true" />
+                <Unlock className="w-4 h-4" aria-hidden="true" />
               )}
               <span>
                 {submitting

@@ -1,4 +1,4 @@
-import { _t as require_react, a as unlockControlRoom, c as ShieldCheck, d as ArrowLeft, f as createLucideIcon, gt as require_jsx_runtime, l as LoaderCircle, p as motion, r as setupControlPasscode, t as fetchControlAuthStatus, u as Eye, vt as __toESM } from "./index-KS9KSypL.js";
+import { _t as require_react, a as unlockControlRoom, c as ShieldCheck, d as ArrowLeft, f as createLucideIcon, gt as require_jsx_runtime, l as LoaderCircle, p as motion, r as setupControlPasscode, t as fetchControlAuthStatus, u as Eye, vt as __toESM } from "./index-By_iv6Zo.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -166,7 +166,7 @@ function FrameLayer({ onClose, onAuthenticated }) {
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs(motion.div, {
 			initial: {
 				opacity: 0,
-				y: 12
+				y: 10
 			},
 			animate: shakeTick > 0 ? {
 				opacity: 1,
@@ -185,55 +185,52 @@ function FrameLayer({ onClose, onAuthenticated }) {
 				x: 0
 			},
 			transition: {
-				duration: shakeTick > 0 ? .28 : .24,
+				duration: shakeTick > 0 ? .28 : .2,
 				ease: EASE_OUT
 			},
-			className: "w-full max-w-lg bg-[#FFFDF9] border border-[#E6DAC7] rounded-[28px] p-6 sm:p-10 shadow-[0_24px_60px_rgba(44,30,22,0.07)]",
+			className: "w-full max-w-lg rounded-3xl bg-[#0A0A0D] border border-[#24242B] p-6 sm:p-10",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex items-center justify-between gap-4 pb-6 border-b border-[#EFE6DA]",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-2.5 text-xs font-medium tracking-[0.14em] uppercase text-[#8F6341] whitespace-nowrap",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "w-5 h-px bg-[#C7A17B] shrink-0",
-							"aria-hidden": "true"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Private Access" })]
+					className: "flex items-center justify-between gap-4 pb-5 border-b border-[#1E1E24]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-white whitespace-nowrap",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Private Access" })
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						onClick: onClose,
-						className: "inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold text-[#6B5344] hover:text-[#2C1E16] hover:bg-[#F4EDE3] rounded-xl transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341]",
+						className: "inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold uppercase text-[#A1A1AA] hover:text-black hover:bg-white border border-[#24242B] hover:border-white transition-colors cursor-pointer whitespace-nowrap",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, {
 							className: "w-3.5 h-3.5",
 							"aria-hidden": "true"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Return to Catalog" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Return" })]
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "pt-7 space-y-3",
+					className: "pt-6 space-y-2.5",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-						className: "font-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] tracking-[-0.02em] leading-[1.08]",
+						className: "font-display text-3xl sm:text-4xl font-bold text-[#F5F5F2] leading-[1.06] tracking-[-0.02em]",
 						children: mode === "setup" ? "Configure Access Key" : "Enter Access Code"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-sm text-[#6B5344] leading-relaxed",
+						className: "text-sm text-[#A1A1AA] leading-relaxed",
 						children: mode === "setup" ? "No server access key is configured yet. Set a private access key (min. 8 characters) to claim control room access for this session, or set CONTROL_ROOM_ACCESS_KEY in your server environment." : mode === "offline" ? "Private control room verification requires the backend server and is disabled in static-only preview." : "Enter your server-verified access code below to open the private control page."
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					"aria-hidden": "true",
-					className: "mt-6 py-3.5 px-4 bg-[#FAF6F0] border border-[#EFE6DA] rounded-2xl grid grid-cols-8 gap-y-2 text-center font-mono text-[11px] tabular-nums text-[#A68E7A] select-none",
+					className: "mt-5 py-3.5 px-4 rounded-2xl bg-black border border-[#1E1E24] grid grid-cols-8 gap-y-2 text-center font-mono text-[11px] tabular-nums text-[#52525B] select-none",
 					children: ARCHIVE_NUMERALS.map((num) => /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: num === 22 ? "inline-flex items-center justify-center w-5 h-5 mx-auto rounded-full border border-[#8F6341] text-[#4E3629] font-semibold" : "inline-flex items-center justify-center h-5",
+						className: num === 22 ? "inline-flex items-center justify-center w-5 h-5 mx-auto rounded-md border border-white text-white font-bold" : "inline-flex items-center justify-center h-5",
 						children: num
 					}, num))
 				}),
 				mode === "loading" ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "mt-8 py-6 flex items-center justify-center gap-2 text-sm text-[#6B5344]",
+					className: "mt-8 py-6 flex items-center justify-center gap-2 text-sm text-[#A1A1AA]",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, {
-						className: "w-4 h-4 animate-spin text-[#8F6341]",
+						className: "w-4 h-4 animate-spin text-white",
 						"aria-hidden": "true"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Verifying server security status..." })]
 				}) : mode === "offline" ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "mt-6 p-4 rounded-2xl bg-[#FAF6F0] border border-[#DFD1BC] text-xs text-[#6B5344]",
+					className: "mt-6 p-4 rounded-xl bg-black border border-[#1E1E24] text-xs text-[#A1A1AA]",
 					children: "No access keys are stored in the browser. Open the app through the backend server to authenticate securely."
 				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 					onSubmit: handleSubmit,
@@ -244,13 +241,13 @@ function FrameLayer({ onClose, onAuthenticated }) {
 							className: "space-y-2",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "atelier-access-code",
-								className: "block text-xs font-semibold text-[#4E3629]",
+								className: "block font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#D4D4D8]",
 								children: mode === "setup" ? "New Access Key" : "Access Code"
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "relative",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx(KeyRound, {
-										className: "w-4 h-4 text-[#9C7350] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none",
+										className: "w-4 h-4 text-[#71717A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none",
 										"aria-hidden": "true"
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
@@ -270,13 +267,13 @@ function FrameLayer({ onClose, onAuthenticated }) {
 										disabled: submitting,
 										"aria-invalid": Boolean(errorMessage),
 										"aria-describedby": errorMessage ? "atelier-code-error" : void 0,
-										className: `w-full min-h-[46px] pl-10 pr-11 py-2.5 text-sm bg-[#FAF6F0] focus:bg-[#FFFDF9] border rounded-2xl text-[#2C1E16] placeholder:text-[#A68E7A] focus:outline-none focus:ring-2 transition-colors ${errorMessage ? "border-[#B84A39] focus:border-[#B84A39] focus:ring-[#B84A39]/20" : "border-[#DFD1BC] focus:border-[#8F6341] focus:ring-[#B68B64]/20"}`
+										className: `w-full min-h-[44px] pl-10 pr-11 py-2 rounded-xl text-sm bg-black focus:bg-[#111114] border text-[#F5F5F2] placeholder:text-[#71717A] focus:outline-none transition-colors ${errorMessage ? "border-[#EF4444]" : "border-[#24242B] focus:border-white"}`
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										onClick: () => setShowCode((v) => !v),
 										"aria-label": showCode ? "Hide access code" : "Show access code",
-										className: "absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center text-[#6B5344] hover:text-[#2C1E16] rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341]",
+										className: "absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-[#A1A1AA] hover:text-white cursor-pointer",
 										children: showCode ? /* @__PURE__ */ import_jsx_runtime.jsx(EyeOff, { className: "w-4 h-4" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Eye, { className: "w-4 h-4" })
 									})
 								]
@@ -286,7 +283,7 @@ function FrameLayer({ onClose, onAuthenticated }) {
 							className: "space-y-2",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "atelier-access-code-confirm",
-								className: "block text-xs font-semibold text-[#4E3629]",
+								className: "block font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#D4D4D8]",
 								children: "Confirm Access Key"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								id: "atelier-access-code-confirm",
@@ -301,13 +298,13 @@ function FrameLayer({ onClose, onAuthenticated }) {
 								autoCorrect: "off",
 								spellCheck: false,
 								disabled: submitting,
-								className: "w-full min-h-[46px] px-4 py-2.5 text-sm bg-[#FAF6F0] focus:bg-[#FFFDF9] border border-[#DFD1BC] focus:border-[#8F6341] focus:ring-2 focus:ring-[#B68B64]/20 rounded-2xl text-[#2C1E16] placeholder:text-[#A68E7A] focus:outline-none transition-colors"
+								className: "w-full min-h-[44px] px-4 py-2 rounded-xl text-sm bg-black focus:bg-[#111114] border border-[#24242B] focus:border-white text-[#F5F5F2] placeholder:text-[#71717A] focus:outline-none transition-colors"
 							})]
 						}),
 						errorMessage && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 							id: "atelier-code-error",
 							role: "alert",
-							className: "text-xs font-medium text-[#A63A2B] flex items-center gap-1.5",
+							className: "text-xs font-medium text-[#EF4444] flex items-center gap-1.5",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Lock, {
 								className: "w-3.5 h-3.5 shrink-0",
 								"aria-hidden": "true"
@@ -316,15 +313,15 @@ function FrameLayer({ onClose, onAuthenticated }) {
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "submit",
 							disabled: submitting,
-							className: "btn-shine w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#FAF6F0] bg-[#4E3629] hover:bg-[#8F6341] disabled:opacity-60 rounded-2xl shadow-[0_10px_24px_rgba(78,54,41,0.18)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] focus-visible:ring-offset-2",
+							className: "w-full min-h-[46px] rounded-xl inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-[0.08em] text-black bg-white hover:bg-[#E4E4E7] disabled:opacity-60 transition-colors cursor-pointer",
 							children: [submitting ? /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, {
-								className: "w-4 h-4 animate-spin text-[#DFB990]",
+								className: "w-4 h-4 animate-spin",
 								"aria-hidden": "true"
 							}) : mode === "setup" ? /* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
-								className: "w-4 h-4 text-[#DFB990]",
+								className: "w-4 h-4",
 								"aria-hidden": "true"
 							}) : /* @__PURE__ */ import_jsx_runtime.jsx(LockOpen, {
-								className: "w-4 h-4 text-[#DFB990]",
+								className: "w-4 h-4",
 								"aria-hidden": "true"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: submitting ? "Verifying..." : mode === "setup" ? "Save Key & Unlock" : "Unlock" })]
 						})

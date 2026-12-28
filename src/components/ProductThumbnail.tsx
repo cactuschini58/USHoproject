@@ -1,6 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Image as ImageIcon } from 'lucide-react';
-import { isTransparentCutoutImage } from '../utils/catalog';
 
 interface ProductThumbnailProps {
   src?: string;
@@ -22,7 +21,6 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
 
   const resolvedSrc =
     src && retryCount > 0 ? `${src}${src.includes('?') ? '&' : '?'}r=${retryCount}` : src;
-  const isTransparent = isTransparentCutoutImage(src);
 
   useLayoutEffect(() => {
     setFailed(false);
@@ -37,10 +35,10 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
 
   const dims =
     size === 'lg'
-      ? 'w-20 h-20'
+      ? 'w-20 h-20 rounded-xl'
       : size === 'md'
-        ? 'w-14 h-14'
-        : 'w-12 h-12';
+        ? 'w-16 h-16 rounded-xl'
+        : 'w-12 h-12 rounded-lg';
 
   const hasValidImg = Boolean(
     resolvedSrc &&
@@ -53,7 +51,7 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
 
   const inner = hasValidImg ? (
     <div className="relative w-full h-full">
-      {!loaded && <div className="absolute inset-0 bg-[#EFE6DA] animate-skeleton" />}
+      {!loaded && <div className="absolute inset-0 bg-[#DCDCD6] animate-flat-skeleton" />}
       <img
         ref={imgRef}
         src={resolvedSrc}
@@ -68,13 +66,13 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
             setFailed(true);
           }
         }}
-        className={`w-full h-full object-contain mix-blend-multiply p-1.5 transition-all duration-300 group-hover:scale-110 ${
-          isTransparent ? '' : 'brightness-[1.03] contrast-[1.03]'
-        } ${loaded ? 'opacity-100' : 'opacity-0'}`}
+        className={`w-full h-full object-contain mix-blend-multiply p-1.5 transition-transform duration-200 group-hover:scale-108 ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
       />
     </div>
   ) : (
-    <div className="w-full h-full flex items-center justify-center bg-[#F4EDE3] text-[#A68E7A]">
+    <div className="w-full h-full flex items-center justify-center bg-[#141418] text-[#71717A]">
       <ImageIcon className="w-4 h-4" aria-hidden="true" />
     </div>
   );
@@ -85,7 +83,7 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
         type="button"
         onClick={onClick}
         aria-label={`Quick view ${alt}`}
-        className={`${dims} group shrink-0 rounded-xl border border-[#E8DEC9] bg-[#F4EDE3] overflow-hidden hover:border-[#B68B64] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6341] transition-colors cursor-pointer`}
+        className={`${dims} group shrink-0 border border-[#2A2A32] bg-[#EFEFEB] overflow-hidden hover:border-white focus:outline-none focus-visible:ring-1 focus-visible:ring-white transition-colors cursor-pointer`}
       >
         {inner}
       </button>
@@ -93,9 +91,7 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
   }
 
   return (
-    <div
-      className={`${dims} shrink-0 rounded-xl border border-[#E8DEC9] bg-[#F4EDE3] overflow-hidden`}
-    >
+    <div className={`${dims} shrink-0 border border-[#2A2A32] bg-[#EFEFEB] overflow-hidden`}>
       {inner}
     </div>
   );
