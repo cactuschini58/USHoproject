@@ -19,12 +19,16 @@ import {
   hydrateCompactCatalog,
   isSearchPlaceholderUrl,
   isTransparentCutoutImage,
+  NEW_ARRIVALS_BATCH_SIZE,
   paginateItems,
   parseMarketplaceLink,
   parseSheetRowsToProducts,
   preValidateSuggestionInput,
   productsToSheetValues,
   searchCatalogProducts,
+  selectFeaturedNewArrivals,
+  selectHeroNewArrivals,
+  selectNewArrivals,
   VERIFIED_YUPOO_SELLERS,
   validateProductDraft,
 } from './catalog';
@@ -76,8 +80,8 @@ test('bundled catalog has 100% unique verified Yupoo products with strict ID/lin
   assert.equal(allowedHosts.size, 25);
 
   assert.ok(
-    hydrated.length >= 2360,
-    `Expected >=2360 visually-verified unique marketplace products, got ${hydrated.length}`
+    hydrated.length >= 2600,
+    `Expected >=2600 visually-verified unique marketplace products, got ${hydrated.length}`
   );
   assert.ok(hydrated.every((p) => !isSearchPlaceholderUrl(p.usfansUrl)));
 
@@ -156,17 +160,26 @@ test('bundled catalog has 100% unique verified Yupoo products with strict ID/lin
 
   // Strictly zero Yupoo image URLs, zero base64 data URIs, zero proxies, zero seller/model CDN photos, zero legacy slow/blocked watch CDNs
   const isVerifiedStudioUrl = (url: string) =>
+    url.startsWith('./product-images/') ||
     url.startsWith('https://image.goat.com/') ||
     url.startsWith('https://media.rolex.com/') ||
     url.startsWith('https://media.tudorwatch.com/') ||
     url.startsWith('https://watchbox-cdn.imgix.net/posted-product-images/') ||
     url.startsWith('https://content.thewosgroup.com/productimage/');
 
+  assert.equal(isTransparentCutoutImage('./product-images/curated-weidian-123.webp'), true);
   assert.equal(isTransparentCutoutImage('https://media.rolex.com/image/upload/test.png'), true);
   assert.equal(isTransparentCutoutImage('https://media.tudorwatch.com/image/upload/test.png'), true);
   assert.equal(isTransparentCutoutImage('https://image.goat.com/transform/v1/attachments/test.png'), true);
   assert.equal(isTransparentCutoutImage('https://watchbox-cdn.imgix.net/posted-product-images/test.png?w=650&fm=webp'), false);
   assert.equal(isTransparentCutoutImage('https://content.thewosgroup.com/productimage/17351311/17351311_1.jpg'), false);
+
+  for (const item of hydrated) {
+    if (item.imageUrl.startsWith('./product-images/')) {
+      const diskPath = path.resolve(process.cwd(), 'public', item.imageUrl.slice(2));
+      assert.ok(fs.existsSync(diskPath), `Missing local cutout file for ${item.id}: ${diskPath}`);
+    }
+  }
 
   assert.equal(
     [...hydrated, ...SEED_USFANS_CATALOG].filter(
@@ -249,6 +262,15 @@ test('bundled catalog has 100% unique verified Yupoo products with strict ID/lin
       `Expected products from new verified seller ${newSeller}`
     );
   }
+
+  // RichBro expanded catalog coverage across footwear, tops, bottoms, outerwear & accessories
+  const richBroItems = hydrated.filter((p) => p.sourceSite === 'RichBro');
+  assert.ok(richBroItems.length >= 29, `Expected >=29 verified RichBro products, got ${richBroItems.length}`);
+  assert.ok(richBroItems.some((p) => p.category === 'footwear'));
+  assert.ok(richBroItems.some((p) => p.category === 'tops-hoodies'));
+  assert.ok(richBroItems.some((p) => p.category === 'bottoms-denim'));
+  assert.ok(richBroItems.some((p) => p.category === 'outerwear'));
+  assert.ok(richBroItems.some((p) => p.category === 'accessories'));
 
   const bannedShoes = shoes.filter((p) =>
     /\b(bally|hugo boss)\b/i.test(`${p.brand} ${p.name}`)
@@ -513,4 +535,55 @@ test('preValidateSuggestionInput enforces direct shopping links and luxury/stree
   assert.equal(goodYupoo.ok, true);
   assert.equal(goodYupoo.isYupooAlbum, true);
 });
+
+test('selectNewArrivals, selectFeaturedNewArrivals, and selectHeroNewArrivals surface newest clothing drops first', () => {
+  const catalogPath = path.resolve(process.cwd(), 'public/usfans-catalog.json');
+  const raw = JSON.parse(fs.readFileSync(catalogPath, 'utf8')) as CompactCatalogRow[];
+  const hydrated = hydrateCompactCatalog(raw);
+
+  const newest = selectNewArrivals(hydrated);
+  assert.equal(newest.length, NEW_ARRIVALS_BATCH_SIZE);
+  // Most recently added item in catalog JSON must appear first
+  assert.equal(newest[0].id, hydrated[hydrated.length - 1].id);
+  // Oldest item in the new arrivals batch must appear last
+  assert.equal(newest[newest.length - 1].id, hydrated[hydrated.length - NEW_ARRIVALS_BATCH_SIZE].id);
+  // RichBro and recent bulk sellers must be included in the new arrivals batch
+  assert.ok(newest.some((p) => p.sourceSite === 'RichBro'));
+  assert.ok(newest.some((p) => p.sourceSite === 'HuskyReps'));
+  assert.ok(newest.some((p) => p.sourceSite === 'Taurus (deateath)'));
+  assert.equal(new Set(newest.map((p) => p.id)).size, NEW_ARRIVALS_BATCH_SIZE);
+
+  // Featured new arrivals spotlight picks 8 distinct items exclusively from newest batch with diverse brands
+  const spotlight = selectFeaturedNewArrivals(hydrated, { limit: 8 });
+  assert.equal(spotlight.length, 8);
+  const newestIdSet = new Set(newest.map((p) => p.id));
+  assert.ok(spotlight.every((p) => newestIdSet.has(p.id)));
+  assert.ok(new Set(spotlight.map((p) => p.brand.toLowerCase())).size >= 6);
+
+  // Category-filtered featured new arrivals strictly match the requested category
+  const newOuterwear = selectFeaturedNewArrivals(hydrated, { category: 'outerwear', limit: 8 });
+  assert.equal(newOuterwear.length, 8);
+  assert.ok(newOuterwear.every((p) => p.category === 'outerwear' && newestIdSet.has(p.id)));
+
+  // Hero showcase picks 3 studio-cutout items strictly from the newest arrivals across distinct brands
+  const heroPicks = selectHeroNewArrivals(hydrated, 3);
+  assert.equal(heroPicks.length, 3);
+  assert.ok(heroPicks.every((p) => newestIdSet.has(p.id) && isTransparentCutoutImage(p.imageUrl)));
+  assert.equal(new Set(heroPicks.map((p) => p.brand.toLowerCase())).size, 3);
+
+  // Order-preserving sortField preserves newest-first order when asc and reverses when desc
+  const preserved = filterAndSortProducts(newest, {
+    sortField: 'order',
+    sortDirection: 'asc',
+  });
+  assert.equal(preserved[0].id, newest[0].id);
+  assert.equal(preserved[preserved.length - 1].id, newest[newest.length - 1].id);
+
+  const reversedFromCatalog = filterAndSortProducts(hydrated.slice(-5), {
+    sortField: 'order',
+    sortDirection: 'desc',
+  });
+  assert.equal(reversedFromCatalog[0].id, hydrated[hydrated.length - 1].id);
+});
+
 

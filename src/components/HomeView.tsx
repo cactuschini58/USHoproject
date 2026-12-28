@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
@@ -7,9 +7,18 @@ import {
   CheckCircle2,
   Gift,
   ShieldCheck,
+  Sparkles,
 } from 'lucide-react';
 import type { CategoryTabId, ProductItem } from '../types/catalog';
-import { CATEGORY_TABS, VERIFIED_YUPOO_SELLERS, formatCurrency, getTopBrands } from '../utils/catalog';
+import {
+  CATEGORY_TABS,
+  VERIFIED_YUPOO_SELLERS,
+  formatCurrency,
+  getTopBrands,
+  selectFeaturedNewArrivals,
+  selectHeroNewArrivals,
+  selectNewArrivals,
+} from '../utils/catalog';
 import { ProductCard } from './ProductCard';
 
 const USFANS_COUPON_URL = 'https://www.usfans.com/register?ref=USHOP';
@@ -18,6 +27,7 @@ const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 interface HomeViewProps {
   products: ProductItem[];
   onSelectCategoryTab: (tabId: CategoryTabId) => void;
+  onOpenNewArrivals: () => void;
   onOpenDictionary: () => void;
   onQuickSearch: (query: string) => void;
   onQuickView: (item: ProductItem) => void;
@@ -27,77 +37,49 @@ interface HomeViewProps {
 export const HomeView: React.FC<HomeViewProps> = ({
   products,
   onSelectCategoryTab,
+  onOpenNewArrivals,
   onOpenDictionary,
   onQuickSearch,
   onQuickView,
   onOpenQcVault,
 }) => {
-  // 3 floating studio hero pieces (strictly iconic product-only cutouts)
-  const heroShowcasePieces = useMemo(() => {
-    const matchers: Array<(p: ProductItem) => boolean> = [
-      (p) => p.category === 'footwear' && /Margiela|Jordan\s+4|Dunk/i.test(p.name),
-      (p) => p.category === 'outerwear' && /Moncler|Nuptse|Arc'teryx|Puffer/i.test(p.name),
-      (p) => p.category === 'furniture' && /Wet Grass|Keep Off|Murakami/i.test(p.name),
-    ];
-    const picked: ProductItem[] = [];
-    for (const m of matchers) {
-      const hit = products.find(
-        (p) =>
-          m(p) &&
-          Boolean(p.imageUrl) &&
-          p.imageUrl.includes('image.goat.com') &&
-          !picked.some((x) => x.id === p.id)
-      );
-      if (hit) picked.push(hit);
-    }
-    for (const p of products) {
-      if (picked.length >= 3) break;
-      if (p.imageUrl?.includes('image.goat.com') && !picked.some((x) => x.id === p.id)) {
-        picked.push(p);
-      }
-    }
-    return picked;
-  }, [products]);
+  const [selectedNewCategory, setSelectedNewCategory] = useState<CategoryTabId | 'all'>('all');
 
-  // Curated 8 diverse standout pieces with verified studio imagery
-  const featuredPieces = useMemo(() => {
-    const picked: ProductItem[] = [];
-    const seenBrands = new Set<string>();
-    const preferredMatches: Array<(p: ProductItem) => boolean> = [
-      (p) => p.brand === 'Maison Margiela' && /Replica|GAT/i.test(p.name),
-      (p) => p.brand === 'Ralph Lauren' && /Quarter-Zip|Sweater|Knit|Hoodie/i.test(p.name),
-      (p) => p.brand === 'The North Face' && /Nuptse/i.test(p.name),
-      (p) => p.brand === 'Chrome Hearts' && p.category === 'bottoms-denim',
-      (p) => p.brand === 'Jordan' && /Jordan\s+4/i.test(p.name),
-      (p) => p.brand === 'ASICS' && /Gel|Kayano|1130/i.test(p.name),
-      (p) => p.brand === 'Burberry' && /Scarf|Puffer/i.test(p.name),
-      (p) => p.brand === "Arc'teryx" && /Beanie|Jacket|Hoody/i.test(p.name),
-    ];
+  // All newly added drops (newest first)
+  const newArrivals = useMemo(() => selectNewArrivals(products), [products]);
 
-    const isCleanCandidate = (p: ProductItem) =>
-      Boolean(p.imageUrl) &&
-      p.imageUrl.includes('image.goat.com') &&
-      !seenBrands.has(p.brand.toLowerCase()) &&
-      p.brand !== 'Designer' &&
-      p.brand !== 'Football Jerseys';
+  // 3 floating studio hero pieces strictly from the newest arrivals
+  const heroShowcasePieces = useMemo(() => selectHeroNewArrivals(products, 3), [products]);
 
-    for (const matcher of preferredMatches) {
-      const candidate = products.find((p) => matcher(p) && isCleanCandidate(p));
-      if (candidate) {
-        picked.push(candidate);
-        seenBrands.add(candidate.brand.toLowerCase());
-      }
+  // Category breakdown inside the new arrivals batch for inline homepage filtering
+  const newArrivalCategories = useMemo(() => {
+    const counts: Record<CategoryTabId, number> = {
+      'tops-hoodies': 0,
+      'bottoms-denim': 0,
+      outerwear: 0,
+      footwear: 0,
+      accessories: 0,
+      furniture: 0,
+    };
+    for (const item of newArrivals) {
+      counts[item.category] += 1;
     }
+    return CATEGORY_TABS.filter((tab) => counts[tab.id] > 0).map((tab) => ({
+      id: tab.id,
+      label: tab.label,
+      count: counts[tab.id],
+    }));
+  }, [newArrivals]);
 
-    for (const p of products) {
-      if (picked.length >= 8) break;
-      if (isCleanCandidate(p) && !picked.some((x) => x.id === p.id)) {
-        picked.push(p);
-        seenBrands.add(p.brand.toLowerCase());
-      }
-    }
-    return picked;
-  }, [products]);
+  // Top-of-page New Arrivals spotlight grid (8 curated fresh clothing items)
+  const featuredNewArrivals = useMemo(
+    () =>
+      selectFeaturedNewArrivals(products, {
+        category: selectedNewCategory,
+        limit: 8,
+      }),
+    [products, selectedNewCategory]
+  );
 
   // Category counts + bold signature product cutout per category
   const categoryShowcase = useMemo(() => {
@@ -158,7 +140,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   return (
     <div className="space-y-10 sm:space-y-14 pb-6">
-      {/* 1. LUXURY CREAM-WHITE & LIGHT BROWN ATELIER HERO */}
+      {/* 1. LUXURY CREAM-WHITE & LIGHT BROWN ATELIER HERO (LEADING WITH NEW ARRIVALS) */}
       <section className="relative rounded-[28px] sm:rounded-[34px] bg-[#FFFDF9] border border-[#E8DEC9] overflow-hidden shadow-[0_18px_50px_rgba(44,30,22,0.055)]">
         {/* Soft champagne-caramel radial atelier light */}
         <div
@@ -180,19 +162,25 @@ export const HomeView: React.FC<HomeViewProps> = ({
           >
             {/* Clean unboxed editorial kicker with delicate light-brown hairline */}
             <div className="flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs font-medium tracking-[0.13em] uppercase text-[#8F6341]">
-              <span className="w-6 sm:w-7 h-px bg-[#C7A17B]" aria-hidden="true" />
-              <span>Curated Catalog · {VERIFIED_YUPOO_SELLERS.length} Verified Sellers</span>
+              <span className="w-6 sm:w-7 h-px bg-[#C7A17B] shrink-0" aria-hidden="true" />
+              <span>
+                New Arrivals · {newArrivals.length.toLocaleString()} Latest Pieces
+                <span className="hidden sm:inline">
+                  {' '}
+                  · {VERIFIED_YUPOO_SELLERS.length} Verified Sellers
+                </span>
+              </span>
             </div>
 
             <div className="space-y-2.5 sm:space-y-3.5">
               <h1 className="font-display text-[34px] sm:text-[54px] lg:text-[62px] font-semibold text-[#2C1E16] leading-[1.04] sm:leading-[1.01] tracking-[-0.02em]">
-                {products.length.toLocaleString()} curated pieces{' '}
+                {newArrivals.length.toLocaleString()} new drops{' '}
                 <span className="italic font-medium text-[#8F6341]">
-                  with studio photos &amp; real QC.
+                  &amp; {products.length.toLocaleString()} curated pieces.
                 </span>
               </h1>
               <p className="text-[14px] sm:text-base text-[#6B5344] leading-relaxed max-w-xl">
-                Curated streetwear, sneakers, and design objects with instant quick view, transparent pricing, and direct access to USFans and FindQC.
+                Fresh streetwear, outerwear, designer denim, and footwear added first—every piece verified with studio photos, real QC links, and direct USFans access.
               </p>
             </div>
 
@@ -200,12 +188,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
               <motion.button
                 type="button"
+                data-testid="hero-new-arrivals-cta"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.96 }}
-                onClick={() => onSelectCategoryTab('footwear')}
+                onClick={onOpenNewArrivals}
                 className="btn-shine min-h-[44px] sm:min-h-[48px] inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 text-[13px] sm:text-sm font-semibold text-[#FAF6F0] bg-[#4E3629] hover:bg-[#8F6341] rounded-2xl shadow-[0_12px_26px_rgba(78,54,41,0.22)] transition-colors whitespace-nowrap cursor-pointer"
               >
-                <span>Explore Footwear</span>
+                <Sparkles className="w-4 h-4 text-[#DFB990]" aria-hidden="true" />
+                <span>Shop New Arrivals</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </motion.button>
 
@@ -213,10 +203,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 type="button"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.96 }}
-                onClick={() => onSelectCategoryTab('tops-hoodies')}
+                onClick={() => onSelectCategoryTab('footwear')}
                 className="min-h-[44px] sm:min-h-[48px] inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 text-[13px] sm:text-sm font-semibold text-[#4E3629] bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E5D7C3] rounded-2xl transition-colors whitespace-nowrap cursor-pointer"
               >
-                <span>Tops &amp; Hoodies</span>
+                <span>Explore Footwear</span>
               </motion.button>
 
               <button
@@ -249,7 +239,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
           </motion.div>
 
-          {/* Right Sculpted 3-Piece Warm Travertine Studio Showcase */}
+          {/* Right Sculpted 3-Piece Warm Travertine Studio Showcase (Strictly New Arrivals) */}
           <div className="lg:col-span-6 grid grid-cols-2 gap-3.5 sm:gap-4">
             {heroShowcasePieces.map((piece, idx) => {
               const isPrimary = idx === 0;
@@ -257,6 +247,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <motion.button
                   key={piece.id}
                   type="button"
+                  data-testid="hero-new-piece"
                   onClick={() => onQuickView(piece)}
                   initial={{ opacity: 0, y: 18, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -289,7 +280,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     <span className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#8F6341] truncate">
                       {piece.brand}
                     </span>
-                    <span className="font-mono text-xs font-semibold text-[#2C1E16] bg-[#FFFDF9]/92 px-2.5 py-1 rounded-full border border-[#E6DAC7] tabular-nums">
+                    <span className="font-mono text-xs font-semibold text-[#2C1E16] bg-[#FFFDF9]/92 px-2.5 py-1 rounded-full border border-[#E6DAC7] tabular-nums shrink-0">
                       {formatCurrency(piece.price)}
                     </span>
                   </div>
@@ -323,7 +314,121 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 2. LUXURY ROASTED ESPRESSO & CHAMPAGNE 500€ USFANS COUPON BANNER */}
+      {/* 2. INTEGRATED NEW ARRIVALS SHOWCASE (FIRST PRODUCT SECTION ON THE PAGE) */}
+      <section
+        aria-labelledby="new-arrivals-heading"
+        data-testid="home-new-arrivals-section"
+        className="space-y-5 sm:space-y-6"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-1">
+          <div>
+            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#9C7350]">
+              Just Dropped · Latest Additions
+            </p>
+            <h2
+              id="new-arrivals-heading"
+              className="font-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] tracking-tight mt-0.5"
+            >
+              New Arrivals
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            data-testid="home-view-all-new-arrivals"
+            onClick={onOpenNewArrivals}
+            className="min-h-[42px] inline-flex items-center gap-1.5 text-sm font-semibold text-[#8F6341] hover:text-[#4E3629] transition-colors self-start sm:self-auto whitespace-nowrap cursor-pointer"
+          >
+            <span>View all {newArrivals.length.toLocaleString()} new pieces</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* Clean inline category filter strip for the homepage new clothing section */}
+        <div
+          role="tablist"
+          aria-label="Filter new arrivals by category"
+          className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 -mx-1 px-1"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={selectedNewCategory === 'all'}
+            onClick={() => setSelectedNewCategory('all')}
+            className={`min-h-[40px] px-3.5 py-2 text-xs whitespace-nowrap shrink-0 rounded-xl border transition-colors flex items-center gap-1.5 cursor-pointer ${
+              selectedNewCategory === 'all'
+                ? 'bg-[#4E3629] text-[#FAF6F0] border-[#4E3629] font-semibold shadow-xs'
+                : 'bg-[#FFFDF9] text-[#6B5344] border-[#E8DEC9] hover:border-[#C29B75] hover:text-[#2C1E16] font-medium'
+            }`}
+          >
+            <span>All New</span>
+            <span
+              className={`font-mono text-[11px] tabular-nums ${
+                selectedNewCategory === 'all' ? 'text-[#DFB990]' : 'text-[#A68E7A]'
+              }`}
+            >
+              {newArrivals.length.toLocaleString()}
+            </span>
+          </button>
+
+          {newArrivalCategories.map((cat) => {
+            const isActive = selectedNewCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setSelectedNewCategory(cat.id)}
+                className={`min-h-[40px] px-3.5 py-2 text-xs whitespace-nowrap shrink-0 rounded-xl border transition-colors flex items-center gap-1.5 cursor-pointer ${
+                  isActive
+                    ? 'bg-[#4E3629] text-[#FAF6F0] border-[#4E3629] font-semibold shadow-xs'
+                    : 'bg-[#FFFDF9] text-[#6B5344] border-[#E8DEC9] hover:border-[#C29B75] hover:text-[#2C1E16] font-medium'
+                }`}
+              >
+                <span>{cat.label}</span>
+                <span
+                  className={`font-mono text-[11px] tabular-nums ${
+                    isActive ? 'text-[#DFB990]' : 'text-[#A68E7A]'
+                  }`}
+                >
+                  {cat.count.toLocaleString()}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {featuredNewArrivals.map((item, idx) => (
+            <ProductCard
+              key={item.id}
+              item={item}
+              index={idx}
+              showCategory
+              testId="new-arrival-product-card"
+              onQuickView={onQuickView}
+              onOpenQcVault={onOpenQcVault}
+              onSelectCategory={onSelectCategoryTab}
+            />
+          ))}
+        </div>
+
+        <div className="flex justify-center pt-1">
+          <motion.button
+            type="button"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={onOpenNewArrivals}
+            className="min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold text-[#4E3629] bg-[#FFFDF9] hover:bg-[#4E3629] hover:text-[#FAF6F0] border border-[#DFD1BC] hover:border-[#4E3629] rounded-2xl shadow-[0_6px_18px_rgba(44,30,22,0.05)] transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <span>Open full New Arrivals section ({newArrivals.length.toLocaleString()})</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </motion.button>
+        </div>
+      </section>
+
+      {/* 3. LUXURY ROASTED ESPRESSO & CHAMPAGNE 500€ USFANS COUPON BANNER */}
       <motion.section
         data-testid="coupon-banner"
         initial={{ opacity: 0, y: 16 }}
@@ -406,28 +511,27 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </motion.section>
 
-      {/* 3. REFINED INFINITE BRAND MARQUEE */}
-      <section aria-label="Popular brands" className="overflow-hidden">
-        <div className="relative rounded-2xl bg-[#FFFDF9] border border-[#E8DEC9] py-3 overflow-hidden">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-16 bg-gradient-to-r from-[#FFFDF9] to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-16 bg-gradient-to-l from-[#FFFDF9] to-transparent z-10" />
-          <div className="animate-marquee flex items-center gap-2.5">
-            {[...marqueeBrands, ...marqueeBrands].map((brand, idx) => (
-              <button
-                key={`${brand}-${idx}`}
-                type="button"
-                onClick={() => onQuickSearch(brand)}
-                className="min-h-[38px] px-4 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-[#4E3629] text-xs font-semibold text-[#5C4334] hover:text-[#FAF6F0] border border-[#EAE0D2] hover:border-[#4E3629] transition-colors whitespace-nowrap cursor-pointer"
-              >
-                {brand}
-              </button>
-            ))}
+      {/* 4. BRAND MARQUEE & 6-CATEGORY ATELIER GRID */}
+      <section aria-labelledby="categories-heading" className="space-y-6">
+        <div aria-label="Popular brands" className="overflow-hidden">
+          <div className="relative rounded-2xl bg-[#FFFDF9] border border-[#E8DEC9] py-3 overflow-hidden">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-16 bg-gradient-to-r from-[#FFFDF9] to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-16 bg-gradient-to-l from-[#FFFDF9] to-transparent z-10" />
+            <div className="animate-marquee flex items-center gap-2.5">
+              {[...marqueeBrands, ...marqueeBrands].map((brand, idx) => (
+                <button
+                  key={`${brand}-${idx}`}
+                  type="button"
+                  onClick={() => onQuickSearch(brand)}
+                  className="min-h-[38px] px-4 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-[#4E3629] text-xs font-semibold text-[#5C4334] hover:text-[#FAF6F0] border border-[#EAE0D2] hover:border-[#4E3629] transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  {brand}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
-      </section>
 
-      {/* 4. VISUAL 6-CATEGORY ATELIER GRID */}
-      <section aria-labelledby="categories-heading" className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#9C7350]">
@@ -483,57 +587,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
               <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#F4EDE3] border border-[#EAE0D2] p-3 flex items-center justify-center shrink-0 overflow-hidden">
                 {cat.coverImage && (
-                    <img
-                      src={cat.coverImage}
-                      alt={cat.coverAlt}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="max-h-full max-w-full object-contain mix-blend-multiply product-cutout-shadow transition-transform duration-300 ease-out group-hover:scale-112 group-hover:-rotate-3"
-                    />
+                  <img
+                    src={cat.coverImage}
+                    alt={cat.coverAlt}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="max-h-full max-w-full object-contain mix-blend-multiply product-cutout-shadow transition-transform duration-300 ease-out group-hover:scale-112 group-hover:-rotate-3"
+                  />
                 )}
               </div>
             </motion.button>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. FEATURED DROPS GRID */}
-      <section aria-labelledby="featured-pieces-heading" className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-1">
-          <div>
-            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#9C7350]">
-              Featured Selection
-            </p>
-            <h2
-              id="featured-pieces-heading"
-              className="font-display text-3xl sm:text-4xl font-semibold text-[#2C1E16] tracking-tight mt-0.5"
-            >
-              Featured Drops
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onSelectCategoryTab('footwear')}
-            className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-semibold text-[#8F6341] hover:text-[#4E3629] transition-colors self-start sm:self-auto cursor-pointer"
-          >
-            <span>Browse full catalog</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {featuredPieces.map((item, idx) => (
-            <ProductCard
-              key={item.id}
-              item={item}
-              index={idx}
-              showCategory
-              testId="featured-product-card"
-              onQuickView={onQuickView}
-              onOpenQcVault={onOpenQcVault}
-              onSelectCategory={onSelectCategoryTab}
-            />
           ))}
         </div>
       </section>

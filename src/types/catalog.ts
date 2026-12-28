@@ -10,6 +10,7 @@ export type SourcePlatform = 'weidian' | 'taobao' | '1688' | 'other';
 
 export type WorkspaceViewId =
   | 'home'
+  | 'new-arrivals'
   | 'dictionary'
   | CategoryTabId;
 
@@ -146,6 +147,7 @@ export interface ProductValidationResult {
 }
 
 export type SortField =
+  | 'order'
   | 'monthlySales'
   | 'price'
   | 'rating'

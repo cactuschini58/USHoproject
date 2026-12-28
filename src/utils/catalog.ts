@@ -94,7 +94,7 @@ export const VERIFIED_YUPOO_SELLERS: VerifiedYupooSeller[] = [
     name: 'RichBro',
     specialty: 'Shoes & Clothing',
     url: 'https://richbro.x.yupoo.com/categories',
-    highlights: 'Maison Margiela MM6 Cuban boots & high-top GATs, Rick Owens Gimp & Detroit cut denim',
+    highlights: 'Maison Margiela MM6 Cuban boots, SS09 high-top GATs, Supreme x MM6, MM6 denim & wool knits, Rick Owens Detroit/Aircut/Gimp, Vetements, Dior Homme & CELINE',
   },
   {
     id: 'PengReps',
@@ -541,6 +541,7 @@ export function isTransparentCutoutImage(url?: string): boolean {
   if (!url) return false;
   const lower = url.toLowerCase();
   return (
+    lower.startsWith('./product-images/') ||
     lower.startsWith('https://image.goat.com/') ||
     lower.startsWith('https://media.rolex.com/') ||
     lower.startsWith('https://media.tudorwatch.com/')
@@ -649,13 +650,18 @@ export function filterAndSortProducts(
     return true;
   });
 
+  const sortField = options.sortField;
+  if (sortField === 'order') {
+    return options.sortDirection === 'desc' ? [...filtered].reverse() : filtered;
+  }
+
   const factor = options.sortDirection === 'asc' ? 1 : -1;
 
   return [...filtered].sort((a, b) => {
-    if (options.sortField === 'name') {
+    if (sortField === 'name') {
       return a.name.localeCompare(b.name) * factor;
     }
-    const diff = a[options.sortField] - b[options.sortField];
+    const diff = a[sortField] - b[sortField];
     if (diff !== 0) return diff * factor;
     return a.name.localeCompare(b.name);
   });
@@ -699,6 +705,151 @@ export function getTopBrands(
     .map(([brand, count]) => ({ brand, count }))
     .sort((a, b) => (b.count !== a.count ? b.count - a.count : a.brand.localeCompare(b.brand)))
     .slice(0, limit);
+}
+
+export const NEW_ARRIVALS_BATCH_SIZE = 233;
+
+/**
+ * Returns the newest catalog additions in newest-first order.
+ * New drops are appended to the end of public/usfans-catalog.json, so
+ * taking the tail slice and reversing puts the latest clothing first.
+ */
+export function selectNewArrivals(
+  products: ProductItem[],
+  count = NEW_ARRIVALS_BATCH_SIZE
+): ProductItem[] {
+  if (!Array.isArray(products) || products.length === 0) return [];
+  const safeCount = Math.max(1, count);
+  const tail = products.length <= safeCount ? [...products] : products.slice(-safeCount);
+  const seenIds = new Set<string>();
+  const newestFirst: ProductItem[] = [];
+  for (let i = tail.length - 1; i >= 0; i -= 1) {
+    const item = tail[i];
+    if (!item || seenIds.has(item.id)) continue;
+    seenIds.add(item.id);
+    newestFirst.push(item);
+  }
+  return newestFirst;
+}
+
+/**
+ * Selects a balanced spotlight of newly added clothing items for the homepage top grid,
+ * ensuring brand variety first while strictly drawing from the latest arrivals batch.
+ */
+export function selectFeaturedNewArrivals(
+  products: ProductItem[],
+  options?: {
+    category?: CategoryTabId | 'all';
+    limit?: number;
+    batchSize?: number;
+  }
+): ProductItem[] {
+  const limit = Math.max(1, options?.limit ?? 8);
+  const newest = selectNewArrivals(products, options?.batchSize ?? NEW_ARRIVALS_BATCH_SIZE);
+  const pool =
+    options?.category && options.category !== 'all'
+      ? newest.filter((item) => item.category === options.category)
+      : newest;
+
+  if (pool.length <= limit) return pool;
+
+  const picked: ProductItem[] = [];
+  const seenIds = new Set<string>();
+  const seenBrands = new Set<string>();
+
+  // Pass 1: if showing all categories, sample across clothing categories with distinct brands first
+  if (!options?.category || options.category === 'all') {
+    const priorityCategories: CategoryTabId[] = [
+      'tops-hoodies',
+      'outerwear',
+      'bottoms-denim',
+      'footwear',
+      'accessories',
+    ];
+    for (const cat of priorityCategories) {
+      if (picked.length >= limit) break;
+      const match = pool.find(
+        (item) =>
+          item.category === cat &&
+          Boolean(item.imageUrl) &&
+          !seenIds.has(item.id) &&
+          !seenBrands.has(item.brand.toLowerCase())
+      );
+      if (match) {
+        picked.push(match);
+        seenIds.add(match.id);
+        seenBrands.add(match.brand.toLowerCase());
+      }
+    }
+  }
+
+  // Pass 2: unique brands from the newest additions
+  for (const item of pool) {
+    if (picked.length >= limit) break;
+    if (seenIds.has(item.id)) continue;
+    if (!seenBrands.has(item.brand.toLowerCase())) {
+      picked.push(item);
+      seenIds.add(item.id);
+      seenBrands.add(item.brand.toLowerCase());
+    }
+  }
+
+  // Pass 3: fill remaining slots in newest-first order
+  for (const item of pool) {
+    if (picked.length >= limit) break;
+    if (seenIds.has(item.id)) continue;
+    picked.push(item);
+    seenIds.add(item.id);
+  }
+
+  return picked;
+}
+
+/**
+ * Selects 3 studio-cutout hero pieces exclusively from the newest arrivals batch,
+ * balancing outerwear, footwear, and tops/bottoms for immediate visual variety.
+ */
+export function selectHeroNewArrivals(
+  products: ProductItem[],
+  limit = 3,
+  batchSize = NEW_ARRIVALS_BATCH_SIZE
+): ProductItem[] {
+  const newest = selectNewArrivals(products, batchSize);
+  const studioNewest = newest.filter((item) => isTransparentCutoutImage(item.imageUrl));
+  const pool = studioNewest.length >= limit ? studioNewest : newest;
+
+  const picked: ProductItem[] = [];
+  const seenIds = new Set<string>();
+  const seenBrands = new Set<string>();
+
+  const slotMatchers: Array<(p: ProductItem) => boolean> = [
+    (p) => p.category === 'outerwear' && /Jacket|Puffer|Coat|Parka|Bomber/i.test(p.name),
+    (p) => p.category === 'footwear' && /Margiela|GAT|Replica|Boot|Jordan|Dunk/i.test(p.name),
+    (p) =>
+      (p.category === 'tops-hoodies' || p.category === 'bottoms-denim') &&
+      /Hoodie|Knit|Sweater|Denim|Jean|Cargo|Shirt/i.test(p.name),
+  ];
+
+  for (const matcher of slotMatchers) {
+    if (picked.length >= limit) break;
+    const hit = pool.find(
+      (p) => matcher(p) && !seenIds.has(p.id) && !seenBrands.has(p.brand.toLowerCase())
+    );
+    if (hit) {
+      picked.push(hit);
+      seenIds.add(hit.id);
+      seenBrands.add(hit.brand.toLowerCase());
+    }
+  }
+
+  for (const item of pool) {
+    if (picked.length >= limit) break;
+    if (seenIds.has(item.id)) continue;
+    picked.push(item);
+    seenIds.add(item.id);
+  }
+
+  return picked;
 }
 
 export function computeBestSellers(products: ProductItem[], limit = 15): ProductItem[] {

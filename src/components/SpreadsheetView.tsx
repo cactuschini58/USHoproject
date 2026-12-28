@@ -44,7 +44,7 @@ interface SpreadsheetViewProps {
 }
 
 type ViewMode = 'gallery' | 'sheet';
-type SortPreset = 'trending' | 'price-asc' | 'price-desc' | 'name-asc';
+type SortPreset = 'newest' | 'trending' | 'price-asc' | 'price-desc' | 'name-asc';
 
 const PAGE_SIZE_GALLERY = 36;
 const PAGE_SIZE_SHEET = 50;
@@ -80,7 +80,10 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
 
   const applySortPreset = (preset: SortPreset) => {
     setSortPreset(preset);
-    if (preset === 'trending') {
+    if (preset === 'newest') {
+      setSortField('order');
+      setSortDirection('desc');
+    } else if (preset === 'trending') {
       setSortField('monthlySales');
       setSortDirection('desc');
     } else if (preset === 'price-asc') {
@@ -359,6 +362,7 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
             className="min-h-[42px] px-3 py-2 text-xs font-semibold bg-[#FAF6F0] hover:bg-[#F2E9DD] border border-[#E6DAC7] rounded-xl text-[#2C1E16] focus:outline-none focus:border-[#B68B64] w-full sm:w-auto"
           >
             <option value="trending">Sort: Best Sellers</option>
+            <option value="newest">Sort: Newest First</option>
             <option value="price-asc">Price: Low → High</option>
             <option value="price-desc">Price: High → Low</option>
             <option value="name-asc">Name: A → Z</option>

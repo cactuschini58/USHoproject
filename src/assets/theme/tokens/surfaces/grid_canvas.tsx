@@ -16,6 +16,7 @@ interface GridCanvasProps {
 
 const SECTION_LABELS: Record<string, string> = {
   home: 'Inici',
+  'new-arrivals': 'Roba nova',
   'tops-hoodies': 'Tops i dessuadores',
   'bottoms-denim': 'Pantalons i denim',
   outerwear: 'Jaquetes',

@@ -12,7 +12,6 @@ import {
   query,
   runTransaction,
   serverTimestamp,
-  setDoc,
   updateDoc,
   where,
 } from 'firebase/firestore';
@@ -199,29 +198,49 @@ export function startVisitorPresence(initialSection: string): PresenceController
   let currentSection = sanitizeSectionKey(initialSection);
   let initialized = false;
   let stopped = false;
+  let registerInFlight: Promise<void> | null = null;
 
   const sessionPath = `active_sessions/${sessionId}`;
   const sessionRef = doc(db, 'active_sessions', sessionId);
 
   const registerSession = async () => {
     if (stopped) return;
-    try {
-      await setDoc(sessionRef, {
-        sessionId,
-        active: true,
-        currentSection,
-        deviceType,
-        startedAt: serverTimestamp(),
-        lastSeenAt: serverTimestamp(),
-      });
-      initialized = true;
-    } catch (error) {
+    if (registerInFlight) return registerInFlight;
+
+    registerInFlight = (async () => {
       try {
-        handleFirestoreError(error, OperationType.CREATE, sessionPath);
-      } catch {
-        // Non-fatal for storefront browsing
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(sessionRef);
+          if (!snap.exists()) {
+            tx.set(sessionRef, {
+              sessionId,
+              active: true,
+              currentSection,
+              deviceType,
+              startedAt: serverTimestamp(),
+              lastSeenAt: serverTimestamp(),
+            });
+          } else {
+            tx.update(sessionRef, {
+              active: true,
+              currentSection,
+              lastSeenAt: serverTimestamp(),
+            });
+          }
+        });
+        initialized = true;
+      } catch (error) {
+        try {
+          handleFirestoreError(error, OperationType.WRITE, sessionPath);
+        } catch {
+          // Non-fatal for storefront browsing
+        }
+      } finally {
+        registerInFlight = null;
       }
-    }
+    })();
+
+    return registerInFlight;
   };
 
   const sendHeartbeat = async (activeState = true) => {
@@ -237,8 +256,9 @@ export function startVisitorPresence(initialSection: string): PresenceController
         lastSeenAt: serverTimestamp(),
       });
     } catch {
-      // Re-create session doc if it was removed
+      // Re-create or re-sync session doc if it was removed
       if (activeState && !stopped) {
+        initialized = false;
         await registerSession();
       }
     }

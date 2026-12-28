@@ -24,6 +24,7 @@ import {
   CATEGORY_TABS,
   getCategoryMeta,
   hydrateCompactCatalog,
+  selectNewArrivals,
 } from './utils/catalog';
 import type {
   CategoryTabId,
@@ -33,6 +34,7 @@ import type {
 } from './types/catalog';
 import { BrandLogo } from './components/BrandLogo';
 import { HomeView } from './components/HomeView';
+import { NewArrivalsView } from './components/NewArrivalsView';
 import { SpreadsheetView } from './components/SpreadsheetView';
 import { DictionaryView } from './components/DictionaryView';
 import { GlobalSearchResultsView } from './components/GlobalSearchResultsView';
@@ -80,7 +82,7 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    const catalogUrl = `${import.meta.env.BASE_URL}usfans-catalog.json?v=verified-v25`;
+    const catalogUrl = `${import.meta.env.BASE_URL}usfans-catalog.json?v=verified-v27`;
     fetch(catalogUrl)
       .then((res) => (res.ok ? res.json() : null))
       .then((catalogRows) => {
@@ -138,6 +140,8 @@ export default function App() {
     }
     return counts;
   }, [products]);
+
+  const newArrivalsCount = useMemo(() => selectNewArrivals(products).length, [products]);
 
   const navigateToView = (view: WorkspaceViewId) => {
     sequenceCursorRef.current = { count: 0, lastTimestamp: 0 };
@@ -198,6 +202,7 @@ export default function App() {
     count?: number;
   }> = [
     { id: 'home', label: 'Home' },
+    { id: 'new-arrivals', label: 'New In', count: newArrivalsCount },
     ...CATEGORY_TABS.map((t) => ({
       id: t.id as WorkspaceViewId,
       label: t.label,
@@ -479,6 +484,23 @@ export default function App() {
                     </button>
                     <button
                       type="button"
+                      onClick={() => navigateToView('new-arrivals')}
+                      className={`w-full min-h-[48px] flex items-center justify-between px-3.5 rounded-2xl text-sm font-semibold transition-colors cursor-pointer ${
+                        !isSearchingGlobally && activeView === 'new-arrivals'
+                          ? 'bg-[#4E3629] text-[#FAF6F0]'
+                          : 'text-[#2C1E16] hover:bg-[#F4EDE3]'
+                      }`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <Sparkles className="w-4 h-4 shrink-0 text-[#B68B64]" aria-hidden="true" />
+                        <span>New Arrivals</span>
+                      </span>
+                      <span className="font-mono text-xs tabular-nums opacity-75">
+                        {newArrivalsCount.toLocaleString()}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => navigateToView('dictionary')}
                       className={`w-full min-h-[48px] flex items-center justify-between px-3.5 rounded-2xl text-sm font-semibold transition-colors cursor-pointer ${
                         !isSearchingGlobally && activeView === 'dictionary'
@@ -585,8 +607,18 @@ export default function App() {
                     <HomeView
                       products={products}
                       onSelectCategoryTab={(tabId) => navigateToView(tabId)}
+                      onOpenNewArrivals={() => navigateToView('new-arrivals')}
                       onOpenDictionary={() => navigateToView('dictionary')}
                       onQuickSearch={handleQuickSearch}
+                      onQuickView={(item) => setQuickViewItem(item)}
+                      onOpenQcVault={(item) => setQcVaultItem(item)}
+                    />
+                  )}
+
+                  {activeView === 'new-arrivals' && (
+                    <NewArrivalsView
+                      products={products}
+                      onSelectCategory={(tabId) => navigateToView(tabId)}
                       onQuickView={(item) => setQuickViewItem(item)}
                       onOpenQcVault={(item) => setQcVaultItem(item)}
                     />
@@ -629,6 +661,13 @@ export default function App() {
               </span>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-5">
+              <button
+                type="button"
+                onClick={() => navigateToView('new-arrivals')}
+                className="text-[#8F6341] hover:text-[#2C1E16] font-semibold transition-colors cursor-pointer"
+              >
+                New In
+              </button>
               {CATEGORY_TABS.map((tab) => (
                 <button
                   key={tab.id}
@@ -648,21 +687,37 @@ export default function App() {
           aria-label="Mobile quick navigation"
           className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF9]/94 backdrop-blur-xl border-t border-[#E8DEC9] pb-safe shadow-[0_-6px_24px_rgba(44,30,22,0.06)]"
         >
-          <div className="grid grid-cols-4 h-[60px] max-w-md mx-auto px-1">
+          <div className="grid grid-cols-5 h-[60px] max-w-md mx-auto px-1">
             <button
               type="button"
               onClick={() => navigateToView('home')}
-              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10.5px] font-semibold transition-colors cursor-pointer ${
+              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10px] font-semibold transition-colors cursor-pointer ${
                 !isSearchingGlobally && activeView === 'home'
                   ? 'text-[#4E3629]'
                   : 'text-[#8E7666]'
               }`}
             >
               {!isSearchingGlobally && activeView === 'home' && (
-                <span className="absolute top-0 w-8 h-[2.5px] rounded-full bg-[#B68B64]" aria-hidden="true" />
+                <span className="absolute top-0 w-7 h-[2.5px] rounded-full bg-[#B68B64]" aria-hidden="true" />
               )}
-              <Home className="w-[20px] h-[20px]" aria-hidden="true" />
+              <Home className="w-[19px] h-[19px]" aria-hidden="true" />
               <span>Home</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigateToView('new-arrivals')}
+              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10px] font-semibold transition-colors cursor-pointer ${
+                !isSearchingGlobally && activeView === 'new-arrivals'
+                  ? 'text-[#4E3629]'
+                  : 'text-[#8E7666]'
+              }`}
+            >
+              {!isSearchingGlobally && activeView === 'new-arrivals' && (
+                <span className="absolute top-0 w-7 h-[2.5px] rounded-full bg-[#B68B64]" aria-hidden="true" />
+              )}
+              <Sparkles className="w-[19px] h-[19px]" aria-hidden="true" />
+              <span>New In</span>
             </button>
 
             <button
@@ -671,14 +726,14 @@ export default function App() {
                 setMobileSearchOpen(false);
                 setMobileMenuOpen(true);
               }}
-              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10.5px] font-semibold transition-colors cursor-pointer ${
+              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10px] font-semibold transition-colors cursor-pointer ${
                 !isSearchingGlobally && isCategoryView ? 'text-[#4E3629]' : 'text-[#8E7666]'
               }`}
             >
               {!isSearchingGlobally && isCategoryView && (
-                <span className="absolute top-0 w-8 h-[2.5px] rounded-full bg-[#B68B64]" aria-hidden="true" />
+                <span className="absolute top-0 w-7 h-[2.5px] rounded-full bg-[#B68B64]" aria-hidden="true" />
               )}
-              <LayoutGrid className="w-[20px] h-[20px]" aria-hidden="true" />
+              <LayoutGrid className="w-[19px] h-[19px]" aria-hidden="true" />
               <span>Categories</span>
             </button>
 
@@ -689,31 +744,31 @@ export default function App() {
                 setMobileSearchOpen(true);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10.5px] font-semibold transition-colors cursor-pointer ${
+              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10px] font-semibold transition-colors cursor-pointer ${
                 mobileSearchOpen || isSearchingGlobally ? 'text-[#4E3629]' : 'text-[#8E7666]'
               }`}
             >
               {(mobileSearchOpen || isSearchingGlobally) && (
-                <span className="absolute top-0 w-8 h-[2.5px] rounded-full bg-[#B68B64]" aria-hidden="true" />
+                <span className="absolute top-0 w-7 h-[2.5px] rounded-full bg-[#B68B64]" aria-hidden="true" />
               )}
-              <Search className="w-[20px] h-[20px]" aria-hidden="true" />
+              <Search className="w-[19px] h-[19px]" aria-hidden="true" />
               <span>Search</span>
             </button>
 
             <button
               type="button"
               onClick={() => navigateToView('dictionary')}
-              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10.5px] font-semibold transition-colors cursor-pointer ${
+              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10px] font-semibold transition-colors cursor-pointer ${
                 !isSearchingGlobally && activeView === 'dictionary'
                   ? 'text-[#4E3629]'
                   : 'text-[#8E7666]'
               }`}
             >
               {!isSearchingGlobally && activeView === 'dictionary' && (
-                <span className="absolute top-0 w-8 h-[2.5px] rounded-full bg-[#B68B64]" aria-hidden="true" />
+                <span className="absolute top-0 w-7 h-[2.5px] rounded-full bg-[#B68B64]" aria-hidden="true" />
               )}
-              <BookOpen className="w-[20px] h-[20px]" aria-hidden="true" />
-              <span>A–Z Index</span>
+              <BookOpen className="w-[19px] h-[19px]" aria-hidden="true" />
+              <span>A–Z</span>
             </button>
           </div>
         </nav>
